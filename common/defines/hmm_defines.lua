@@ -338,6 +338,3 @@ NDefines.NIntel.ARMY_INTEL_COMBAT_BONUS_MAX_BONUS = 0.0		-- vanilla 0.15
 
 -- Free attaches
 NDefines.NDiplomacy.BASE_SEND_ATTACHE_COST = 0			-- vanilla 100 PP
-
--- MIO funds uncapped
-NDefines.NIndustrialOrganisation.MAX_FUNDS_FROM_MANUFACTURER_PER_DAY = 0	-- vanilla 100
