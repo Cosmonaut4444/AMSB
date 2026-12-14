@@ -2,7 +2,6 @@ ideas = {
 	country = {
 		peace_training = {
 			allowed = {
-				always = no
 			}
 			cancel = {
 				has_war = yes
@@ -10,8 +9,7 @@ ideas = {
 			removal_cost = -1
 			picture = generic_infantry_bonus
 			modifier = {
-				experience_gain_army = 0.25
-				training_time_army_factor = -0.89
+				experience_gain_army = 0.3
 				air_training_xp_gain_factor = 10
 				experience_gain_navy_unit_factor = 10
 				air_accidents_factor = -10
@@ -99,6 +97,16 @@ ideas = {
 	}
 
 	hidden_ideas = {
+		fast_training = {
+			# AMSB: the peacetime -89% division training time, split out of peace_training so it stays active all game
+			removal_cost = -1
+			allowed_civil_war = {
+				always = yes
+			}
+			modifier = {
+				training_time_army_factor = -0.89
+			}
+		}
 		noresistance = {
 			allowed = {
 				always = no

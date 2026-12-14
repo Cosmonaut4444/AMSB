@@ -2734,7 +2734,7 @@ ideas = {
 
 			modifier = {
 				mobilization_speed = 0.1
-				training_time_factor = -0.15
+				#AMSB_trainfix training_time_factor = -0.15
 				experience_gain_army = 0.1
 				experience_gain_air = 0.1
 				experience_gain_navy = 0.1
@@ -4170,7 +4170,7 @@ ideas = {
 
 			modifier = {
 				mobilization_speed = 0.1
-				training_time_factor = -0.1
+				#AMSB_trainfix training_time_factor = -0.1
 			}
 
 		}
