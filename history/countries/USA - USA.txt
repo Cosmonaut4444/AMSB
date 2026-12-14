@@ -399,7 +399,7 @@ add_mastery = {
 }
 
 
-set_convoys = 700
+set_convoys = 2000
 
 
 set_politics = {
