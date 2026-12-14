@@ -424,6 +424,7 @@ technologies = {
 		}
 
 		enable_equipment_modules = {
+			tank_medium_cannon_3 # AMSB
 			auto_loader
 			tank_heavy_howitzer
 		}
@@ -990,6 +991,7 @@ technologies = {
 		static_anti_air_damage_factor = 0.1
 
 		enable_equipment_modules = {
+			tank_medium_cannon_3 # AMSB
 			ship_anti_air_4
 			tank_heavy_cannon_3
 			tank_anti_air_cannon_3
@@ -1460,6 +1462,7 @@ technologies = {
 			ap_attack = 0.1
 		}	
 		enable_equipment_modules = {
+			tank_medium_cannon_3 # AMSB
 			tank_high_velocity_cannon_3
 			tank_heavy_cannon_3
 			auto_loader
