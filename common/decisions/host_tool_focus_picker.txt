@@ -201036,7 +201036,7 @@ host_tool_focus_category = {
 			}
 		}
 	}
-	ht_fp_USA_america_first = {
+	ht_fp_USA_ally_with_the_silver_shirts = {
 		icon = generic_research
 		cost = 0
 		ai_will_do = { factor = 0 }
@@ -201045,14 +201045,22 @@ host_tool_focus_category = {
 			OR = {
 				AND = {
 					has_country_flag = ht_focus_unc
-					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_america_first } }
+					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_ally_with_the_silver_shirts } }
 				}
 				AND = {
 					has_country_flag = ht_focus_com
 					event_target:ht_focus_state = {
 						OWNER = {
 							has_focus_tree = usa_focus
-							NOT = { has_completed_focus = USA_america_first }
+							NOT = { has_completed_focus = USA_ally_with_the_silver_shirts }
+							AND = {
+
+			fascism > 0.1
+			has_idea_with_trait = fascist_demagogue
+			not = { has_completed_focus = USA_limited_intervention }
+			not = { has_completed_focus = USA_neutrality_act }
+		
+							}
 						}
 					}
 				}
@@ -201065,10 +201073,10 @@ host_tool_focus_category = {
 				owner = {
 					if = {
 						limit = { ROOT = { has_country_flag = ht_focus_unc } }
-						uncomplete_national_focus = { focus = USA_america_first uncomplete_children = yes refund_political_power = yes }
+						uncomplete_national_focus = { focus = USA_ally_with_the_silver_shirts uncomplete_children = yes refund_political_power = yes }
 					}
 					else = {
-						complete_national_focus = USA_america_first
+						complete_national_focus = USA_ally_with_the_silver_shirts
 					}
 					save_global_event_target_as = ht_note_fp_a
 				}
@@ -201197,47 +201205,6 @@ host_tool_focus_category = {
 					}
 					else = {
 						complete_national_focus = USA_armored_infantry
-					}
-					save_global_event_target_as = ht_note_fp_a
-				}
-			}
-			if = { limit = { NOT = { has_country_flag = ht_notify_cd } } set_country_flag = { flag = ht_notify_cd days = 1 } news_event = { id = hosttool.73 } }
-			}
-		}
-	}
-	ht_fp_USA_army_nurse_corps = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = {
-					has_country_flag = ht_focus_unc
-					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_army_nurse_corps } }
-				}
-				AND = {
-					has_country_flag = ht_focus_com
-					event_target:ht_focus_state = {
-						OWNER = {
-							has_focus_tree = usa_focus
-							NOT = { has_completed_focus = USA_army_nurse_corps }
-						}
-					}
-				}
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = {
-				owner = {
-					if = {
-						limit = { ROOT = { has_country_flag = ht_focus_unc } }
-						uncomplete_national_focus = { focus = USA_army_nurse_corps uncomplete_children = yes refund_political_power = yes }
-					}
-					else = {
-						complete_national_focus = USA_army_nurse_corps
 					}
 					save_global_event_target_as = ht_note_fp_a
 				}
@@ -201766,6 +201733,47 @@ host_tool_focus_category = {
 			}
 		}
 	}
+	ht_fp_USA_de_regulate_the_banking_sector = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		visible = {
+			event_target:ht_focus_state = { owner = { exists = yes } }
+			OR = {
+				AND = {
+					has_country_flag = ht_focus_unc
+					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_de_regulate_the_banking_sector } }
+				}
+				AND = {
+					has_country_flag = ht_focus_com
+					event_target:ht_focus_state = {
+						OWNER = {
+							has_focus_tree = usa_focus
+							NOT = { has_completed_focus = USA_de_regulate_the_banking_sector }
+						}
+					}
+				}
+			}
+		}
+		complete_effect = {
+			if = {
+				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
+			event_target:ht_focus_state = {
+				owner = {
+					if = {
+						limit = { ROOT = { has_country_flag = ht_focus_unc } }
+						uncomplete_national_focus = { focus = USA_de_regulate_the_banking_sector uncomplete_children = yes refund_political_power = yes }
+					}
+					else = {
+						complete_national_focus = USA_de_regulate_the_banking_sector
+					}
+					save_global_event_target_as = ht_note_fp_a
+				}
+			}
+			if = { limit = { NOT = { has_country_flag = ht_notify_cd } } set_country_flag = { flag = ht_notify_cd days = 1 } news_event = { id = hosttool.73 } }
+			}
+		}
+	}
 	ht_fp_USA_defense_of_the_pacific = {
 		icon = generic_research
 		cost = 0
@@ -202102,55 +202110,6 @@ host_tool_focus_category = {
 			}
 		}
 	}
-	ht_fp_USA_established_the_gold_standard = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = {
-					has_country_flag = ht_focus_unc
-					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_established_the_gold_standard } }
-				}
-				AND = {
-					has_country_flag = ht_focus_com
-					event_target:ht_focus_state = {
-						OWNER = {
-							has_focus_tree = usa_focus
-							NOT = { has_completed_focus = USA_established_the_gold_standard }
-							AND = {
-
-			#congress_medium_support_trigger = yes
-				NOT = {
-				has_country_leader = { ruling_only = yes character = USA_franklin_delano_roosevelt }
-			}
-		
-							}
-						}
-					}
-				}
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = {
-				owner = {
-					if = {
-						limit = { ROOT = { has_country_flag = ht_focus_unc } }
-						uncomplete_national_focus = { focus = USA_established_the_gold_standard uncomplete_children = yes refund_political_power = yes }
-					}
-					else = {
-						complete_national_focus = USA_established_the_gold_standard
-					}
-					save_global_event_target_as = ht_note_fp_a
-				}
-			}
-			if = { limit = { NOT = { has_country_flag = ht_notify_cd } } set_country_flag = { flag = ht_notify_cd days = 1 } news_event = { id = hosttool.73 } }
-			}
-		}
-	}
 	ht_fp_USA_expand_the_USMC = {
 		icon = generic_research
 		cost = 0
@@ -202184,6 +202143,52 @@ host_tool_focus_category = {
 					}
 					else = {
 						complete_national_focus = USA_expand_the_USMC
+					}
+					save_global_event_target_as = ht_note_fp_a
+				}
+			}
+			if = { limit = { NOT = { has_country_flag = ht_notify_cd } } set_country_flag = { flag = ht_notify_cd days = 1 } news_event = { id = hosttool.73 } }
+			}
+		}
+	}
+	ht_fp_USA_extend_the_chinese_exclusion_acts = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		visible = {
+			event_target:ht_focus_state = { owner = { exists = yes } }
+			OR = {
+				AND = {
+					has_country_flag = ht_focus_unc
+					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_extend_the_chinese_exclusion_acts } }
+				}
+				AND = {
+					has_country_flag = ht_focus_com
+					event_target:ht_focus_state = {
+						OWNER = {
+							has_focus_tree = usa_focus
+							NOT = { has_completed_focus = USA_extend_the_chinese_exclusion_acts }
+							AND = {
+
+			congress_low_support_trigger = yes
+		
+							}
+						}
+					}
+				}
+			}
+		}
+		complete_effect = {
+			if = {
+				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
+			event_target:ht_focus_state = {
+				owner = {
+					if = {
+						limit = { ROOT = { has_country_flag = ht_focus_unc } }
+						uncomplete_national_focus = { focus = USA_extend_the_chinese_exclusion_acts uncomplete_children = yes refund_political_power = yes }
+					}
+					else = {
+						complete_national_focus = USA_extend_the_chinese_exclusion_acts
 					}
 					save_global_event_target_as = ht_note_fp_a
 				}
@@ -202472,47 +202477,6 @@ host_tool_focus_category = {
 			}
 		}
 	}
-	ht_fp_USA_ford_mortor_factories = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = {
-					has_country_flag = ht_focus_unc
-					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_ford_mortor_factories } }
-				}
-				AND = {
-					has_country_flag = ht_focus_com
-					event_target:ht_focus_state = {
-						OWNER = {
-							has_focus_tree = usa_focus
-							NOT = { has_completed_focus = USA_ford_mortor_factories }
-						}
-					}
-				}
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = {
-				owner = {
-					if = {
-						limit = { ROOT = { has_country_flag = ht_focus_unc } }
-						uncomplete_national_focus = { focus = USA_ford_mortor_factories uncomplete_children = yes refund_political_power = yes }
-					}
-					else = {
-						complete_national_focus = USA_ford_mortor_factories
-					}
-					save_global_event_target_as = ht_note_fp_a
-				}
-			}
-			if = { limit = { NOT = { has_country_flag = ht_notify_cd } } set_country_flag = { flag = ht_notify_cd days = 1 } news_event = { id = hosttool.73 } }
-			}
-		}
-	}
 	ht_fp_USA_fund_the_navy = {
 		icon = generic_research
 		cost = 0
@@ -202636,52 +202600,6 @@ host_tool_focus_category = {
 			}
 		}
 	}
-	ht_fp_USA_hollywood_propaganda = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = {
-					has_country_flag = ht_focus_unc
-					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_hollywood_propaganda } }
-				}
-				AND = {
-					has_country_flag = ht_focus_com
-					event_target:ht_focus_state = {
-						OWNER = {
-							has_focus_tree = usa_focus
-							NOT = { has_completed_focus = USA_hollywood_propaganda }
-							AND = {
-
-			has_war = yes
-		
-							}
-						}
-					}
-				}
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = {
-				owner = {
-					if = {
-						limit = { ROOT = { has_country_flag = ht_focus_unc } }
-						uncomplete_national_focus = { focus = USA_hollywood_propaganda uncomplete_children = yes refund_political_power = yes }
-					}
-					else = {
-						complete_national_focus = USA_hollywood_propaganda
-					}
-					save_global_event_target_as = ht_note_fp_a
-				}
-			}
-			if = { limit = { NOT = { has_country_flag = ht_notify_cd } } set_country_flag = { flag = ht_notify_cd days = 1 } news_event = { id = hosttool.73 } }
-			}
-		}
-	}
 	ht_fp_USA_honor_the_confederacy = {
 		icon = generic_research
 		cost = 0
@@ -202732,47 +202650,6 @@ host_tool_focus_category = {
 			}
 		}
 	}
-	ht_fp_USA_incendiary_bombs = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = {
-					has_country_flag = ht_focus_unc
-					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_incendiary_bombs } }
-				}
-				AND = {
-					has_country_flag = ht_focus_com
-					event_target:ht_focus_state = {
-						OWNER = {
-							has_focus_tree = usa_focus
-							NOT = { has_completed_focus = USA_incendiary_bombs }
-						}
-					}
-				}
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = {
-				owner = {
-					if = {
-						limit = { ROOT = { has_country_flag = ht_focus_unc } }
-						uncomplete_national_focus = { focus = USA_incendiary_bombs uncomplete_children = yes refund_political_power = yes }
-					}
-					else = {
-						complete_national_focus = USA_incendiary_bombs
-					}
-					save_global_event_target_as = ht_note_fp_a
-				}
-			}
-			if = { limit = { NOT = { has_country_flag = ht_notify_cd } } set_country_flag = { flag = ht_notify_cd days = 1 } news_event = { id = hosttool.73 } }
-			}
-		}
-	}
 	ht_fp_USA_income_tax_reform = {
 		icon = generic_research
 		cost = 0
@@ -202792,7 +202669,7 @@ host_tool_focus_category = {
 							NOT = { has_completed_focus = USA_income_tax_reform }
 							AND = {
 
-			congress_medium_support_trigger = yes
+			congress_high_support_trigger = yes
 		
 							}
 						}
@@ -203024,7 +202901,7 @@ host_tool_focus_category = {
 			}
 		}
 	}
-	ht_fp_USA_lend_lease_act = {
+	ht_fp_USA_labour_management_relations_act = {
 		icon = generic_research
 		cost = 0
 		ai_will_do = { factor = 0 }
@@ -203033,23 +202910,18 @@ host_tool_focus_category = {
 			OR = {
 				AND = {
 					has_country_flag = ht_focus_unc
-					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_lend_lease_act } }
+					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_labour_management_relations_act } }
 				}
 				AND = {
 					has_country_flag = ht_focus_com
 					event_target:ht_focus_state = {
 						OWNER = {
 							has_focus_tree = usa_focus
-							NOT = { has_completed_focus = USA_lend_lease_act }
+							NOT = { has_completed_focus = USA_labour_management_relations_act }
 							AND = {
 
-			if = {
-				ENG = { has_war = yes
-				}
-				date < 1942.1.1
-				}
-					has_war_support > 0.4
-			
+			congress_medium_support_trigger = yes
+		
 							}
 						}
 					}
@@ -203063,10 +202935,10 @@ host_tool_focus_category = {
 				owner = {
 					if = {
 						limit = { ROOT = { has_country_flag = ht_focus_unc } }
-						uncomplete_national_focus = { focus = USA_lend_lease_act uncomplete_children = yes refund_political_power = yes }
+						uncomplete_national_focus = { focus = USA_labour_management_relations_act uncomplete_children = yes refund_political_power = yes }
 					}
 					else = {
-						complete_national_focus = USA_lend_lease_act
+						complete_national_focus = USA_labour_management_relations_act
 					}
 					save_global_event_target_as = ht_note_fp_a
 				}
@@ -203518,10 +203390,7 @@ host_tool_focus_category = {
 							NOT = { has_completed_focus = USA_national_prosperity_program }
 							AND = {
 
-			OR = {
-				GER = { has_war = yes }
-				date > 1939.9.1
-			}
+			fascism > 0.2
 		
 							}
 						}
@@ -203807,55 +203676,6 @@ host_tool_focus_category = {
 			}
 		}
 	}
-	ht_fp_USA_operation_overlord = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = {
-					has_country_flag = ht_focus_unc
-					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_operation_overlord } }
-				}
-				AND = {
-					has_country_flag = ht_focus_com
-					event_target:ht_focus_state = {
-						OWNER = {
-							has_focus_tree = usa_focus
-							NOT = { has_completed_focus = USA_operation_overlord }
-							AND = {
-
-			OR = { 
-			SOV = { surrender_progress > .25 }
-			 date > 1941.11.1
-				}
-			
-							}
-						}
-					}
-				}
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = {
-				owner = {
-					if = {
-						limit = { ROOT = { has_country_flag = ht_focus_unc } }
-						uncomplete_national_focus = { focus = USA_operation_overlord uncomplete_children = yes refund_political_power = yes }
-					}
-					else = {
-						complete_national_focus = USA_operation_overlord
-					}
-					save_global_event_target_as = ht_note_fp_a
-				}
-			}
-			if = { limit = { NOT = { has_country_flag = ht_notify_cd } } set_country_flag = { flag = ht_notify_cd days = 1 } news_event = { id = hosttool.73 } }
-			}
-		}
-	}
 	ht_fp_USA_pacific_decolonisation = {
 		icon = generic_research
 		cost = 0
@@ -203944,6 +203764,47 @@ host_tool_focus_category = {
 			}
 		}
 	}
+	ht_fp_USA_privatize_the_TVA = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		visible = {
+			event_target:ht_focus_state = { owner = { exists = yes } }
+			OR = {
+				AND = {
+					has_country_flag = ht_focus_unc
+					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_privatize_the_TVA } }
+				}
+				AND = {
+					has_country_flag = ht_focus_com
+					event_target:ht_focus_state = {
+						OWNER = {
+							has_focus_tree = usa_focus
+							NOT = { has_completed_focus = USA_privatize_the_TVA }
+						}
+					}
+				}
+			}
+		}
+		complete_effect = {
+			if = {
+				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
+			event_target:ht_focus_state = {
+				owner = {
+					if = {
+						limit = { ROOT = { has_country_flag = ht_focus_unc } }
+						uncomplete_national_focus = { focus = USA_privatize_the_TVA uncomplete_children = yes refund_political_power = yes }
+					}
+					else = {
+						complete_national_focus = USA_privatize_the_TVA
+					}
+					save_global_event_target_as = ht_note_fp_a
+				}
+			}
+			if = { limit = { NOT = { has_country_flag = ht_notify_cd } } set_country_flag = { flag = ht_notify_cd days = 1 } news_event = { id = hosttool.73 } }
+			}
+		}
+	}
 	ht_fp_USA_protect_south_america = {
 		icon = generic_research
 		cost = 0
@@ -204002,11 +203863,6 @@ host_tool_focus_category = {
 						OWNER = {
 							has_focus_tree = usa_focus
 							NOT = { has_completed_focus = USA_protectionist_tariffs }
-							AND = {
-
-			congress_medium_support_trigger = yes
-		
-							}
 						}
 					}
 				}
@@ -204121,53 +203977,6 @@ host_tool_focus_category = {
 			}
 		}
 	}
-	ht_fp_USA_reestablish_the_gold_standard = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = {
-					has_country_flag = ht_focus_unc
-					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_reestablish_the_gold_standard } }
-				}
-				AND = {
-					has_country_flag = ht_focus_com
-					event_target:ht_focus_state = {
-						OWNER = {
-							has_focus_tree = usa_focus
-							NOT = { has_completed_focus = USA_reestablish_the_gold_standard }
-							AND = {
-
-			date < 1936.4.1
-			has_government = democratic
-		
-							}
-						}
-					}
-				}
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = {
-				owner = {
-					if = {
-						limit = { ROOT = { has_country_flag = ht_focus_unc } }
-						uncomplete_national_focus = { focus = USA_reestablish_the_gold_standard uncomplete_children = yes refund_political_power = yes }
-					}
-					else = {
-						complete_national_focus = USA_reestablish_the_gold_standard
-					}
-					save_global_event_target_as = ht_note_fp_a
-				}
-			}
-			if = { limit = { NOT = { has_country_flag = ht_notify_cd } } set_country_flag = { flag = ht_notify_cd days = 1 } news_event = { id = hosttool.73 } }
-			}
-		}
-	}
 	ht_fp_USA_reinforce_monroe_doctrine = {
 		icon = generic_research
 		cost = 0
@@ -204209,52 +204018,6 @@ host_tool_focus_category = {
 			}
 		}
 	}
-	ht_fp_USA_restore_pearl_harbor = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = {
-					has_country_flag = ht_focus_unc
-					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_restore_pearl_harbor } }
-				}
-				AND = {
-					has_country_flag = ht_focus_com
-					event_target:ht_focus_state = {
-						OWNER = {
-							has_focus_tree = usa_focus
-							NOT = { has_completed_focus = USA_restore_pearl_harbor }
-							AND = {
- date > 1941.3.1
-
-		
-							}
-						}
-					}
-				}
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = {
-				owner = {
-					if = {
-						limit = { ROOT = { has_country_flag = ht_focus_unc } }
-						uncomplete_national_focus = { focus = USA_restore_pearl_harbor uncomplete_children = yes refund_political_power = yes }
-					}
-					else = {
-						complete_national_focus = USA_restore_pearl_harbor
-					}
-					save_global_event_target_as = ht_note_fp_a
-				}
-			}
-			if = { limit = { NOT = { has_country_flag = ht_notify_cd } } set_country_flag = { flag = ht_notify_cd days = 1 } news_event = { id = hosttool.73 } }
-			}
-		}
-	}
 	ht_fp_USA_rubber_reserve_company = {
 		icon = generic_research
 		cost = 0
@@ -204272,11 +204035,6 @@ host_tool_focus_category = {
 						OWNER = {
 							has_focus_tree = usa_focus
 							NOT = { has_completed_focus = USA_rubber_reserve_company }
-							AND = {
-
-			has_war_with = JAP
-		
-							}
 						}
 					}
 				}
@@ -204293,52 +204051,6 @@ host_tool_focus_category = {
 					}
 					else = {
 						complete_national_focus = USA_rubber_reserve_company
-					}
-					save_global_event_target_as = ht_note_fp_a
-				}
-			}
-			if = { limit = { NOT = { has_country_flag = ht_notify_cd } } set_country_flag = { flag = ht_notify_cd days = 1 } news_event = { id = hosttool.73 } }
-			}
-		}
-	}
-	ht_fp_USA_rubber_reserve_company_landon = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = {
-					has_country_flag = ht_focus_unc
-					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_rubber_reserve_company_landon } }
-				}
-				AND = {
-					has_country_flag = ht_focus_com
-					event_target:ht_focus_state = {
-						OWNER = {
-							has_focus_tree = usa_focus
-							NOT = { has_completed_focus = USA_rubber_reserve_company_landon }
-							AND = {
-
-			has_war_with = JAP
-		
-							}
-						}
-					}
-				}
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = {
-				owner = {
-					if = {
-						limit = { ROOT = { has_country_flag = ht_focus_unc } }
-						uncomplete_national_focus = { focus = USA_rubber_reserve_company_landon uncomplete_children = yes refund_political_power = yes }
-					}
-					else = {
-						complete_national_focus = USA_rubber_reserve_company_landon
 					}
 					save_global_event_target_as = ht_note_fp_a
 				}
@@ -204740,98 +204452,6 @@ host_tool_focus_category = {
 			}
 		}
 	}
-	ht_fp_USA_supreme_allied_commander_asia = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = {
-					has_country_flag = ht_focus_unc
-					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_supreme_allied_commander_asia } }
-				}
-				AND = {
-					has_country_flag = ht_focus_com
-					event_target:ht_focus_state = {
-						OWNER = {
-							has_focus_tree = usa_focus
-							NOT = { has_completed_focus = USA_supreme_allied_commander_asia }
-							AND = {
- 
-			date > 1943.1.1
-		
-							}
-						}
-					}
-				}
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = {
-				owner = {
-					if = {
-						limit = { ROOT = { has_country_flag = ht_focus_unc } }
-						uncomplete_national_focus = { focus = USA_supreme_allied_commander_asia uncomplete_children = yes refund_political_power = yes }
-					}
-					else = {
-						complete_national_focus = USA_supreme_allied_commander_asia
-					}
-					save_global_event_target_as = ht_note_fp_a
-				}
-			}
-			if = { limit = { NOT = { has_country_flag = ht_notify_cd } } set_country_flag = { flag = ht_notify_cd days = 1 } news_event = { id = hosttool.73 } }
-			}
-		}
-	}
-	ht_fp_USA_supreme_allied_commander_europe = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = {
-					has_country_flag = ht_focus_unc
-					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_supreme_allied_commander_europe } }
-				}
-				AND = {
-					has_country_flag = ht_focus_com
-					event_target:ht_focus_state = {
-						OWNER = {
-							has_focus_tree = usa_focus
-							NOT = { has_completed_focus = USA_supreme_allied_commander_europe }
-							AND = {
- 
-			date > 1943.1.1
-		
-							}
-						}
-					}
-				}
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = {
-				owner = {
-					if = {
-						limit = { ROOT = { has_country_flag = ht_focus_unc } }
-						uncomplete_national_focus = { focus = USA_supreme_allied_commander_europe uncomplete_children = yes refund_political_power = yes }
-					}
-					else = {
-						complete_national_focus = USA_supreme_allied_commander_europe
-					}
-					save_global_event_target_as = ht_note_fp_a
-				}
-			}
-			if = { limit = { NOT = { has_country_flag = ht_notify_cd } } set_country_flag = { flag = ht_notify_cd days = 1 } news_event = { id = hosttool.73 } }
-			}
-		}
-	}
 	ht_fp_USA_suspend_the_presecution = {
 		icon = generic_research
 		cost = 0
@@ -205025,7 +204645,7 @@ host_tool_focus_category = {
 							AND = {
 
 			OR = {
-				date > 1938.1.1
+				has_war = yes
 				has_war_support > 0.3
 			}
 			democratic > 0.95
@@ -205104,6 +204724,58 @@ host_tool_focus_category = {
 					}
 					else = {
 						complete_national_focus = USA_two_ocean_navy_act
+					}
+					save_global_event_target_as = ht_note_fp_a
+				}
+			}
+			if = { limit = { NOT = { has_country_flag = ht_notify_cd } } set_country_flag = { flag = ht_notify_cd days = 1 } news_event = { id = hosttool.73 } }
+			}
+		}
+	}
+	ht_fp_USA_union_representation_act = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		visible = {
+			event_target:ht_focus_state = { owner = { exists = yes } }
+			OR = {
+				AND = {
+					has_country_flag = ht_focus_unc
+					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_union_representation_act } }
+				}
+				AND = {
+					has_country_flag = ht_focus_com
+					event_target:ht_focus_state = {
+						OWNER = {
+							has_focus_tree = usa_focus
+							NOT = { has_completed_focus = USA_union_representation_act }
+							AND = {
+
+			congress_high_support_trigger = yes
+			OR = {
+				has_idea_with_trait = communist_revolutionary
+				has_government = communism
+			}
+			not = { has_completed_focus = USA_limited_intervention }
+			not = { has_completed_focus = USA_neutrality_act }
+		
+							}
+						}
+					}
+				}
+			}
+		}
+		complete_effect = {
+			if = {
+				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
+			event_target:ht_focus_state = {
+				owner = {
+					if = {
+						limit = { ROOT = { has_country_flag = ht_focus_unc } }
+						uncomplete_national_focus = { focus = USA_union_representation_act uncomplete_children = yes refund_political_power = yes }
+					}
+					else = {
+						complete_national_focus = USA_union_representation_act
 					}
 					save_global_event_target_as = ht_note_fp_a
 				}
@@ -205235,7 +204907,7 @@ host_tool_focus_category = {
 			}
 		}
 	}
-	ht_fp_USA_victory_plan = {
+	ht_fp_USA_us_ussr_economic_cooperation = {
 		icon = generic_research
 		cost = 0
 		ai_will_do = { factor = 0 }
@@ -205244,19 +204916,14 @@ host_tool_focus_category = {
 			OR = {
 				AND = {
 					has_country_flag = ht_focus_unc
-					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_victory_plan } }
+					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_us_ussr_economic_cooperation } }
 				}
 				AND = {
 					has_country_flag = ht_focus_com
 					event_target:ht_focus_state = {
 						OWNER = {
 							has_focus_tree = usa_focus
-							NOT = { has_completed_focus = USA_victory_plan }
-							AND = {
- 	
-			ENG = { has_capitulated = yes }	
-		
-							}
+							NOT = { has_completed_focus = USA_us_ussr_economic_cooperation }
 						}
 					}
 				}
@@ -205269,10 +204936,10 @@ host_tool_focus_category = {
 				owner = {
 					if = {
 						limit = { ROOT = { has_country_flag = ht_focus_unc } }
-						uncomplete_national_focus = { focus = USA_victory_plan uncomplete_children = yes refund_political_power = yes }
+						uncomplete_national_focus = { focus = USA_us_ussr_economic_cooperation uncomplete_children = yes refund_political_power = yes }
 					}
 					else = {
-						complete_national_focus = USA_victory_plan
+						complete_national_focus = USA_us_ussr_economic_cooperation
 					}
 					save_global_event_target_as = ht_note_fp_a
 				}
@@ -205402,47 +205069,6 @@ host_tool_focus_category = {
 					}
 					else = {
 						complete_national_focus = USA_war_plan_black
-					}
-					save_global_event_target_as = ht_note_fp_a
-				}
-			}
-			if = { limit = { NOT = { has_country_flag = ht_notify_cd } } set_country_flag = { flag = ht_notify_cd days = 1 } news_event = { id = hosttool.73 } }
-			}
-		}
-	}
-	ht_fp_USA_war_plan_gold = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = {
-					has_country_flag = ht_focus_unc
-					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_war_plan_gold } }
-				}
-				AND = {
-					has_country_flag = ht_focus_com
-					event_target:ht_focus_state = {
-						OWNER = {
-							has_focus_tree = usa_focus
-							NOT = { has_completed_focus = USA_war_plan_gold }
-						}
-					}
-				}
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = {
-				owner = {
-					if = {
-						limit = { ROOT = { has_country_flag = ht_focus_unc } }
-						uncomplete_national_focus = { focus = USA_war_plan_gold uncomplete_children = yes refund_political_power = yes }
-					}
-					else = {
-						complete_national_focus = USA_war_plan_gold
 					}
 					save_global_event_target_as = ht_note_fp_a
 				}
@@ -205738,6 +205364,53 @@ host_tool_focus_category = {
 			}
 		}
 	}
+	ht_fp_USA_war_powers_act = {
+		icon = generic_research
+		cost = 0
+		ai_will_do = { factor = 0 }
+		visible = {
+			event_target:ht_focus_state = { owner = { exists = yes } }
+			OR = {
+				AND = {
+					has_country_flag = ht_focus_unc
+					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_war_powers_act } }
+				}
+				AND = {
+					has_country_flag = ht_focus_com
+					event_target:ht_focus_state = {
+						OWNER = {
+							has_focus_tree = usa_focus
+							NOT = { has_completed_focus = USA_war_powers_act }
+							AND = {
+
+			congress_high_support_trigger = yes
+			fascism > 0.3
+		
+							}
+						}
+					}
+				}
+			}
+		}
+		complete_effect = {
+			if = {
+				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
+			event_target:ht_focus_state = {
+				owner = {
+					if = {
+						limit = { ROOT = { has_country_flag = ht_focus_unc } }
+						uncomplete_national_focus = { focus = USA_war_powers_act uncomplete_children = yes refund_political_power = yes }
+					}
+					else = {
+						complete_national_focus = USA_war_powers_act
+					}
+					save_global_event_target_as = ht_note_fp_a
+				}
+			}
+			if = { limit = { NOT = { has_country_flag = ht_notify_cd } } set_country_flag = { flag = ht_notify_cd days = 1 } news_event = { id = hosttool.73 } }
+			}
+		}
+	}
 	ht_fp_USA_war_propaganda = {
 		icon = generic_research
 		cost = 0
@@ -205822,47 +205495,6 @@ host_tool_focus_category = {
 					}
 					else = {
 						complete_national_focus = USA_wartime_industry
-					}
-					save_global_event_target_as = ht_note_fp_a
-				}
-			}
-			if = { limit = { NOT = { has_country_flag = ht_notify_cd } } set_country_flag = { flag = ht_notify_cd days = 1 } news_event = { id = hosttool.73 } }
-			}
-		}
-	}
-	ht_fp_USA_women_army_corp = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = {
-					has_country_flag = ht_focus_unc
-					event_target:ht_focus_state = { OWNER = { has_completed_focus = USA_women_army_corp } }
-				}
-				AND = {
-					has_country_flag = ht_focus_com
-					event_target:ht_focus_state = {
-						OWNER = {
-							has_focus_tree = usa_focus
-							NOT = { has_completed_focus = USA_women_army_corp }
-						}
-					}
-				}
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = {
-				owner = {
-					if = {
-						limit = { ROOT = { has_country_flag = ht_focus_unc } }
-						uncomplete_national_focus = { focus = USA_women_army_corp uncomplete_children = yes refund_political_power = yes }
-					}
-					else = {
-						complete_national_focus = USA_women_army_corp
 					}
 					save_global_event_target_as = ht_note_fp_a
 				}

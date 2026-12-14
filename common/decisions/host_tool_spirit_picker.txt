@@ -7972,48 +7972,6 @@ host_tool_spirit_category = {
 			}
 		}
 	}
-	ht_sp_ENG_american_aid = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		fire_only_once = no
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = { has_country_flag = ht_spirit_remove event_target:ht_focus_state = { owner = { has_idea = ENG_american_aid } } }
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = { owner = {
-				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = ENG_american_aid }
-				else = { add_ideas = ENG_american_aid }
-			} }
-			}
-		}
-	}
-	ht_sp_ENG_american_payment = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		fire_only_once = no
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = { has_country_flag = ht_spirit_remove event_target:ht_focus_state = { owner = { has_idea = ENG_american_payment } } }
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = { owner = {
-				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = ENG_american_payment }
-				else = { add_ideas = ENG_american_payment }
-			} }
-			}
-		}
-	}
 	ht_sp_ENG_anti_submarine_training_school = {
 		icon = generic_research
 		cost = 0
@@ -39430,50 +39388,6 @@ host_tool_spirit_category = {
 			}
 		}
 	}
-	ht_sp_USA_SCAP = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		fire_only_once = no
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = { has_country_flag = ht_spirit_remove event_target:ht_focus_state = { owner = { has_idea = USA_SCAP } } }
-				AND = { has_country_flag = ht_spirit_add event_target:ht_focus_state = { owner = { NOT = { has_idea = USA_SCAP } OR = { has_focus_tree = usa_focus } } } }
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = { owner = {
-				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = USA_SCAP }
-				else = { add_ideas = USA_SCAP }
-			} }
-			}
-		}
-	}
-	ht_sp_USA_SHAEF = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		fire_only_once = no
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = { has_country_flag = ht_spirit_remove event_target:ht_focus_state = { owner = { has_idea = USA_SHAEF } } }
-				AND = { has_country_flag = ht_spirit_add event_target:ht_focus_state = { owner = { NOT = { has_idea = USA_SHAEF } OR = { has_focus_tree = usa_focus } } } }
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = { owner = {
-				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = USA_SHAEF }
-				else = { add_ideas = USA_SHAEF }
-			} }
-			}
-		}
-	}
 	ht_sp_USA_accumulated_wealth_tax_act = {
 		icon = generic_research
 		cost = 0
@@ -39535,28 +39449,6 @@ host_tool_spirit_category = {
 			event_target:ht_focus_state = { owner = {
 				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = USA_airborne_divisions }
 				else = { add_ideas = USA_airborne_divisions }
-			} }
-			}
-		}
-	}
-	ht_sp_USA_all_in = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		fire_only_once = no
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = { has_country_flag = ht_spirit_remove event_target:ht_focus_state = { owner = { has_idea = USA_all_in } } }
-				AND = { has_country_flag = ht_spirit_add event_target:ht_focus_state = { owner = { NOT = { has_idea = USA_all_in } OR = { has_focus_tree = usa_focus } } } }
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = { owner = {
-				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = USA_all_in }
-				else = { add_ideas = USA_all_in }
 			} }
 			}
 		}
@@ -39649,28 +39541,6 @@ host_tool_spirit_category = {
 			}
 		}
 	}
-	ht_sp_USA_civilian_industry = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		fire_only_once = no
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = { has_country_flag = ht_spirit_remove event_target:ht_focus_state = { owner = { has_idea = USA_civilian_industry } } }
-				AND = { has_country_flag = ht_spirit_add event_target:ht_focus_state = { owner = { NOT = { has_idea = USA_civilian_industry } OR = { has_focus_tree = usa_focus } } } }
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = { owner = {
-				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = USA_civilian_industry }
-				else = { add_ideas = USA_civilian_industry }
-			} }
-			}
-		}
-	}
 	ht_sp_USA_department_of_defense = {
 		icon = generic_research
 		cost = 0
@@ -39688,49 +39558,6 @@ host_tool_spirit_category = {
 			event_target:ht_focus_state = { owner = {
 				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = USA_department_of_defense }
 				else = { add_ideas = USA_department_of_defense }
-			} }
-			}
-		}
-	}
-	ht_sp_USA_establishing_the_gold_standard = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		fire_only_once = no
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = { has_country_flag = ht_spirit_remove event_target:ht_focus_state = { owner = { has_idea = USA_establishing_the_gold_standard } } }
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = { owner = {
-				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = USA_establishing_the_gold_standard }
-				else = { add_ideas = USA_establishing_the_gold_standard }
-			} }
-			}
-		}
-	}
-	ht_sp_USA_ford_assembly_plant = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		fire_only_once = no
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = { has_country_flag = ht_spirit_remove event_target:ht_focus_state = { owner = { has_idea = USA_ford_assembly_plant } } }
-				AND = { has_country_flag = ht_spirit_add event_target:ht_focus_state = { owner = { NOT = { has_idea = USA_ford_assembly_plant } OR = { has_focus_tree = usa_focus } } } }
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = { owner = {
-				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = USA_ford_assembly_plant }
-				else = { add_ideas = USA_ford_assembly_plant }
 			} }
 			}
 		}
@@ -39765,7 +39592,6 @@ host_tool_spirit_category = {
 			event_target:ht_focus_state = { owner = { exists = yes } }
 			OR = {
 				AND = { has_country_flag = ht_spirit_remove event_target:ht_focus_state = { owner = { has_idea = USA_gold_standard } } }
-				AND = { has_country_flag = ht_spirit_add event_target:ht_focus_state = { owner = { NOT = { has_idea = USA_gold_standard } OR = { has_focus_tree = usa_focus } } } }
 			}
 		}
 		complete_effect = {
@@ -39774,27 +39600,6 @@ host_tool_spirit_category = {
 			event_target:ht_focus_state = { owner = {
 				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = USA_gold_standard }
 				else = { add_ideas = USA_gold_standard }
-			} }
-			}
-		}
-	}
-	ht_sp_USA_gold_standard_2 = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		fire_only_once = no
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = { has_country_flag = ht_spirit_remove event_target:ht_focus_state = { owner = { has_idea = USA_gold_standard_2 } } }
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = { owner = {
-				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = USA_gold_standard_2 }
-				else = { add_ideas = USA_gold_standard_2 }
 			} }
 			}
 		}
@@ -39894,6 +39699,7 @@ host_tool_spirit_category = {
 			event_target:ht_focus_state = { owner = { exists = yes } }
 			OR = {
 				AND = { has_country_flag = ht_spirit_remove event_target:ht_focus_state = { owner = { has_idea = USA_labour_management_relations_act } } }
+				AND = { has_country_flag = ht_spirit_add event_target:ht_focus_state = { owner = { NOT = { has_idea = USA_labour_management_relations_act } OR = { has_focus_tree = usa_focus } } } }
 			}
 		}
 		complete_effect = {
@@ -39915,7 +39721,6 @@ host_tool_spirit_category = {
 			event_target:ht_focus_state = { owner = { exists = yes } }
 			OR = {
 				AND = { has_country_flag = ht_spirit_remove event_target:ht_focus_state = { owner = { has_idea = USA_lend_lease_act_dummy } } }
-				AND = { has_country_flag = ht_spirit_add event_target:ht_focus_state = { owner = { NOT = { has_idea = USA_lend_lease_act_dummy } OR = { has_focus_tree = usa_focus } } } }
 			}
 		}
 		complete_effect = {
@@ -40185,27 +39990,6 @@ host_tool_spirit_category = {
 			}
 		}
 	}
-	ht_sp_USA_overlord = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		fire_only_once = no
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = { has_country_flag = ht_spirit_remove event_target:ht_focus_state = { owner = { has_idea = USA_overlord } } }
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = { owner = {
-				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = USA_overlord }
-				else = { add_ideas = USA_overlord }
-			} }
-			}
-		}
-	}
 	ht_sp_USA_prepare_intervention = {
 		icon = generic_research
 		cost = 0
@@ -40236,6 +40020,7 @@ host_tool_spirit_category = {
 			event_target:ht_focus_state = { owner = { exists = yes } }
 			OR = {
 				AND = { has_country_flag = ht_spirit_remove event_target:ht_focus_state = { owner = { has_idea = USA_privatization } } }
+				AND = { has_country_flag = ht_spirit_add event_target:ht_focus_state = { owner = { NOT = { has_idea = USA_privatization } OR = { has_focus_tree = usa_focus } } } }
 			}
 		}
 		complete_effect = {
@@ -40244,27 +40029,6 @@ host_tool_spirit_category = {
 			event_target:ht_focus_state = { owner = {
 				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = USA_privatization }
 				else = { add_ideas = USA_privatization }
-			} }
-			}
-		}
-	}
-	ht_sp_USA_repair_yards = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		fire_only_once = no
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = { has_country_flag = ht_spirit_remove event_target:ht_focus_state = { owner = { has_idea = USA_repair_yards } } }
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = { owner = {
-				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = USA_repair_yards }
-				else = { add_ideas = USA_repair_yards }
 			} }
 			}
 		}
@@ -40286,49 +40050,6 @@ host_tool_spirit_category = {
 			event_target:ht_focus_state = { owner = {
 				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = USA_state_funds_refused }
 				else = { add_ideas = USA_state_funds_refused }
-			} }
-			}
-		}
-	}
-	ht_sp_USA_staunch_isolationists = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		fire_only_once = no
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = { has_country_flag = ht_spirit_remove event_target:ht_focus_state = { owner = { has_idea = USA_staunch_isolationists } } }
-				AND = { has_country_flag = ht_spirit_add event_target:ht_focus_state = { owner = { NOT = { has_idea = USA_staunch_isolationists } OR = { has_focus_tree = usa_focus } } } }
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = { owner = {
-				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = USA_staunch_isolationists }
-				else = { add_ideas = USA_staunch_isolationists }
-			} }
-			}
-		}
-	}
-	ht_sp_USA_tariffs = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		fire_only_once = no
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = { has_country_flag = ht_spirit_remove event_target:ht_focus_state = { owner = { has_idea = USA_tariffs } } }
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = { owner = {
-				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = USA_tariffs }
-				else = { add_ideas = USA_tariffs }
 			} }
 			}
 		}
@@ -40399,28 +40120,6 @@ host_tool_spirit_category = {
 			}
 		}
 	}
-	ht_sp_USA_vic_plan = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		fire_only_once = no
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = { has_country_flag = ht_spirit_remove event_target:ht_focus_state = { owner = { has_idea = USA_vic_plan } } }
-				AND = { has_country_flag = ht_spirit_add event_target:ht_focus_state = { owner = { NOT = { has_idea = USA_vic_plan } OR = { has_focus_tree = usa_focus } } } }
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = { owner = {
-				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = USA_vic_plan }
-				else = { add_ideas = USA_vic_plan }
-			} }
-			}
-		}
-	}
 	ht_sp_USA_war_department = {
 		icon = generic_research
 		cost = 0
@@ -40452,6 +40151,7 @@ host_tool_spirit_category = {
 			event_target:ht_focus_state = { owner = { exists = yes } }
 			OR = {
 				AND = { has_country_flag = ht_spirit_remove event_target:ht_focus_state = { owner = { has_idea = USA_war_powers_act } } }
+				AND = { has_country_flag = ht_spirit_add event_target:ht_focus_state = { owner = { NOT = { has_idea = USA_war_powers_act } OR = { has_focus_tree = usa_focus } } } }
 			}
 		}
 		complete_effect = {
@@ -40482,28 +40182,6 @@ host_tool_spirit_category = {
 			event_target:ht_focus_state = { owner = {
 				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = USA_womens_armed_service_integration_act }
 				else = { add_ideas = USA_womens_armed_service_integration_act }
-			} }
-			}
-		}
-	}
-	ht_sp_USA_womens_armed_service_integration_act_ii = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		fire_only_once = no
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = { has_country_flag = ht_spirit_remove event_target:ht_focus_state = { owner = { has_idea = USA_womens_armed_service_integration_act_ii } } }
-				AND = { has_country_flag = ht_spirit_add event_target:ht_focus_state = { owner = { NOT = { has_idea = USA_womens_armed_service_integration_act_ii } OR = { has_focus_tree = usa_focus } } } }
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = { owner = {
-				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = USA_womens_armed_service_integration_act_ii }
-				else = { add_ideas = USA_womens_armed_service_integration_act_ii }
 			} }
 			}
 		}
@@ -40927,28 +40605,6 @@ host_tool_spirit_category = {
 			event_target:ht_focus_state = { owner = {
 				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = air_war_plans_division_focus }
 				else = { add_ideas = air_war_plans_division_focus }
-			} }
-			}
-		}
-	}
-	ht_sp_allied_vic_plan = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		fire_only_once = no
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = { has_country_flag = ht_spirit_remove event_target:ht_focus_state = { owner = { has_idea = allied_vic_plan } } }
-				AND = { has_country_flag = ht_spirit_add event_target:ht_focus_state = { owner = { NOT = { has_idea = allied_vic_plan } OR = { has_focus_tree = usa_focus } } } }
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = { owner = {
-				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = allied_vic_plan }
-				else = { add_ideas = allied_vic_plan }
 			} }
 			}
 		}
@@ -45651,27 +45307,6 @@ host_tool_spirit_category = {
 			event_target:ht_focus_state = { owner = {
 				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = imperial_glory_idea }
 				else = { add_ideas = imperial_glory_idea }
-			} }
-			}
-		}
-	}
-	ht_sp_incendiary_bombs = {
-		icon = generic_research
-		cost = 0
-		ai_will_do = { factor = 0 }
-		fire_only_once = no
-		visible = {
-			event_target:ht_focus_state = { owner = { exists = yes } }
-			OR = {
-				AND = { has_country_flag = ht_spirit_remove event_target:ht_focus_state = { owner = { has_idea = incendiary_bombs } } }
-			}
-		}
-		complete_effect = {
-			if = {
-				limit = { event_target:ht_focus_state = { owner = { exists = yes } } }
-			event_target:ht_focus_state = { owner = {
-				if = { limit = { ROOT = { has_country_flag = ht_spirit_remove } } remove_ideas = incendiary_bombs }
-				else = { add_ideas = incendiary_bombs }
 			} }
 			}
 		}
