@@ -4,7 +4,7 @@ defined_text = {
     text = {
         trigger = {
             has_game_rule = {
-                rule = horst_host_country
+                rule = select_host_country
                 option = GER
             }
         }
@@ -13,7 +13,7 @@ defined_text = {
     text = {
         trigger = {
             has_game_rule = {
-                rule = horst_host_country
+                rule = select_host_country
                 option = ITA
             }
         }
@@ -22,16 +22,7 @@ defined_text = {
     text = {
         trigger = {
             has_game_rule = {
-                rule = horst_host_country
-                option = SPR
-            }
-        }
-        localization_key = "Spain"
-    }
-    text = {
-        trigger = {
-            has_game_rule = {
-                rule = horst_host_country
+                rule = select_host_country
                 option = ROM
             }
         }
@@ -40,7 +31,7 @@ defined_text = {
     text = {
         trigger = {
             has_game_rule = {
-                rule = horst_host_country
+                rule = select_host_country
                 option = HUN
             }
         }
@@ -49,16 +40,7 @@ defined_text = {
     text = {
         trigger = {
             has_game_rule = {
-                rule = horst_host_country
-                option = FIN
-            }
-        }
-        localization_key = "Finland"
-    }
-    text = {
-        trigger = {
-            has_game_rule = {
-                rule = horst_host_country
+                rule = select_host_country
                 option = BUL
             }
         }
@@ -67,25 +49,16 @@ defined_text = {
     text = {
         trigger = {
             has_game_rule = {
-                rule = horst_host_country
-                option = JAP
+                rule = select_host_country
+                option = FIN
             }
         }
-        localization_key = "Japan"
+        localization_key = "Finland"
     }
     text = {
         trigger = {
             has_game_rule = {
-                rule = horst_host_country
-                option = MAN
-            }
-        }
-        localization_key = "Manchukuo"
-    }
-    text = {
-        trigger = {
-            has_game_rule = {
-                rule = horst_host_country
+                rule = select_host_country
                 option = ENG
             }
         }
@@ -94,7 +67,7 @@ defined_text = {
     text = {
         trigger = {
             has_game_rule = {
-                rule = horst_host_country
+                rule = select_host_country
                 option = USA
             }
         }
@@ -103,25 +76,7 @@ defined_text = {
     text = {
         trigger = {
             has_game_rule = {
-                rule = horst_host_country
-                option = FRA
-            }
-        }
-        localization_key = "France"
-    }
-    text = {
-        trigger = {
-            has_game_rule = {
-                rule = horst_host_country
-                option = RAJ
-            }
-        }
-        localization_key = "British Raj"
-    }
-    text = {
-        trigger = {
-            has_game_rule = {
-                rule = horst_host_country
+                rule = select_host_country
                 option = CAN
             }
         }
@@ -130,16 +85,7 @@ defined_text = {
     text = {
         trigger = {
             has_game_rule = {
-                rule = horst_host_country
-                option = AST
-            }
-        }
-        localization_key = "Australia"
-    }
-    text = {
-        trigger = {
-            has_game_rule = {
-                rule = horst_host_country
+                rule = select_host_country
                 option = SAF
             }
         }
@@ -148,16 +94,52 @@ defined_text = {
     text = {
         trigger = {
             has_game_rule = {
-                rule = horst_host_country
-                option = MEX
+                rule = select_host_country
+                option = RAJ
             }
         }
-        localization_key = "Mexico"
+        localization_key = "British Raj"
     }
     text = {
         trigger = {
             has_game_rule = {
-                rule = horst_host_country
+                rule = select_host_country
+                option = AST
+            }
+        }
+        localization_key = "Australia"
+    }
+    text = {
+        trigger = {
+            has_game_rule = {
+                rule = select_host_country
+                option = JAP
+            }
+        }
+        localization_key = "Japan"
+    }
+    text = {
+        trigger = {
+            has_game_rule = {
+                rule = select_host_country
+                option = SOV
+            }
+        }
+        localization_key = "Soviet Union"
+    }
+    text = {
+        trigger = {
+            has_game_rule = {
+                rule = select_host_country
+                option = FRA
+            }
+        }
+        localization_key = "France"
+    }
+    text = {
+        trigger = {
+            has_game_rule = {
+                rule = select_host_country
                 option = BRA
             }
         }
@@ -166,11 +148,38 @@ defined_text = {
     text = {
         trigger = {
             has_game_rule = {
-                rule = horst_host_country
-                option = SOV
+                rule = select_host_country
+                option = MEX
             }
         }
-        localization_key = "Soviet Union"
+        localization_key = "Mexico"
+    }
+    text = {
+        trigger = {
+            has_game_rule = {
+                rule = select_host_country
+                option = SPR
+            }
+        }
+        localization_key = "Spain"
+    }
+    text = {
+        trigger = {
+            has_game_rule = {
+                rule = select_host_country
+                option = PHI
+            }
+        }
+        localization_key = "Philippines"
+    }
+    text = {
+        trigger = {
+            has_game_rule = {
+                rule = select_host_country
+                option = DEN
+            }
+        }
+        localization_key = "Denmark"
     }
 }
 
