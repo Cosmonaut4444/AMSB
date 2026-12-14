@@ -10,7 +10,6 @@ state = {
 
 		owner = RAJ
 		add_core_of = WST
-		add_core_of = FSA
 
 		victory_points = {
 			5074 2 # Aden 
@@ -24,8 +23,10 @@ state = {
 			}
 		}
 
-		1939.1.1 = {
-			owner = ENG
+		1936.1.1.14 = {
+			owner = WST
+			controller = WST
+			#add_core_of = WST
 		}
 
 	}

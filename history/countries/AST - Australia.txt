@@ -137,7 +137,7 @@ if = {
 	recruit_character = AST_jacob_vouza
 	recruit_character = AST_geoffrey_street
 	recruit_character = AST_florence_v._mckenzie
-	recruit_character = AST_eric_l._lloyd
+	#ZHM-REVIEW character not defined: recruit_character = AST_eric_l._lloyd
 	recruit_character = AST_jack_lang
 	recruit_character = AST_dorothy_tangney
 	recruit_character = AST_arthur_fadden
@@ -444,7 +444,7 @@ set_popularities = {
 	communism = 2
 }
 
-set_convoys = 125
+set_convoys = 100
 
 1939.1.1 = {
 	set_politics = {
@@ -459,7 +459,7 @@ set_convoys = 125
 		communism = 1
 	}
 
-	set_convoys = 125
+	set_convoys = 100
 }
 
 IF = {
@@ -911,7 +911,7 @@ set_variable = { AST_citizen_army_spirit_army_non_core_attack_factor = -0.25 }
 set_variable = { AST_citizen_army_spirit_army_non_core_defence_factor = -0.25 }
 
 #Australian Military Forces
-set_variable = { AST_australian_military_forces_spirit_army_org_factor = 0.05 }
+set_variable = { AST_australian_military_forces_spirit_army_org_factor = 0.00 } # was 0.05
 set_variable = { AST_australian_military_forces_spirit_coordination_bonus = 0 }
 set_variable = { AST_australian_military_forces_spirit_army_org_regain = 0 }
 set_variable = { AST_australian_military_forces_spirit_army_defence_factor = 0 }
@@ -972,4 +972,5 @@ set_variable = { AST_vichy_transfer_count = 0 }
 #AFM Decision System
 set_variable = { AST_call_on_fascists_cost = 20 }
 
-set_technology = { marines = 1 paratroopers = 1 tech_mountaineers = 1 rangers_tech = 1 }
+
+

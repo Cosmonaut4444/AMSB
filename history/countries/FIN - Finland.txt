@@ -523,8 +523,8 @@ set_grand_doctrine = new_operational_integrity
 	}
 
 	# These templates would otherwise not be unlocked
-	load_oob = "unlock_motorized"
-	load_oob = "unlock_tanks_mot"
+	#ZHM-REVIEW oob file missing: load_oob = "unlock_motorized"
+	#ZHM-REVIEW oob file missing: load_oob = "unlock_tanks_mot"
 	
 	### FOCUS TREE ###
 	#1936
@@ -748,7 +748,7 @@ if = {
 				suspension_type_slot = tank_bogie_suspension
 				armor_type_slot = tank_riveted_armor
 				engine_type_slot = tank_gasoline_engine
-				special_type_slot_2 = secondary_turret_hmg
+				special_type_slot_1 = secondary_turret_hmg
 			}
 			upgrades = {
 				tank_nsb_armor_upgrade = 3
@@ -761,10 +761,10 @@ if = {
 
 		add_equipment_to_stockpile = { 
 			type = light_tank_chassis_0
+			variant_name = "Vickers 6 ton A"
 			amount = 26
 			producer = ENG
 		}
 	}
 }
 
-set_technology = { marines = 1 paratroopers = 1 tech_mountaineers = 1 rangers_tech = 1 }

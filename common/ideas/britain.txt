@@ -422,7 +422,7 @@ ideas = {
 
 			modifier = {
 				special_forces_cap = 0.05
-				#AMSB_trainfix special_forces_training_time_factor = -0.1
+				special_forces_training_time_factor = -0.1
 			}
 
 			picture = eng_special_air_service
@@ -444,7 +444,7 @@ ideas = {
 			}
 
 			modifier = {
-				max_command_power = 25
+				max_command_power = 20
 				command_power_gain_mult = 0.1
 				planning_speed = 0.1
 			}
@@ -1895,9 +1895,9 @@ ideas = {
 			removal_cost = -1
 						
 			modifier = {
-				refit_ic_cost = -0.2
+				refit_ic_cost = -0.1
 				refit_speed = 0.1
-				repair_speed_factor = 0.25
+				repair_speed_factor = 0.1
 			}
 		}
 

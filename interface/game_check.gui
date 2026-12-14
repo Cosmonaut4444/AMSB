@@ -1,0 +1,886 @@
+@RULE_ICON_X = 10
+@RULE_NAME_X = 55
+@RULE_STATUS_X = 240
+
+guiTypes = {
+@STATUS_TEXT_X = 240
+@GAMERULE_ICONS_X = 10
+@GAMERULE_NAMES_X = 55
+# changes for icons are +35
+# changes for names etc are +45
+    containerWindowType = {
+        name = "check_non_default_rules_ui_window"
+        position = { x = 0 y = 0 }
+        size = { width = 100% height = 500 }
+        verticalScrollbar = "right_vertical_slider"
+        margin = { top = 10 bottom = 10 }
+
+        background = {
+            name = "Background"
+            quadTextureSprite = "GFX_tiled_window_transparent"
+        }
+
+        # Select Country For Host Tool (changed)
+        iconType = {
+            name = "horst_host_country_icon_changed"
+            spriteType = "GFX_volunteers"
+            position = { x = @GAMERULE_ICONS_X y = 0 }
+            
+        }
+        instantTextBoxType = {
+            name = "horst_host_country_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 0 }
+            font = "hoi_18mbs"
+            text = "Select Country For Host Tool"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "horst_host_country_status_changed"
+            position = { x = @STATUS_TEXT_X y = 0 }
+            font = "hoi_18mbs"
+            text = "[GetHorstHostCountryStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # Soviet LL Rule (Changed)
+        iconType = {
+            name = "soviet_ll_rule_icon_changed"
+            spriteType = "GFX_decision_SWI_support_humanitarian_efforts"
+            position = { x = @GAMERULE_ICONS_X y = 45 }
+        }
+        instantTextBoxType = {
+            name = "soviet_ll_rule_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 50 }
+            font = "hoi_18mbs"
+            text = "Soviet Lend Lease"
+            maxWidth = 180
+        }
+        instantTextBoxType = {
+            name = "soviet_ll_rule_status_changed"
+            position = { x = @STATUS_TEXT_X y = 50 }
+            font = "hoi_18mbs"
+            text = "[GetSovietLendLeaseStatus]"
+            format = center
+            maxwidth = 110
+        }
+
+         # Japan LL Rule (Changed)
+        iconType = {
+            name = "japan_ll_rule_icon_changed"
+            spriteType = "GFX_decision_SWI_support_humanitarian_efforts"
+            position = { x = @GAMERULE_ICONS_X y = 95 }
+        }
+        instantTextBoxType = {
+            name = "japan_ll_rule_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 100 }
+            font = "hoi_18mbs"
+            text = "Japan Lend Lease"
+            maxWidth = 180
+        }
+        instantTextBoxType = {
+            name = "japan_ll_rule_status_changed"
+            position = { x = @STATUS_TEXT_X y = 100 }
+            font = "hoi_18mbs"
+            text = "[GetJapanLendLeaseStatus]"
+            format = center
+            maxwidth = 110
+        }
+
+         # Finland LL Rule (Changed)
+        iconType = {
+            name = "finland_ll_rule_icon_changed"
+            spriteType = "GFX_decision_SWI_support_humanitarian_efforts"
+            position = { x = @GAMERULE_ICONS_X y = 145 }
+        }
+        instantTextBoxType = {
+            name = "finland_ll_rule_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 150 }
+            font = "hoi_18mbs"
+            text = "Finland Lend Lease"
+            maxWidth = 180
+        }
+        instantTextBoxType = {
+            name = "finland_ll_rule_status_changed"
+            position = { x = @STATUS_TEXT_X y = 150 }
+            font = "hoi_18mbs"
+            text = "[GetFinlandLendLeaseStatus]"
+            format = center
+            maxwidth = 110
+        }
+
+        # Noob Nation LL Rule (Changed)
+        iconType = {
+            name = "noob_nation_ll_rule_icon_changed"
+            spriteType = "GFX_decision_SWI_support_humanitarian_efforts"
+            position = { x = @GAMERULE_ICONS_X y = 195 }
+        }
+        instantTextBoxType = {
+            name = "noob_nation_ll_rule_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 200 }
+            font = "hoi_18mbs"
+            text = "Noob Nation Lend Lease"
+            maxWidth = 180
+        }
+        instantTextBoxType = {
+            name = "noob_nation_ll_rule_status_changed"
+            position = { x = @STATUS_TEXT_X y = 200 }
+            font = "hoi_18mbs"
+            text = "[GetNoobNationLendLeaseStatus]"
+            format = center
+            maxwidth = 110
+        }
+
+        # Ground Support doctrines are... (changed)
+        iconType = {
+            name = "cas_doctrines_status_icon_changed"
+            spriteType = "GFX_decision_generic_air"
+            position = { x = @GAMERULE_ICONS_X y = 245 }
+            
+        }
+        instantTextBoxType = {
+            name = "cas_doctrines_status_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 250 }
+            font = "hoi_18mbs"
+            text = "Ground Support doctrines"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "cas_doctrines_status_status_changed"
+            position = { x = @STATUS_TEXT_X y = 250 }
+            font = "hoi_18mbs"
+            text = "[GetCasDoctrinesStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        iconType = {
+            name = "tactical_withdrawal_rule_icon_changed"
+            spriteType = "GFX_decision_generic_army_support"
+            position = { x = @GAMERULE_ICONS_X y = 295 }
+            
+        }
+        instantTextBoxType = {
+            name = "tactical_withdrawal_rule_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 300 }
+            font = "hoi_18mbs"
+            text = "Tactical Withdrawal Status"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "tactical_withdrawal_rule_status_changed"
+            position = { x = @STATUS_TEXT_X y = 300 }
+            font = "hoi_18mbs"
+            text = "[GetTacticalWithdrawalRuleStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # Allies Pre-Grind (changed)
+        iconType = {
+            name = "allied_pre_grind_icon_changed"
+            spriteType = "GFX_decision_category_eng_imperial_conference"
+            position = { x = 5 y = 345 }
+           
+        }
+        instantTextBoxType = {
+            name = "allied_pre_grind_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 350 }
+            font = "hoi_18mbs"
+            text = "Allies Pre-Grind"
+            maxWidth = 180
+           
+        }
+        instantTextBoxType = {
+            name = "allied_pre_grind_status_changed"
+            position = { x = @STATUS_TEXT_X y = 350 }
+            font = "hoi_18mbs"
+            text = "[GetAlliedPreGrindStatus]"
+            format = center
+            maxwidth = 110
+           
+        }
+
+        # Allies AC Status (changed)
+        iconType = {
+            name = "allies_ac_rule_icon_changed"
+            spriteType = "GFX_decision_SWE_set_air_budget"
+            position = { x = @GAMERULE_ICONS_X y = 395 }
+            
+        }
+        instantTextBoxType = {
+            name = "allies_ac_rule_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 400 }
+            font = "hoi_18mbs"
+            text = "Allies AC Status"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "allies_ac_rule_status_changed"
+            position = { x = @STATUS_TEXT_X y = 400 }
+            font = "hoi_18mbs"
+            text = "[GetAlliesAcRuleStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # Axis Fuel Spirit (changed)
+        iconType = {
+            name = "axis_fuel_spirit_icon_changed"
+            spriteType = "GFX_decision_oil"
+            position = { x = @GAMERULE_ICONS_X y = 445 }
+            
+        }
+        instantTextBoxType = {
+            name = "axis_fuel_spirit_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 450 }
+            font = "hoi_18mbs"
+            text = "Axis Fuel Spirit"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "axis_fuel_spirit_status_changed"
+            position = { x = @STATUS_TEXT_X y = 450 }
+            font = "hoi_18mbs"
+            text = "[GetAxisFuelSpiritStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # Italy Alt-Hist Paths (changed)
+        iconType = {
+            name = "italy_alt_hist_icon_changed"
+            spriteType = "GFX_decision_ITA_claim_yugo_4"
+            position = { x = @GAMERULE_ICONS_X y = 495 }
+            
+        }
+        instantTextBoxType = {
+            name = "italy_alt_hist_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 500 }
+            font = "hoi_18mbs"
+            text = "Italy Alt-Hist Paths"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "italy_alt_hist_status_changed"
+            position = { x = @STATUS_TEXT_X y = 500 }
+            font = "hoi_18mbs"
+            text = "[GetItalyAltHistStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # Soviet 4th Research Slot (changed)
+        iconType = {
+            name = "soviet_research_slot_icon_changed"
+            spriteType = "GFX_decision_SOV_secure_the_administration"
+            position = { x = @GAMERULE_ICONS_X y = 545 }
+            
+        }
+        instantTextBoxType = {
+            name = "soviet_research_slot_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 550 }
+            font = "hoi_18mbs"
+            text = "Soviet 4th Research Slot"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "soviet_research_slot_status_changed"
+            position = { x = @STATUS_TEXT_X y = 550 }
+            font = "hoi_18mbs"
+            text = "[GetSovietResearchSlotStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # Soviet Collectivized Economy (changed)
+        iconType = {
+            name = "soviet_collectivized_economy_icon_changed"
+            spriteType = "GFX_decision_SOV_secure_the_administration"
+            position = { x = @GAMERULE_ICONS_X y = 595 }
+           
+        }
+        instantTextBoxType = {
+            name = "soviet_collectivized_economy_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 600 }
+            font = "hoi_18mbs"
+            text = "Soviet Collectivized Economy"
+            maxWidth = 180
+           
+        }
+        instantTextBoxType = {
+            name = "soviet_collectivized_economy_status_changed"
+            position = { x = @STATUS_TEXT_X y = 600 }
+            font = "hoi_18mbs"
+            text = "[GetSovietCollectivizedEconomyStatus]"
+            format = center
+            maxwidth = 110
+           
+        }
+
+        # Soviet Eradicate Western Fascism (changed)
+        iconType = {
+            name = "soviet_eradicate_western_fascism_rule_icon_changed"
+            spriteType = "GFX_decision_SOV_secure_the_administration"
+            position = { x = @GAMERULE_ICONS_X y = 645 }
+            
+        }
+        instantTextBoxType = {
+            name = "soviet_eradicate_western_fascism_rule_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 650 }
+            font = "hoi_18mbs"
+            text = "Soviet Eradicate Western Fascism"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "soviet_eradicate_western_fascism_rule_status_changed"
+            position = { x = @STATUS_TEXT_X y = 650 }
+            font = "hoi_18mbs"
+            text = "[GetSovietEradicateWesternFascismRuleStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # German Czech Manufacturers (changed)
+        iconType = {
+            name = "Germany_czech_manufacturers_icon_changed"
+            spriteType = "GFX_decision_generic_GER_flag"
+            position = { x = @GAMERULE_ICONS_X y = 695 }
+            
+        }
+        instantTextBoxType = {
+            name = "Germany_czech_manufacturers_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 700 }
+            font = "hoi_18mbs"
+            text = "German Czech Manufacturers"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "Germany_czech_manufacturers_status_changed"
+            position = { x = @STATUS_TEXT_X y = 700 }
+            font = "hoi_18mbs"
+            text = "[GetGermanyCzechManufacturersStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # German Prioritize Economic Growth (changed)
+        iconType = {
+            name = "Germany_Wirtschaftswunder_icon_changed"
+            spriteType = "GFX_decision_ger_mefo_bills"
+            position = { x = @GAMERULE_ICONS_X y = 745 }
+            
+        }
+        instantTextBoxType = {
+            name = "Germany_Wirtschaftswunder_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 750 }
+            font = "hoi_18mbs"
+            text = "German Prioritize Economic Growth"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "Germany_Wirtschaftswunder_status_changed"
+            position = { x = @STATUS_TEXT_X y = 750 }
+            font = "hoi_18mbs"
+            text = "[GetGermanyWirtschaftswunderStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # Cancel MEFO Bills (changed)
+        iconType = {
+            name = "Germany_Cancel_Mefo_icon_changed"
+            spriteType = "GFX_decision_ger_mefo_bills"
+            position = { x = @GAMERULE_ICONS_X y = 795 }
+            
+        }
+        instantTextBoxType = {
+            name = "Germany_Cancel_Mefo_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 800 }
+            font = "hoi_18mbs"
+            text = "Cancel MEFO Bills"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "Germany_Cancel_Mefo_status_changed"
+            position = { x = @STATUS_TEXT_X y = 800 }
+            font = "hoi_18mbs"
+            text = "[GetGermanyCancelMefoStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # Fate of Yugoslavia (changed)
+        iconType = {
+            name = "Germany_Fate_of_yugo_icon_changed"
+            spriteType = "GFX_decision_generic_GER_flag"
+            position = { x = @GAMERULE_ICONS_X y = 845 }
+            
+        }
+        instantTextBoxType = {
+            name = "Germany_Fate_of_yugo_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 850 }
+            font = "hoi_18mbs"
+            text = "Fate of Yugoslavia"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "Germany_Fate_of_yugo_status_changed"
+            position = { x = @STATUS_TEXT_X y = 850 }
+            font = "hoi_18mbs"
+            text = "[GetGermanyFateOfYugoStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # Urban Assault Vehicle (changed)
+        iconType = {
+            name = "urban_assault_vechile_icon_changed"
+            spriteType = "GFX_decision_generic_tank"
+            position = { x = @GAMERULE_ICONS_X y = 895 }
+            
+        }
+        instantTextBoxType = {
+            name = "urban_assault_vechile_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 900 }
+            font = "hoi_18mbs"
+            text = "Urban Assault Vehicle"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "urban_assault_vechile_status_changed"
+            position = { x = @STATUS_TEXT_X y = 900 }
+            font = "hoi_18mbs"
+            text = "[GetUrbanAssaultVechileStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # Railway Gun (changed)
+        iconType = {
+            name = "railway_gun_icon_changed"
+            spriteType = "GFX_decision_generic_ignite_civil_war"
+            position = { x = @GAMERULE_ICONS_X y = 945 }
+            
+        }
+        instantTextBoxType = {
+            name = "railway_gun_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 950 }
+            font = "hoi_18mbs"
+            text = "Railway Gun"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "railway_gun_status_changed"
+            position = { x = @STATUS_TEXT_X y = 950 }
+            font = "hoi_18mbs"
+            text = "[GetRailwayGunStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # Super Heavy Railway Gun (changed)
+        iconType = {
+            name = "super_heavy_railway_gun_icon_changed"
+            spriteType = "GFX_decision_generic_ignite_civil_war"
+            position = { x = @GAMERULE_ICONS_X y = 995 }
+            
+        }
+        instantTextBoxType = {
+            name = "super_heavy_railway_gun_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 1000 }
+            font = "hoi_18mbs"
+            text = "Super Heavy Railway Gun"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "super_heavy_railway_gun_status_changed"
+            position = { x = @STATUS_TEXT_X y = 1000 }
+            font = "hoi_18mbs"
+            text = "[GetSuperHeavyRailwayGunStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # Multi Charge LCG (changed)
+        iconType = {
+            name = "multi_charge_large_caliber_gun_icon_changed"
+            spriteType = "GFX_decision_generic_ignite_civil_war"
+            position = { x = @GAMERULE_ICONS_X y = 1045 }
+            
+        }
+        instantTextBoxType = {
+            name = "multi_charge_large_caliber_gun_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 1050 }
+            font = "hoi_18mbs"
+            text = "Multi Charge LCG"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "multi_charge_large_caliber_gun_status_changed"
+            position = { x = @STATUS_TEXT_X y = 1050 }
+            font = "hoi_18mbs"
+            text = "[GetMultiChargeLargeCaliberGunStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # Submarine 3 and 4 (changed)
+        iconType = {
+            name = "max_submarine_tech_icon_changed"
+            spriteType = "GFX_decision_generic_ignite_civil_war"
+            position = { x = @GAMERULE_ICONS_X y = 1095 }
+            
+        }
+        instantTextBoxType = {
+            name = "max_submarine_tech_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 1100 }
+            font = "hoi_18mbs"
+            text = "Submarine 3 and 4"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "max_submarine_tech_status_changed"
+            position = { x = @STATUS_TEXT_X y = 1100 }
+            font = "hoi_18mbs"
+            text = "[GetMaxSubmarineTechStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # Soviet Civ Boost (changed)
+        iconType = {
+            name = "sov_boost_icon_changed"
+            spriteType = "GFX_decision_generic_merge_plant_materiel"
+            position = { x = @GAMERULE_ICONS_X y = 1145 }
+            
+        }
+        instantTextBoxType = {
+            name = "sov_boost_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 1150 }
+            font = "hoi_18mbs"
+            text = "Soviet Civ Boost"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "sov_boost_status_changed"
+            position = { x = @STATUS_TEXT_X y = 1150 }
+            font = "hoi_18mbs"
+            text = "[GetSovBoostStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # German Civ Boost (changed)
+        iconType = {
+            name = "ger_boost_icon_changed"
+            spriteType = "GFX_decision_generic_merge_plant_materiel"
+            position = { x = @GAMERULE_ICONS_X y = 1195 }
+            
+        }
+        instantTextBoxType = {
+            name = "ger_boost_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 1200 }
+            font = "hoi_18mbs"
+            text = "German Civ Boost"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "ger_boost_status_changed"
+            position = { x = @STATUS_TEXT_X y = 1200 }
+            font = "hoi_18mbs"
+            text = "[GetGerBoostStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # Japan Civ Boost (changed)
+        iconType = {
+            name = "jap_boost_icon_changed"
+            spriteType = "GFX_decision_generic_merge_plant_materiel"
+            position = { x = @GAMERULE_ICONS_X y = 1245 }
+            
+        }
+        instantTextBoxType = {
+            name = "jap_boost_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 1250 }
+            font = "hoi_18mbs"
+            text = "Japan Civ Boost"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "jap_boost_status_changed"
+            position = { x = @STATUS_TEXT_X y = 1250 }
+            font = "hoi_18mbs"
+            text = "[GetJapBoostStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # Britain Civ Boost (changed)
+        iconType = {
+            name = "eng_boost_icon_changed"
+            spriteType = "GFX_decision_generic_merge_plant_materiel"
+            position = { x = @GAMERULE_ICONS_X y = 1295 }
+            
+        }
+        instantTextBoxType = {
+            name = "eng_boost_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 1300 }
+            font = "hoi_18mbs"
+            text = "Britain Civ Boost"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "eng_boost_status_changed"
+            position = { x = @STATUS_TEXT_X y = 1300 }
+            font = "hoi_18mbs"
+            text = "[GetEngBoostStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # Italy Civ Boost (changed)
+        iconType = {
+            name = "ita_boost_icon_changed"
+            spriteType = "GFX_decision_generic_merge_plant_materiel"
+            position = { x = @GAMERULE_ICONS_X y = 1345 }
+            
+        }
+        instantTextBoxType = {
+            name = "ita_boost_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 1350 }
+            font = "hoi_18mbs"
+            text = "Italy Civ Boost"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "ita_boost_status_changed"
+            position = { x = @STATUS_TEXT_X y = 1350 }
+            font = "hoi_18mbs"
+            text = "[GetItaBoostStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # French Civ Boost (changed)
+        iconType = {
+            name = "fra_boost_icon_changed"
+            spriteType = "GFX_decision_generic_merge_plant_materiel"
+            position = { x = @GAMERULE_ICONS_X y = 1395 }
+            
+        }
+        instantTextBoxType = {
+            name = "fra_boost_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 1400 }
+            font = "hoi_18mbs"
+            text = "French Civ Boost"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "fra_boost_status_changed"
+            position = { x = @STATUS_TEXT_X y = 1400 }
+            font = "hoi_18mbs"
+            text = "[GetFraBoostStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # USA Civ Boost (changed)
+        iconType = {
+            name = "usa_boost_icon_changed"
+            spriteType = "GFX_decision_generic_merge_plant_materiel"
+            position = { x = @GAMERULE_ICONS_X y = 1445 }
+            
+        }
+        instantTextBoxType = {
+            name = "usa_boost_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 1450 }
+            font = "hoi_18mbs"
+            text = "USA Civ Boost"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "usa_boost_status_changed"
+            position = { x = @STATUS_TEXT_X y = 1450 }
+            font = "hoi_18mbs"
+            text = "[GetUsaBoostStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # Playable Iraq (changed)
+        iconType = {
+            name = "ethiopia_hold_icon_changed"
+            spriteType = "GFX_decision_generic_orginization_of_african_unity"
+            position = { x = 5 y = 1495 }
+            
+        }
+        instantTextBoxType = {
+            name = "ethiopia_hold_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 1500 }
+            font = "hoi_18mbs"
+            text = "Ethiopia Hold"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "ethiopia_hold_status_changed"
+            position = { x = @STATUS_TEXT_X y = 1500 }
+            font = "hoi_18mbs"
+            text = "[GetEthiopiaHoldStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # Strategic Bombing (changed)
+        iconType = {
+            name = "strat_bombing_icon_changed"
+            spriteType = "GFX_decision_generic_air"
+            position = { x = @GAMERULE_ICONS_X y = 1545 }
+            
+        }
+        instantTextBoxType = {
+            name = "strat_bombing_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 1550 }
+            font = "hoi_18mbs"
+            text = "Strategic Bombing"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "strat_bombing_status_changed"
+            position = { x = @STATUS_TEXT_X y = 1550 }
+            font = "hoi_18mbs"
+            text = "[GetStratBombingStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # Spanish Production (changed)
+        iconType = {
+            name = "spanish_production_icon_changed"
+            spriteType = "GFX_decision_generic_industry"
+            position = { x = @GAMERULE_ICONS_X y = 1595 }
+            
+        }
+        instantTextBoxType = {
+            name = "spanish_production_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 1600 }
+            font = "hoi_18mbs"
+            text = "Spanish Production"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "spanish_production_status_changed"
+            position = { x = @STATUS_TEXT_X y = 1600 }
+            font = "hoi_18mbs"
+            text = "[GetSpanishProductionStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # Finnish Production (changed)
+        iconType = {
+            name = "finish_production_icon_changed"
+            spriteType = "GFX_decision_generic_industry"
+            position = { x = @GAMERULE_ICONS_X y = 1645 }
+            
+        }
+        instantTextBoxType = {
+            name = "finish_production_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 1650 }
+            font = "hoi_18mbs"
+            text = "Finnish Production"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "finish_production_status_changed"
+            position = { x = @STATUS_TEXT_X y = 1650 }
+            font = "hoi_18mbs"
+            text = "[GetFinishProductionStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+        # No Tradebacks Idea (changed)
+        iconType = {
+            name = "tradebacks_icon_changed"
+            spriteType = "GFX_decision_category_generic_trade"
+            position = { x = 5 y = 1695 }
+            
+        }
+        instantTextBoxType = {
+            name = "tradebacks_name_text_changed"
+            position = { x = @GAMERULE_NAMES_X y = 1700 }
+            font = "hoi_18mbs"
+            text = "No Tradebacks Idea"
+            maxWidth = 180
+            
+        }
+        instantTextBoxType = {
+            name = "tradebacks_status_changed"
+            position = { x = @STATUS_TEXT_X y = 1700 }
+            font = "hoi_18mbs"
+            text = "[GetTradebacksStatus]"
+            format = center
+            maxwidth = 110
+            
+        }
+
+    }
+}

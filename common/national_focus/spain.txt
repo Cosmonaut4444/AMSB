@@ -24,7 +24,7 @@ focus_tree = {
 
 	default = no
 
-	continuous_focus_position = { x = 50 y = 2500 }
+	continuous_focus_position = { x = 1000 y = 2500 }
 
 	initial_show_position = {
 		x = 33
@@ -128,8 +128,12 @@ focus_tree = {
 		icon = GFX_focus_generic_concessions
 		x = -15
 		y = 1
-		offset = { 
-
+		offset = {
+			x = 15
+			y = 0
+			trigger = {
+				has_global_flag = spanish_civil_war
+			}
 		}
 		relative_position_id = SPA_a_great_spain
 		cost = 1
@@ -862,6 +866,9 @@ focus_tree = {
 	focus = {
 		id = SPA_utilize_the_intellectuals
 		available = {
+			NOT = { 
+				has_idea = zhm_scw_idea
+			}
 		}
 		bypass = {
 		}
@@ -1934,11 +1941,12 @@ focus_tree = {
 			}
 			else_if = {
 				limit = {
-					any_country = {
+					any_collection_element = {
+						collection = game:all_majors
 						has_government = democratic
 						is_faction_leader = yes
 						NOT = { has_war_with = ROOT }
-						is_major = yes
+						
 					}
 				}
 				random_country = {
@@ -4368,15 +4376,6 @@ focus_tree = {
 				    expire = 0
 				}
 			}
-			if = { 
-
-			}
-			if = { 
-
-			}
-			if = { 
-
-			}
 
 		}
 	}
@@ -4634,6 +4633,9 @@ focus_tree = {
 		id = SPA_the_national_and_popular_army_of_spain
 		available = {
 			has_global_flag = scw_over
+			NOT = { 
+				has_idea = zhm_scw_idea
+			}
 		}
 		bypass = {
 		}
@@ -4928,7 +4930,9 @@ focus_tree = {
 		id = SPA_join_the_axis
 		available = {
 			has_global_flag = scw_over
-			
+			NOT = { 
+				has_idea = zhm_scw_idea
+			}
 		}
 		prerequisite = { focus = SPA_the_national_syndicalist_state focus = SPA_fuse_the_parties }
 
@@ -5301,6 +5305,9 @@ focus_tree = {
 		id = SPA_national_recovery
 		available = {
 			has_global_flag = scw_over
+			NOT = { 
+				has_idea = zhm_scw_idea
+			}
 		}
 		bypass = {
 		}
@@ -6162,6 +6169,9 @@ focus_tree = {
 		id = SPA_adopt_the_26_points
 		available = {
 			has_global_flag = scw_over
+			NOT = { 
+				has_idea = zhm_scw_idea
+			}
 		}
 		bypass = {
 		}
@@ -6571,8 +6581,8 @@ focus_tree = {
 	focus = {
 		id = SPA_demand_french_north_africa
 		available = {
-			any_country = {
-				original_tag = FRA
+			any_country_with_original_tag = {
+				original_tag_to_check = FRA
 				has_focus_tree = vichy_french_focus
 				owns_state = 461
 				owns_state = 462
@@ -6863,8 +6873,8 @@ focus_tree = {
 			add_state_claim = 772
 			IF = {
 				limit = {
-					any_country = {
-						original_tag = FRA
+					any_country_with_original_tag = {
+						original_tag_to_check = FRA
 						OR = {
 							owns_state = 557
 							owns_state = 272
@@ -9220,15 +9230,10 @@ focus_tree = {
 							militant_socialist
 						}
 					}
-					create_country_leader = {
-						name = "Anarchist Commune"
-						desc = "POLITICS_ANARCHIST_COMMUNE_DESC"
-						picture = "GFX_portrait_SPR_anarchist_commune"
-						expire = "1965.1.1"
+					promote_character = {
+						character = SPR_anarchist_commune
 						ideology = anarchism
-						traits = {
-							our_right_to_survive
-						}
+						
 					}
 					add_popularity = {
 					    ideology = fascism
@@ -9435,6 +9440,7 @@ focus_tree = {
 		available = {
 		}
 		bypass = {
+			has_war_support > 0.99
 		}
 		prerequisite = { focus = SPR_all_must_bear_the_torch }
 		
@@ -9674,7 +9680,7 @@ focus_tree = {
 		id = SPR_the_inevitable_counterblow
 		available = {
 			has_country_leader = {
-				name = "Anarchist Commune"
+				character = SPR_anarchist_commune
 				ruling_only = yes
 			}
 		}
@@ -9694,9 +9700,52 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = SPR_recovering_from_civil_war_focus_tt
 			add_ideas = SPR_the_inevitable_counterblow
-			add_country_leader_trait = anarchist_zeal
+			if = { # Target the Commune directly so the trait cannot land on another ruling leader
+				limit = {
+					has_character = SPR_anarchist_commune
+				}
+				SPR_anarchist_commune = {
+					add_country_leader_trait = anarchist_zeal
+				}
+			}
 			hidden_effect = {
 				news_event = { id = lar_news.22 hours = 6 }
+			}
+		}
+	}
+
+	focus = {
+		id = SPR_factory_and_plant_committees
+		available = {
+		}
+		bypass = {
+		}
+		prerequisite = { focus = SPR_regional_defense_council_of_iberia }
+		prerequisite = { focus = SPR_torchbearers_of_tomorrow }
+		
+		icon = GFX_focus_SOV_merge_plants
+		x = 0
+		y = 1
+		relative_position_id = SPR_regional_defense_council_of_iberia
+		cost = 10
+
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			swap_ideas = {
+				remove_idea = SPR_torchbearers_of_tomorrow
+				add_idea = SPR_torchbearers_of_tomorrow_2
 			}
 		}
 	}
@@ -10160,6 +10209,10 @@ focus_tree = {
 	focus = {
 		id = SPR_faith_in_the_cause
 		available = {
+			has_country_leader = {
+				character = SPR_anarchist_commune
+				ruling_only = yes
+			}
 		}
 		bypass = {
 		}
@@ -10175,6 +10228,14 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 		completion_reward = {
 			add_war_support = 0.1
+			if = { # Target the Commune directly so the trait cannot land on another ruling leader
+				limit = {
+					has_character = SPR_anarchist_commune
+				}
+				SPR_anarchist_commune = {
+					add_country_leader_trait = protector_of_the_people
+				}
+			}
 		}
 	}
 
@@ -10205,6 +10266,30 @@ focus_tree = {
 			swap_ideas = {
 				remove_idea = SPR_the_threats_abound_2
 				add_idea = SPR_the_threats_abound_3
+			}
+		}
+	}
+
+	focus = {
+		id = SPR_to_do_that_which_is_right
+		available = {
+		}
+		bypass = {
+		}
+		prerequisite = { focus = SPR_militarize_the_people }
+		
+		icon = GFX_focus_ITA_corpo_volontari_della_liberta
+		x = 2
+		y = 1
+		relative_position_id = SPR_militarize_the_people
+		cost = 10
+
+		available_if_capitulated = yes
+		search_filters = {FOCUS_FILTER_MANPOWER}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = SPR_the_threats_abound_3
+				add_idea = SPR_the_threats_abound_4
 			}
 		}
 	}
@@ -11331,15 +11416,7 @@ focus_tree = {
 			modifier = {
 				factor = 0
 				surrender_progress < 0.4
-				any_country = {
-					NOT = { tag = SOV }
-					ROOT = {
-						has_volunteers_amount_from = {
-						    tag = PREV
-						    count > 0
-						}
-					}
-				}
+				
 			}
 		}
 
@@ -12205,8 +12282,8 @@ focus_tree = {
 			}
 			if = {
 				limit = {
-					any_country = {
-						original_tag = SOV
+					any_country_with_original_tag = {
+						original_tag_to_check = SOV
 						has_government = communism
 						NOT = { has_completed_focus = SOV_the_right_opposition }
 					}

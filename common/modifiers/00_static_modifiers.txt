@@ -517,14 +517,14 @@ active_decryption_modifier = {
 
 # modifiers applied to allied divisions entering the intel network
 intel_network_state_level_bonus = {
-	amphibious_invasion_defence = 0
-	planning_speed = 0
+	amphibious_invasion_defence = 0.001
+	planning_speed = 0.001
 }
 
 # modifiers applied to enemy divisions in an intel network
 intel_network_state_level_penalty = {
-	max_planning_factor = 0
-	max_dig_in = 0
+	max_planning_factor = -0.01
+	max_dig_in = -0.01
 }
 
 # modifiers enabled by the creation of the intelligence agency
@@ -724,4 +724,9 @@ CZE_i_am_agreeable_to_license = { #I just like to license things
 	ai_license_acceptance = 45 #more to AI acceptance value.
 	license_tech_difference_speed = 0.05 #less cost increase for each tech level between the license and own tech level
 	license_production_speed = 0.05 #speed increase for being a license
+}
+
+### TTBE
+ROM_protector_of_the_orthodox = {
+	compliance_gain = 0.15 # Was 0.25 - Norrman
 }

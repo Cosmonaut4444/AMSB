@@ -22,6 +22,10 @@ ideas = {
 				always = no
 			}
 
+			available = {
+				always = no
+			}
+
 			modifier = {
 				production_factory_efficiency_gain_factor = -0.15
 				production_factory_max_efficiency_factor = 0.05
@@ -38,6 +42,10 @@ ideas = {
 			picture = SOV_third_five_year_plan_ccp_2d_sov_compatibility # New GFX entry pointing to the original icon, so it can be safely overwritten by CCP 2D Sov Art without impacting other content using the same icon
 
 			allowed = {
+				always = no
+			}
+
+			available = {
 				always = no
 			}
 
@@ -1084,9 +1092,9 @@ ideas = {
 			}
 
 			modifier = {
-				mobilization_speed = 0.25
-				minimum_training_level = -0.05
-				#AMSB_trainfix training_time_factor = -0.1
+				mobilization_speed = 0.50
+				minimum_training_level = -0.1
+				training_time_factor = -0.1
 			}
 		}
 
@@ -1296,7 +1304,7 @@ ideas = {
 			modifier = {
 				conscription_factor = 0.15
 				max_dig_in_factor = 0.1
-				#training_time_factor = 0.1
+				training_time_factor = 0.1
 			}
 		}
 
@@ -1616,7 +1624,7 @@ ideas = {
 				experience_gain_navy = 0.5
 				experience_gain_air = 0.5
 				command_power_gain = 0.1
-				#training_time_factor = 0.1
+				training_time_factor = 0.1
 			}
 		}
 
@@ -1734,7 +1742,7 @@ ideas = {
 				experience_gain_navy = 0.5
 				experience_gain_air = 0.5
 				command_power_gain = 0.1
-				#training_time_factor = 0.1
+				training_time_factor = 0.1
 			}
 		}
 
@@ -9203,4 +9211,5 @@ ideas = {
 			}
 		}
 
+}
 }

@@ -64,8 +64,7 @@ NDefines.NNavy.SUPPLY_PRIORITY = 2								    	-- Default convoy priority for su
 NDefines.NNavy.RESOURCE_ORIGIN_PRIORITY = 3								-- Default convoy priority for resources shipped internally
 NDefines.NNavy.RESOURCE_EXPORT_PRIORITY = 4								-- Default convoy priority for export trade
 NDefines.NNavy.RESOURCE_LENDLEASE_PRIORITY = 3                          -- Default convoy priority for export lend lease
-NDefines.NCountry.FUEL_LEASE_CONVOY_RATIO = 0.0001
-NDefines.NCountry.CONVOY_LENDLEASE_RANGE_FACTOR = 0.01
+NDefines.NCountry.FUEL_LEASE_CONVOY_RATIO = 0  -- was 0.0001
 
 
 ---LOGI STRIKE NERFS---
@@ -95,8 +94,8 @@ NDefines.NAir.MISSION_COMMAND_POWER_COSTS = {  -- command power cost per plane t
 		0.0, -- NAVAL_MINES_SWEEPING
 		0.0, -- RECON
 		0.0, -- NAVAL_PATROL
-		0,0, -- BARRAGE
-		0,0, -- SAM
+		0.0, -- BARRAGE
+		0.0, -- SAM
 	}
 
 
@@ -125,16 +124,21 @@ NDefines.NMilitary.COHESION_IMMOBILE_PLANNING_SPEED_MULTIPLIER = 1.0	-- If using
 NDefines.NFocus.MAX_SAVED_FOCUS_PROGRESS = 30                           -- Up from 10, should allow for more flexibility with picking focuses while doing something else, like tank templates
 NDefines.NAI.GIVE_STATE_CONTROL_MIN_CONTROLLED = 0
 NDefines.NAI.GIVE_STATE_CONTROL_MIN_CONTROL_DIFF = 0
-NDefines.NGame.GAME_SPEED_SECONDS = { 1, 0.20, 0.11, 0.07, 0 } 
+NDefines.NGame.GAME_SPEED_SECONDS = { 1000.0, 0.25, 0.20, 0.12, 0.0 } 
 NDefines.NGame.LAG_DAYS_FOR_LOWER_SPEED = 999
 NDefines.NGame.LAG_DAYS_FOR_PAUSE = 999
 NDefines.NGame.COMBAT_LOG_MAX_MONTHS = 14 							    -- WAS 48 | drastically cuts down on save file sizes after WW2 starts and well into barbarossa
 NDefines.NGame.MESSAGE_TIMEOUT_DAYS = 14					     	    -- WAS 60 | less messages lying around at the top of your screen
 
-NDefines_CareerProfile.NCareerProfile.MOD_STATISTICS_GROUP = "AMSB"
-NDefines_CareerProfile.NCareerProfile.MOD_STATISTICS_GROUP_NAME = "AMSB"
+NDefines.NDiplomacy.VOLUNTEERS_TRANSFER_SPEED = 7					-- days to transfer a unit to another nation FROM 14 DOWN TO 7 
+NDefines.NDiplomacy.VOLUNTEERS_RECALL_DAYS_PER_UNIT = 1				-- FROM 2 TO 1
+NDefines.NDiplomacy.SEND_VOLUNTEERS_AGAIN_COOLDOWN = 7			-- How long after recalling volunteers can you send volunteers to the same country (Days) FROM 180 TO 7
+NDefines.NDiplomacy.RECALL_VOLUNTEERS_AFTER_ARRIVAL_COOLDOWN = 7 -- How long after arriving can the volunteers be recalled (Days) FROM 180 TO 7
 
-NDefines.NCountry.POPULATION_YEARLY_GROWTH_BASE = 0                     -- Removed for game stability/reducing chance of desync
+NDefines_CareerProfile.NCareerProfile.MOD_STATISTICS_GROUP = "ZHM"
+NDefines_CareerProfile.NCareerProfile.MOD_STATISTICS_GROUP_NAME = "ZHM"
+
+--NDefines.NCountry.POPULATION_YEARLY_GROWTH_BASE = 0                   -- Removed for game stability/reducing chance of desync <--- this is a lie, don't be fooled. the code always runs regardless if 0 or default
 NDefines.NCountry.SPECIAL_FORCES_CAP_MIN = 9999						    -- Unlimited special forces
 NDefines.NCountry.SPECIAL_FORCES_CAP_BASE = 0.00                        -- Unlimited special forces
 NDefines.NCountry.SCORCHED_EARTH_STATE_COST = 5000	                    -- No scourched earth
@@ -179,6 +183,12 @@ NDefines.NProduction.EQUIPMENT_MODULE_REMOVE_XP_COST = 0
 
 -- NDefines.NNavy.NAVAL_MINES_IN_REGION_MAX = 1							-- Max number of mines that can be layed by the ships. The value should be hidden from the user, as we present % so it's an abstract value that should be used for balancing.
 -- NDefines.NNavy.NAVAL_MINES_PLANTING_SPEED_MULT = 0						-- Value used to overall balance of the speed of planting naval mines
+
+
+-- No Naval Blockades
+NDefines.NDiplomacy.NAVAL_BLOCKADE_BASE_COST = 999
+NDefines.NDiplomacy.NAVAL_BLOCKADE_DAILY_COST = 1
+
 
 -- Anti-Autism
 NDefines.NOperatives.BOOST_IDEOLOGY_NATIONAL_COVERAGE_FACTOR = 0
@@ -290,51 +300,3 @@ NDefines.NSupply.RAILWAY_FLOW_PENALTY_PER_DAMAGED = 4.9
 NDefines.NAir.AIR_WING_BOMB_DAMAGE_FACTOR = 0.5 --Vanilla 2
 NDefines.NIndustrialOrganisation.DESIGN_TEAM_CHANGE_XP_COST = 0
 NDefines.NAir.AA_INDUSTRY_AIR_DAMAGE_FACTOR = 0 --Vanilla -0.12
-
-
---AMSB
--- AA kill-count nerf (protection/damage reduction unchanged)
-NDefines.NMilitary.ANTI_AIR_ATTACK_TO_AMOUNT = 0.001		-- ground AA downs ~80% fewer planes (vanilla 0.005)
-NDefines.NNavy.ANTI_AIR_TARGETTING_TO_CHANCE = 0.025		-- reduced NAV shootdown in naval battles
-
--- Factory output boost (core AMSB economy balance)
-NDefines.NProduction.BASE_FACTORY_SPEED_MIL = 3
-NDefines.NProduction.POWERED_FACTORY_SPEED_MIL = 4
-
--- Coal/energy made a non-factor
-NDefines.NProduction.RESOURCE_TO_ENERGY_COEFFICIENT = 900.0	-- vanilla 9.0
-
--- Air rework (minus the XP ladder, kept vanilla per owner decision)
-NDefines.NAir.DISRUPTION_FACTOR = 5.5				-- vanilla 4.0: contested skies punish bombers/CAS harder
-NDefines.NAir.COMBAT_DAMAGE_SCALE = 0.5				-- vanilla 1: half the plane losses in air combat
-NDefines.NAir.AIR_MORE_GROUND_CREWS_COST = 0.0			-- vanilla 20 CP
-NDefines.NAir.EFFICIENCY_REGION_CHANGE_DAILY_GAIN_DEFAULT = 0.25
-NDefines.NAir.EFFICIENCY_REGION_CHANGE_DAILY_GAIN_STRATEGIC_BOMBER = 0.06
-NDefines.NAir.EFFICIENCY_REGION_CHANGE_DAILY_GAIN_CAS = 1.5
-NDefines.NAir.EFFICIENCY_REGION_CHANGE_DAILY_GAIN_NAVAL_BOMBER = 1.4
-NDefines.NAir.EFFICIENCY_REGION_CHANGE_DAILY_GAIN_TACTICAL_BOMBER = 0.06
-NDefines.NAir.EFFICIENCY_REGION_CHANGE_DAILY_GAIN_FIGHTER = 1.5
-NDefines.NAir.EFFICIENCY_REGION_CHANGE_PENALTY_FACTOR = 1.0	-- no penalty for switching air zones
-
--- Doctrine mastery near-instant
-NDefines.NDoctrines.MASTERY_BANK_MAX = 1500.0
-NDefines.NDoctrines.MAX_MONTHLY_MASTERY_GAIN = 1001.0
-NDefines.NDoctrines.MIN_MASTERY_GAIN_PER_DAY = 1000.0
-
--- Dockyards per ship production line (vanilla 10/5/15/5)
-NDefines.NProduction.DEFAULT_MAX_NAV_FACTORIES_PER_LINE = 20
-NDefines.NProduction.FLOATING_HARBOR_MAX_NAV_FACTORIES_PER_LINE = 50
-NDefines.NProduction.CONVOY_MAX_NAV_FACTORIES_PER_LINE = 150
-NDefines.NProduction.CAPITAL_SHIP_MAX_NAV_FACTORIES_PER_LINE = 10
-
--- Harsher over-width penalty
-NDefines.NMilitary.COMBAT_OVER_WIDTH_PENALTY = -1.5		-- vanilla -1
-
--- Sixth support company slot
-NDefines.NMilitary.MAX_DIVISION_SUPPORT_HEIGHT = 6		-- vanilla 5
-
--- Intel never buffs combat
-NDefines.NIntel.ARMY_INTEL_COMBAT_BONUS_MAX_BONUS = 0.0		-- vanilla 0.15
-
--- Free attaches
-NDefines.NDiplomacy.BASE_SEND_ATTACHE_COST = 0			-- vanilla 100 PP

@@ -54,7 +54,7 @@ buildings = {
 
 	arms_factory = {
 		show_on_map = 6
-		base_cost = 8640
+		base_cost = 7200
 		base_cost_conversion = 4000
 		military_production = 1
 		disabled_in_dmz = yes
@@ -63,7 +63,7 @@ buildings = {
 		infrastructure_construction_effect = yes
 		level_cap = {
 			shares_slots = yes
-			state_max = 40
+			state_max = 25
 		}
 	}
 
@@ -77,7 +77,7 @@ buildings = {
 		infrastructure_construction_effect = yes
 		level_cap = {
 			shares_slots = yes
-			state_max = 40
+			state_max = 25
 		}
 	}
 
@@ -119,7 +119,7 @@ buildings = {
 		disabled_in_dmz = yes
 		icon_frame = 16
 		value = 10
-		damage_factor = 0.1
+		damage_factor = 0.01
 		infrastructure_construction_effect = yes
 		level_cap = {
 			province_max = 1
@@ -128,8 +128,8 @@ buildings = {
 	
 	naval_facility = {
 		show_on_map = 1
-		base_cost = 2500
-		per_controlled_building_extra_cost = 25000
+		base_cost = 10000
+		per_controlled_building_extra_cost = 6000
 		damage_factor = 0 # This building can't be damaged by regular strat bombing
 		icon_frame = 18
 		value = 1
@@ -239,16 +239,14 @@ buildings = {
 		infrastructure_construction_effect = yes
 		level_cap = {
 			shares_slots = yes
-			state_max = 40
+			state_max = 20
 		}
 	}
 
 	
 	anti_air_building = {
 		show_on_map = 3
-		allied_build = yes # Chrom goated
-		base_cost = 500
-		per_level_extra_cost = 1000
+		base_cost = 2500
 		icon_frame = 9
 		anti_air = yes
 		disabled_in_dmz = yes
@@ -506,8 +504,8 @@ buildings = {
 
 	nuclear_facility = {
 		show_on_map = 1
-		base_cost = 2500
-		per_controlled_building_extra_cost = 25000
+		base_cost = 15000
+		per_controlled_building_extra_cost = 5000
 		damage_factor = 0 # This building can't be damaged by regular strat bombing
 		icon_frame = 20
 		value = 1
@@ -540,8 +538,8 @@ buildings = {
 
 	air_facility = {
 		show_on_map = 1
-		base_cost = 2500
-		per_controlled_building_extra_cost = 25000
+		base_cost = 10000
+		per_controlled_building_extra_cost = 6000
 		damage_factor = 0 # This building can't be damaged by regular strat bombing
 		icon_frame = 17
 		value = 1
@@ -564,8 +562,8 @@ buildings = {
 
 	land_facility = {
 		show_on_map = 1
-		base_cost = 2500
-		per_controlled_building_extra_cost = 25000
+		base_cost = 10000
+		per_controlled_building_extra_cost = 6000
 		damage_factor = 0 # This building can't be damaged by regular strat bombing
 		icon_frame = 19
 		value = 1
@@ -729,7 +727,7 @@ buildings = {
 		infrastructure_construction_effect = yes
 		level_cap = {
 			state_max = 1
-			shares_slots = yes
+			shares_slots = no
 			group_by = infrastructure_keystone
 		}
 		state_modifiers = {
@@ -748,7 +746,7 @@ buildings = {
 		infrastructure_construction_effect = yes
 		level_cap = {
 			state_max = 1
-			shares_slots = yes
+			shares_slots = no
 			group_by = infrastructure_keystone
 		}
 		state_modifiers = {

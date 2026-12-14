@@ -304,7 +304,7 @@ set_popularities = {
 	communism = 1
 }
 
-set_convoys = 125
+set_convoys = 100
 set_stability = 0.75
 
 ### VARIANTS ###
@@ -400,5 +400,3 @@ if = {
 		}
 	}
 }
-
-set_technology = { marines = 1 paratroopers = 1 tech_mountaineers = 1 rangers_tech = 1 }

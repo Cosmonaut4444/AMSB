@@ -1191,9 +1191,6 @@ SOV_pick_great_purge_administration_type_effect = {
 		}
 		SOV_trigger_great_purge_moscow_trial_effect = yes
 	}
-	else = {
-		#log = "What are you doing the Great Purge of administration is not available you madman"
-	}
 }
 
 SOV_pick_regular_purge_army_type_effect = {
@@ -1645,15 +1642,9 @@ SOV_trigger_great_purge_moscow_trial_effect = {
 					}
 
 				}
-				else = {
-					#log = "RAN OUT OF POLITICAL ADVISORS, DAMN!" #Debug
-				}
 				add_to_temp_variable = { temp_targets_index = 1 }
 				#log = "LOOP: temp_targets_index = [?temp_targets_index]" #Debug
 			}
-		}
-		else = {
-			#log = "No Random People" #Debug
 		}
 	}
 
@@ -2089,9 +2080,6 @@ SOV_great_purge_army_trial_of_the_generals_effect = {
 						}
 						#log = "RANDOM MARSHAL/ADVISOR PICK" #Debug
 					}
-					else = {
-						#log = "RAN OUT OF ARMY LEADERS, DAMN!" #Debug
-					}
 					add_to_temp_variable = { temp_targets_index = 1 }
 					#log = "LOOP: temp_targets_index = [?temp_targets_index]" #Debug
 				}
@@ -2292,9 +2280,6 @@ SOV_trigger_great_purge_trial_of_the_admirals_effect = {
 					}
 					#log = "RANDOM ADMIRAL/ADVISOR PICK" #Debug
 				}
-				else = {
-					#log = "RAN OUT OF NAVY LEADERS, DAMN!" #Debug
-				}
 				add_to_temp_variable = { temp_targets_index = 1 }
 				#log = "LOOP: temp_targets_index = [?temp_targets_index]" #Debug
 			}
@@ -2461,9 +2446,6 @@ SOV_trigger_great_purge_airforce_chiefs_effect = {
 						set_character_flag = SOV_targeted_for_purge_flag
 					}
 					#log = "RANDOM ADMIRAL/ADVISOR PICK" #Debug
-				}
-				else = {
-					#log = "RAN OUT OF NAVY LEADERS, DAMN!" #Debug
 				}
 				add_to_temp_variable = { temp_targets_index = 1 }
 				#log = "LOOP: temp_targets_index = [?temp_targets_index]" #Debug
@@ -2826,37 +2808,37 @@ SOV_clear_hidden_targeted_ns_effect = {
 		limit = {
 			has_idea = SOV_targeted_bonus_against_ENG
 		}
-		add_ideas = SOV_targeted_bonus_against_ENG
+		remove_ideas = SOV_targeted_bonus_against_ENG
 	}
 	if = {
 		limit = {
 			has_idea = SOV_targeted_bonus_against_FRA
 		}
-		add_ideas = SOV_targeted_bonus_against_FRA
+		remove_ideas = SOV_targeted_bonus_against_FRA
 	}
 	if = {
 		limit = {
 			has_idea = SOV_targeted_bonus_against_GER
 		}
-		add_ideas = SOV_targeted_bonus_against_GER
+		remove_ideas = SOV_targeted_bonus_against_GER
 	}
 	if = {
 		limit = {
 			has_idea = SOV_targeted_bonus_against_ITA
 		}
-		add_ideas = SOV_targeted_bonus_against_ITA
+		remove_ideas = SOV_targeted_bonus_against_ITA
 	}
 	if = {
 		limit = {
 			has_idea = SOV_targeted_bonus_against_USA
 		}
-		add_ideas = SOV_targeted_bonus_against_USA
+		remove_ideas = SOV_targeted_bonus_against_USA
 	}
 	if = {
 		limit = {
 			has_idea = SOV_targeted_bonus_against_JAP
 		}
-		add_ideas = SOV_targeted_bonus_against_JAP
+		remove_ideas = SOV_targeted_bonus_against_JAP
 	}
 }
 
@@ -6977,7 +6959,7 @@ SOV_set_up_extras_from_concessions = {
 			add_equipment_to_stockpile = { type = light_tank_equipment_2 amount = 100 producer = GER }
 		}
 		ELSE = { 
-			add_equipment_to_stockpile = { type = light_tank_chassis_2 amount = 100 producer = GER variant_name = "Panzer II Ausf. A" } 
+			add_equipment_to_stockpile = { type = light_tank_chassis_2 amount = 100 producer = GER variant_name = "Panzer II Ausf. a" } 
 		}
 		add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 200 producer = GER }
 	}
@@ -7583,7 +7565,10 @@ SOV_start_civil_war = {
 			}
 			ELSE_IF = {
 				limit = { SOV_is_exiles = yes }
-				has_trait = trait_SOV_monarchist_sympathizer
+				OR = {
+					has_trait = trait_SOV_monarchist_sympathizer
+					has_character_flag = SOV_lokot_autonomy_character_flag 
+				}
 			}
 		}
 	}
@@ -8094,9 +8079,6 @@ SOV_left_opposition_civil_war_start = {
 	
 
 	# Check Foreign Funds
-	IF = { 
-
-	}
 
 }
 
@@ -8370,19 +8352,19 @@ SOV_exiles_civil_war_start = {
 	# The Women's Fascist Movement
 	if = {
 		limit = { has_country_flag = SOV_fascist_womens_movement_flag }
-		add_ideas = SOV_fascist_womens_movement_idea
+		#ZHM-REVIEW idea not defined: add_ideas = SOV_fascist_womens_movement_idea
 	}
 
 	# The True Tsars
 	if = {
 		limit = { has_country_flag = SOV_the_true_tsars_flag }
-		add_ideas = SOV_the_true_tsars_idea
+		#ZHM-REVIEW idea not defined: add_ideas = SOV_the_true_tsars_idea
 	}
 
 	if = {
 		limit = { has_country_flag = SOV_dismissed_the_counter_revolution_flag }
 
-		add_ideas = SOV_uncertain_counter_revolution_idea
+		#ZHM-REVIEW idea not defined: add_ideas = SOV_uncertain_counter_revolution_idea
 	}
 
 	# Tolkachi
@@ -9339,7 +9321,7 @@ SOV_set_up_dynamic_modifiers_civil_war = { #Used for Stalinist side in the CW
 	set_variable = { SOS.SOV_defense_industry_breakthrough_factor = SOV.SOV_defense_industry_breakthrough_factor } #-> PC of Mortar Armament
 	set_variable = { SOS.SOV_defense_industry_production_speed_coastal_bunker_factor = SOV.SOV_defense_industry_production_speed_coastal_bunker_factor } #-> Military Engineering University
 	set_variable = { SOS.SOV_defense_industry_production_speed_bunker_factor = SOV.SOV_defense_industry_production_speed_bunker_factor } #-> Military Engineering University
-	set_variable = { SOS.SOV_defense_industry_max_dig_in_factor = SOV.SOV_defense_industry_max_dig_in_factor } #-> Military Engineering University
+	set_variable = { SOS.SOV_defense_industry_max_dig_in = SOV.SOV_defense_industry_max_dig_in } #-> Military Engineering University
 	set_variable = { SOS.SOV_defense_industry_army_artillery_defence_factor = SOV.SOV_defense_industry_army_artillery_defence_factor } #-> Military Engineering University
 
 	#THE POLITBURO SPIRIT VARS

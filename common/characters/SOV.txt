@@ -174,7 +174,7 @@ characters = {
 			traits = { panzer_leader trickster urban_assault_specialist trait_engineer skilled_staffer cavalry_leader commando pre_grind }
 			skill = 6
 			attack_skill = 6
-			defense_skill = 10
+			defense_skill = 8
 			planning_skill = 6
 			logistics_skill = 8
 			legacy_id = 410
@@ -221,7 +221,7 @@ characters = {
 			traits = { panzer_leader trickster trait_engineer skilled_staffer cavalry_leader urban_assault_specialist commando pre_grind }
 			skill = 6
 			attack_skill = 6
-			defense_skill = 10
+			defense_skill = 8
 			planning_skill = 6
 			logistics_skill = 8
 			legacy_id = 402
@@ -361,8 +361,8 @@ characters = {
 			}
 		}
 		corps_commander = {
-			traits = { trait_reckless trickster infantry_officer sov_inf_gen pre_grind }
-			skill = 5
+			traits = { trait_reckless infantry_officer sov_inf_gen pre_grind }
+			skill = 8
 			attack_skill = 1
 			defense_skill = 3
 			planning_skill = 3
@@ -382,7 +382,7 @@ characters = {
 			#	NOT = {has_tech = peoples_army}
 			#}
 			traits = {
-				army_infantry_2
+				army_infantry_1
 			}
 			cost = 100
 			ai_will_do = {
@@ -437,7 +437,7 @@ characters = {
 			traits = { panzer_leader trickster trait_engineer skilled_staffer urban_assault_specialist cavalry_leader commando pre_grind }
 			skill = 6
 			attack_skill = 6
-			defense_skill = 10
+			defense_skill = 8
 			planning_skill = 6
 			logistics_skill = 8
 			legacy_id = 408
@@ -855,7 +855,7 @@ characters = {
 			traits = {  panzer_leader trickster trait_engineer skilled_staffer cavalry_leader organizer ranger commando urban_assault_specialist pre_grind }
 			skill = 6
 			attack_skill = 6
-			defense_skill = 10
+			defense_skill = 8
 			planning_skill = 8
 			logistics_skill = 8
 			legacy_id = 0
@@ -1023,13 +1023,13 @@ characters = {
 		advisor = {
 			slot = high_command
 			idea_token = SOV_markian_popov
-			traits = { army_CombinedArms_2}
+			traits = { army_CombinedArms_2 }
 		}
 		corps_commander = {
-			traits = { brilliant_strategist  winter_specialist panzer_leader trickster trait_engineer cavalry_leader urban_assault_specialist organizer commando unyielding_defender pre_grind }
+			traits = { brilliant_strategist  winter_specialist panzer_leader trickster trait_engineer cavalry_leader urban_assault_specialist organizer commando aggressive_assaulter pre_grind }
 			skill = 8
 			attack_skill = 5
-			defense_skill = 10
+			defense_skill = 8
 			planning_skill = 7
 			logistics_skill = 8
 			legacy_id = 0

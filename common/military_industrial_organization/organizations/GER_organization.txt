@@ -2386,7 +2386,7 @@ GER_heinkel_organization = {
 		all_parents = { generic_mio_trait_pressurized_cockpit }
 
 		equipment_bonus = {
-			night_penalty = -0.05
+			night_penalty = 0.05
 		} 
 	} 
 
@@ -3233,6 +3233,9 @@ GER_opel_organization = {
 			AND = {
 				original_tag = ROM
 				has_dlc = "Death or Dishonor"
+				NOT = {
+					has_dlc = "To The Bitter End"
+				}
 			}
 			AND = {
 				original_tag = BUL

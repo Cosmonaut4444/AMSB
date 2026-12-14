@@ -4,9 +4,8 @@ state={
 	name="STATE_48"
 	manpower = 1685989
 	resources={
-		aluminium = 8
+		aluminium = 2
 		coal = 1 #initial distribution
-		chromium = 20
 	}
 	
 	

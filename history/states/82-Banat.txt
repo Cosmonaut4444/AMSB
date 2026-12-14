@@ -2,7 +2,7 @@
 state={
 	id=82
 	name="STATE_82"
-	manpower = 941500
+	manpower = 1007600 # 941500
 	resources={
 		aluminium=4 # was: 6
 	}
@@ -11,7 +11,7 @@ state={
 
 	history={
 		victory_points = {
-			9606 3
+			9606 10
 		}
 		owner = ROM
 		buildings = {
@@ -20,6 +20,12 @@ state={
 		}
 		add_core_of = ROM
 		add_core_of = WST
+
+		1936.1.1.13 = {
+			owner = HUN
+			controller = HUN
+			add_core_of = HUN
+		}
 	}
 
 	provinces={

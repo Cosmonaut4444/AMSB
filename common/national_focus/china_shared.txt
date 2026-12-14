@@ -44,7 +44,7 @@ shared_focus = {
 
 	}
 	offset = {
-		x = -16
+		x = -7
 		y = 0
 		trigger = {
 			 tag = MAN 
@@ -685,24 +685,6 @@ shared_focus = {
 						
 					}
 				}
-			}
-			if = { 
-
-			}
-			if = { 
-
-			}
-			if = { 
-
-			}
-			if = { 
-				
-			}
-			if = { 
-
-			}
-			if = { 
-
 			}
 			if = {
 				limit = {
@@ -1708,24 +1690,6 @@ shared_focus = {
 				}
 			}
 		}
-		if = { 
-
-		}
-		if = { 
-
-		}
-		if = { 
-
-		}
-		if = { 
-
-		}
-		if = { 
-
-		}
-		if = { 
-			
-		}
 	}
 
 	cancel_if_invalid = yes
@@ -1874,8 +1838,8 @@ shared_focus = {
 	ai_will_do = {
 		factor = 1
 		modifier = {
-			any_country = {
-				is_major = yes
+			any_collection_element = {
+				collection = game:all_majors
 				is_in_faction_with = MON
 			}
 			factor = 0
@@ -2582,6 +2546,7 @@ shared_focus = {
 		}
 		set_variable = { CHI_ledo_road_current_level = 1 }
 		add_offsite_building = { type = arms_factory level = 1 }
+		set_global_flag = CHI_ledo_road_focus_taken
 	}
 }
 

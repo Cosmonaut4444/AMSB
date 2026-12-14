@@ -1,3 +1,60 @@
+#real world equivalencies - use these to guide historical templates to maintain parity between countries with similar equipment
+#
+#USE THESE ONLY AS A GUIDE, NOT A HARD RULE. REAL WORLD CAPABILITY IS NOT JUST FROM WEAPON CALIBER, BUT A COMBINATION OF THAT, RANGE, FIRE CONTROL, AMMUNITION QUALITY, ETC. DO NOT GIVE COUNTRIES MODULES THEY DON'T HAVE TECH FOR!
+#
+#Weapons -
+#single large caliber (.50 cal/12.7mm) or multiple smaller machine guns in a turret = tank_heavy_machine_gun
+#small tank flamethrower (Flammpanzer II, L3 Lf) = flamethrower
+#large tank flamethrower (Churchill Crocodile etc) = advanced_flamethrower
+#~20mm autocannon in turret, land targets only= tank_auto_cannon
+#late war/larger caliber/faster firing autocannon, land targets = tank_auto_cannon_2
+#~20mm AA gun = tank_anti_air_cannon
+#~37mm AA gun, or multiple smaller AA guns = tank_anti_air_cannon_2
+#~50mm modern AA gun or multiple ~37mm weapons = tank_anti_air_cannon_3
+#~37mm short gun = tank_small_cannon
+#~50mm short gun = tank_small_cannon_2
+#~50mm long gun = tank_high_velocity_cannon
+#~75mm short gun = tank_close_support_gun
+#~75mm medium length gun (~L/30) = tank_medium_cannon
+#~75mm longer gun (~L/40) = tank_medium_cannon_2
+#~75mm very long gun (Panther/Firefly) = tank_high_velocity_cannon_2
+#~88-152mm short gun (KV-2, SU-122 etc) = tank_heavy_cannon
+#~88-152mm medium gun(Tiger I, Pershing, etc) = tank_heavy_cannon_2
+#~88-152mm long gun (SU-152, etc) = tank_heavy_cannon_3
+#~88mm very long gun (Tiger II) = tank_high_velocity_cannon_3
+#gigantic guns (Maus) = tank_super_heavy_cannon
+#75-105mm howitzer capable of indirect fire = tank_medium_howitzer
+#~150mm howitzer capable of indirect fire = tank_medium_howitzer_2
+#~203mm howitzer capable of indirect fire = tank_heavy_howitzer
+#100-150mm rockets capable of indirect fire = tank_rocket_launcher
+#200mm rockets capable of indirect fire = tank_rocket_launcher_2
+#
+#Modules - generally choose for effect/stats desired more than strict historical accuracy
+#
+#Engines -
+#gasoline: fast
+#diesel: reliable
+#petrol-electric: breakthrough/heavy tanks
+#gas turbine: super fast but expensive and unreliable
+#
+#Armour -
+#riveted: cheap/prewar
+#cast: stronger, industrially expensive
+#welded: stronger, resource expensive
+#
+#Suspension-
+#torsion bar: reliable
+#Christie: fast
+#bogie wheels: cheap
+#interleaved: expensive, good for breakthrough/heavy tanks
+#wheeled: cheaper, less prone to immobilization, more vulnerable. 
+#half track: slightly more expensive than wheeled, slightly less vulnerable
+#
+#Non-self-explanatory modules -
+#machine gun in turret, independent from main turret = secondary_turret_hmg
+#37-50mm cannon in coax mount or a secondary turret = secondary_turret_small_cannon
+#pintle-mounted MGs, close defence weapons like Nahverteidigungswaffe (do not apply this for the normal MGs in turret and hull, only for extra ones mounted on the commander's cupola) = additional_machine_guns
+#
 equipment_modules = {
 	limit = {
 		has_dlc = "No Step Back" 
@@ -81,7 +138,6 @@ equipment_modules = {
 			
 			defense = 2
 			breakthrough = 2
-			
 		}
 		
 		multiply_stats = {
@@ -96,16 +152,16 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_sonar
 
 		add_stats = {
-			defense = 4
-			breakthrough = 4
+			defense = 3
+			breakthrough = 3
 			hardness = 0.02	
-			max_strength = 1
 		}
 		dismantle_cost_ic = 1
 		
 		multiply_stats = {
 			build_cost_ic = 0.2
-			armor_value = 0.4
+			armor_value = 0.3
+			max_strength = 0.1
 		}
 	}
 
@@ -116,18 +172,18 @@ equipment_modules = {
 		
 
 		add_stats = {
-			defense = 3
-			breakthrough = 3
-			max_strength = 1
+			defense = 4
+			breakthrough = 4
 		}
 		dismantle_cost_ic = 1
 		
 		multiply_stats = {
 			armor_value = 0.3
+			max_strength = 0.05
 		}
 
 		build_cost_resources = {
-			chromium = 0
+			chromium = 0 #1
 		}
 	}
 
@@ -256,7 +312,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 
 		add_stats = {
-			build_cost_ic = 0.5
+			build_cost_ic = 1
 			breakthrough = 7
 			
 		}
@@ -274,7 +330,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 
 		add_stats = {
-			build_cost_ic = 0.75
+			build_cost_ic = 1.25
 			breakthrough = 10
 			
 		}
@@ -292,7 +348,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 
 		add_stats = {
-			build_cost_ic = 1
+			build_cost_ic = 1.5
 			maximum_speed = -0.1
 			breakthrough = 14
 		}
@@ -316,15 +372,21 @@ equipment_modules = {
 			}
 		}
 		forbid_equipment_type_exact_match_for_category = {
-			tank_medium_main_armament = armor
-			tank_heavy_main_armament = armor
-			tank_super_heavy_main_armament = armor
+			tank_medium_main_armament = {
+				armor
+			}
+			tank_heavy_main_armament = {
+				armor
+			}
+			tank_super_heavy_main_armament = {
+				armor
+			}
 		}
 
 		
 		dismantle_cost_ic = 0.5
 		add_stats = {
-			build_cost_ic = 0.75
+			build_cost_ic = 1
 			reliability = 0.2
 			defense = 3
 			
@@ -351,7 +413,7 @@ equipment_modules = {
 			}
 		}
 		add_stats = {
-			build_cost_ic = 1
+			build_cost_ic = 1.25
 			breakthrough = 8
 			
 		}
@@ -359,6 +421,8 @@ equipment_modules = {
 		
 		multiply_stats = {
 			
+			hard_attack = -0.05
+			soft_attack = -0.05
 		}
 
 	}
@@ -374,7 +438,7 @@ equipment_modules = {
 			}
 		}
 		add_stats = {
-			build_cost_ic = 1.5
+			build_cost_ic = 1.75
 			breakthrough = 16
 		}
 		dismantle_cost_ic = 1
@@ -395,7 +459,7 @@ equipment_modules = {
 			}
 		}
 		add_stats = {
-			build_cost_ic = 2
+			build_cost_ic = 2.25
 			maximum_speed = -0.25
 			breakthrough = 24
 		}
@@ -420,8 +484,12 @@ equipment_modules = {
 			}
 		}
 		forbid_equipment_type_exact_match_for_category = {
-			tank_heavy_main_armament = armor
-			tank_super_heavy_main_armament = armor
+			tank_heavy_main_armament = {
+				armor
+			}
+			tank_super_heavy_main_armament = {
+				armor
+			}
 		}
 
 		
@@ -490,7 +558,7 @@ equipment_modules = {
 		add_stats = {
 			build_cost_ic = 5.5
 			maximum_speed = -0.25
-			breakthrough = 24
+			breakthrough = 22
 		}
 
 		multiply_stats = {
@@ -513,14 +581,16 @@ equipment_modules = {
 			}
 		}
 		forbid_equipment_type_exact_match_for_category = {
-			tank_super_heavy_main_armament = armor
+			tank_super_heavy_main_armament = {
+				armor
+			}
 		}
 		dismantle_cost_ic = 1
 		
 		add_stats = {
 			build_cost_ic = 5
-			reliability = 0.4
-			defense = 5
+			reliability = 0.2
+			defense = 3
 		}
 
 		multiply_stats = {
@@ -727,17 +797,12 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		allow_equipment_type = anti_air
 		forbid_equipment_type_exact_match = armor
-		forbid_equipment_type = {
-			amphibious
-			artillery
-			anti_tank
-			flame
-		}
+
 		add_stats = {
 			soft_attack = 6
 			hard_attack = 2
 			ap_attack = 10
-			air_attack = 35
+			air_attack = 18
 			build_cost_ic = 2
 			reliability = -0.1
 		}
@@ -751,67 +816,54 @@ equipment_modules = {
 
 	tank_anti_air_cannon_2 = {
 		abbreviation = "aa2"
-		category = tank_medium_main_armament
+		category = tank_small_main_armament
 		sfx = sfx_ui_sd_module_turret
 		allow_equipment_type = anti_air
 		forbid_equipment_type_exact_match = armor
-		forbid_equipment_type = {
-			amphibious
-			artillery
-			anti_tank
-			flame
-		}
-
 		parent = tank_anti_air_cannon
 		add_stats = {
 			soft_attack = 8
 			hard_attack = 5
 			ap_attack = 18
-			air_attack = 60
+			air_attack = 31
 			build_cost_ic = 3
 			reliability = -0.1
 		}
 		dismantle_cost_ic = 1
 		
 		can_convert_from = {
-			module_category = tank_medium_main_armament
+			module_category = tank_small_main_armament
 			convert_cost_ic = 3
 		}
 		build_cost_resources = {
-			steel = 0
+			steel = 0 #1
 			tungsten = 1
 		}
 	}
 
 	tank_anti_air_cannon_3 = {
 		abbreviation = "aa3"
-		category = tank_heavy_main_armament
+		category = tank_medium_main_armament
 		sfx = sfx_ui_sd_module_turret
 		allow_equipment_type = anti_air
 		forbid_equipment_type_exact_match = armor
-		forbid_equipment_type = {
-			amphibious
-			artillery
-			anti_tank
-			flame
-		}
 		parent = tank_anti_air_cannon_2
 		add_stats = {
 			soft_attack = 10
 			hard_attack = 5
 			ap_attack = 24
-			air_attack = 80
+			air_attack = 44
 			build_cost_ic = 4
 			reliability = -0.1
 		}
 		dismantle_cost_ic = 1
 		
 		can_convert_from = {
-			module_category = tank_heavy_main_armament
+			module_category = tank_medium_main_armament
 			convert_cost_ic = 4
 		}
 		build_cost_resources = {
-			steel = 0
+			steel = 0 #3
 			tungsten = 1
 		}
 	}
@@ -863,9 +915,8 @@ equipment_modules = {
 		category = tank_small_main_armament
 		sfx = sfx_ui_sd_module_turret
 		allow_equipment_type = artillery
-		forbid_equipment_type_exact_match = armor
 		add_stats = {
-			soft_attack = 25
+			soft_attack = 22
 			hard_attack = 5
 			ap_attack = 10
 			build_cost_ic = 4
@@ -879,7 +930,7 @@ equipment_modules = {
 			convert_cost_ic = 4
 		}
 		build_cost_resources = {
-			steel = 0
+			steel = 0 #1
 		}
 	}
 
@@ -907,7 +958,7 @@ equipment_modules = {
 
 		build_cost_resources = {
 			tungsten = 1
-			steel = 0
+			steel = 0 #1
 		}
 	}
 
@@ -924,7 +975,7 @@ equipment_modules = {
 			ap_attack = 90
 			build_cost_ic = 4
 			maximum_speed = -0.3
-			reliability = -0.20
+			reliability = -0.15
 			breakthrough = 4
 		}
 		dismantle_cost_ic = 1
@@ -935,35 +986,8 @@ equipment_modules = {
 		}
 		build_cost_resources = {
 			tungsten = 1
-			steel = 0
-			chromium = 0
-		}
-	}
-	tank_medium_cannon_3 = {
-		abbreviation = "mc3"
-		category = tank_medium_main_armament
-		sfx = sfx_ui_sd_module_turret
-		allow_equipment_type = anti_tank
-		parent = tank_medium_cannon_2
-		dismantle_cost_ic = 1
-		add_stats = {
-			soft_attack = 38
-			hard_attack = 25
-			ap_attack = 90
-			build_cost_ic = 6
-			maximum_speed = -0.3
-			reliability = -0.25
-			breakthrough = 4
-		}
-		dismantle_cost_ic = 1
-		can_convert_from = {
-			module_category = tank_medium_main_armament
-			convert_cost_ic = 5
-		}
-		build_cost_resources = {
-			tungsten = 1
-			#steel = 3
-			#chromium = 1
+			steel = 0 #2
+			chromium = 0 #1
 		}
 	}
 
@@ -972,7 +996,6 @@ equipment_modules = {
 		category = tank_medium_main_armament
 		sfx = sfx_ui_sd_module_turret
 		allow_equipment_type = artillery
-		forbid_equipment_type_exact_match = armor
 
 		add_stats = {
 			soft_attack = 35
@@ -991,7 +1014,7 @@ equipment_modules = {
 		}
 		build_cost_resources = {
 			tungsten = 1
-			steel = 0
+			steel = 0 #2
 		}
 	}
 
@@ -1000,7 +1023,6 @@ equipment_modules = {
 		category = tank_medium_main_armament
 		sfx = sfx_ui_sd_module_turret
 		allow_equipment_type = artillery
-		forbid_equipment_type_exact_match = armor
 		parent = tank_medium_howitzer
 		add_stats = {
 			soft_attack = 45
@@ -1019,8 +1041,8 @@ equipment_modules = {
 		}
 		build_cost_resources = {
 			tungsten = 1
-			steel = 0
-			chromium = 0
+			steel = 0 #3
+			chromium = 0 #1
 		}
 	}
 
@@ -1033,12 +1055,13 @@ equipment_modules = {
 
 		add_stats = {
 			soft_attack = 25
-			hard_attack = 1
+			hard_attack = 4
 			ap_attack = 2
 			build_cost_ic = 4
 			maximum_speed = -0.1
 			reliability = -0.1
-			breakthrough = 6
+			breakthrough = 4
+			defense = 4
 		}
 		dismantle_cost_ic = 1
 		
@@ -1048,8 +1071,8 @@ equipment_modules = {
 		}
 
 		build_cost_resources = {
-			tungsten = 1
-			steel = 0
+			tungsten = 1 #2
+			steel = 0 #1
 		}
 	}
 
@@ -1062,12 +1085,13 @@ equipment_modules = {
 		forbid_equipment_type_exact_match = armor
 		add_stats = {
 			soft_attack = 35
-			hard_attack = 1
+			hard_attack = 6
 			ap_attack = 2
 			build_cost_ic = 5
 			maximum_speed = -0.2
 			reliability = -0.1
-			breakthrough = 10
+			breakthrough = 8
+			defense = 8
 		}
 		dismantle_cost_ic = 1
 		
@@ -1077,7 +1101,7 @@ equipment_modules = {
 		}
 		build_cost_resources = {
 			tungsten = 2
-			steel = 0
+			steel = 0 #1
 		}
 	}
 
@@ -1102,8 +1126,8 @@ equipment_modules = {
 			convert_cost_ic = 3
 		}
 		build_cost_resources = {
-			tungsten = 1
-			steel = 0
+			tungsten = 1 #2 
+			steel = 0 #2
 		}
 	}
 
@@ -1119,7 +1143,7 @@ equipment_modules = {
 			ap_attack = 125
 			build_cost_ic = 5
 			maximum_speed = -0.3
-			reliability = -0.25
+			reliability = -0.175
 		}
 		dismantle_cost_ic = 1
 		
@@ -1128,9 +1152,9 @@ equipment_modules = {
 			convert_cost_ic = 5
 		}
 		build_cost_resources = {
-			tungsten = 1
-			chromium = 0
-			steel = 0
+			tungsten = 1 #2
+			chromium = 0 #1
+			steel = 0 #2
 		}
 	}
 	tank_high_velocity_cannon_3 = {
@@ -1154,9 +1178,9 @@ equipment_modules = {
 			convert_cost_ic = 7
 		}
 		build_cost_resources = {
-			tungsten = 1
-			chromium = 0
-			steel = 0
+			tungsten = 1 #2
+			chromium = 0 #1
+			steel = 0 #3
 		}
 	}
 
@@ -1181,9 +1205,9 @@ equipment_modules = {
 			convert_cost_ic = 6
 		}
 		build_cost_resources = {
-			tungsten = 1
-			chromium = 0
-			steel = 0
+			tungsten = 1 #3
+			chromium = 0 #1
+			steel = 0 #2
 		}
 	}
 
@@ -1208,9 +1232,9 @@ equipment_modules = {
 			convert_cost_ic = 7
 		}
 		build_cost_resources = {
-			tungsten = 1
-			chromium = 0
-			steel = 0
+			tungsten = 1 #2
+			chromium = 0 #1
+			steel = 0 #2
 		}
 	}
 
@@ -1235,9 +1259,9 @@ equipment_modules = {
 			convert_cost_ic = 8
 		}
 		build_cost_resources = {
-			tungsten = 1
-			chromium = 0
-			steel = 0
+			tungsten = 1 #3
+			chromium = 0 #1
+			steel = 0 #3
 		}
 	}
 
@@ -1246,7 +1270,6 @@ equipment_modules = {
 		category = tank_heavy_main_armament
 		sfx = sfx_ui_sd_module_turret
 		allow_equipment_type = artillery
-		forbid_equipment_type_exact_match = armor
 
 		add_stats = {
 			soft_attack = 55
@@ -1255,7 +1278,7 @@ equipment_modules = {
 			build_cost_ic = 7
 			maximum_speed = -0.5
 			reliability = -0.3
-			breakthrough = -4
+			breakthrough = -2
 		}
 		dismantle_cost_ic = 1
 		
@@ -1266,8 +1289,8 @@ equipment_modules = {
 
 		build_cost_resources = {
 			tungsten = 1
-			chromium = 0
-			steel = 0
+			chromium = 0 #1
+			steel = 0 #3
 		}
 	}
 
@@ -1288,8 +1311,8 @@ equipment_modules = {
 		dismantle_cost_ic = 1
 		
 		build_cost_resources = {
-			tungsten = 5
-			chromium = 0
+			tungsten = 3
+			chromium = 0 # 2
 		}
 	}
 
@@ -1376,8 +1399,8 @@ equipment_modules = {
 		}
 
 		add_stats = {
-			build_cost_ic = 5
-			reliability = -0.10
+			build_cost_ic = 2
+			reliability = -0.15
 		}
 		
 		multiply_stats = {
@@ -1394,9 +1417,10 @@ equipment_modules = {
 			build_cost_ic = 1.5
 			soft_attack = 4
 		}
-		
 		multiply_stats = {
+			soft_attack = -0.04
 		}
+		
 	}
 
 	secondary_turret_small_cannon = {
@@ -1411,9 +1435,11 @@ equipment_modules = {
 			reliability = -0.1
 			breakthrough = 2
 		}
-		
 		multiply_stats = {
-		}
+			soft_attack = -0.05
+			hard_attack = -0.05
+		}		
+		
 	}
 
 	sloped_armor = {
@@ -1423,12 +1449,12 @@ equipment_modules = {
 
 		add_stats = {
 		}
-		dismantle_cost_ic = 1
+		dismantle_cost_ic = 0
 		
 		multiply_stats = {
 			armor_value = 0.25
-			breakthrough = 0.10
 			build_cost_ic = 0.1
+			max_strength = 0.05
 		}
 	}
 
@@ -1440,6 +1466,10 @@ equipment_modules = {
 		add_stats = {
 			build_cost_ic = 2
 			breakthrough = 5
+		}
+
+		multiply_stats = {
+			hard_attack = 0.04
 		}
 		
 
@@ -1453,7 +1483,7 @@ equipment_modules = {
 		add_stats = {
 			build_cost_ic = 0.5
 			defense = 2
-			breakthrough = 6
+			breakthrough = 2
 		}
 		
 		multiply_stats = {
@@ -1481,7 +1511,7 @@ equipment_modules = {
 
 		add_stats = {
 			reliability = 0.15
-			max_strength = 1
+			build_cost_ic = 1
 		}
 		
 		multiply_stats = {
@@ -1495,16 +1525,15 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 
 		add_stats = {
-			build_cost_ic = 1.5
+			
 		}
 		
 		multiply_stats = {
 			ap_attack = 0.1
-			hard_attack = 0.1
 		}
 
 		build_cost_resources = {
-			tungsten = 0
+			tungsten = 0 #1
 		}
 	}
 
@@ -1530,9 +1559,8 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 
 		add_stats = {
-			defense = 6
-			breakthrough = 2
-			build_cost_ic = 0.5
+			entrenchment = 1
+			build_cost_ic = 1
 		}
 		
 		multiply_stats = {
@@ -1550,6 +1578,10 @@ equipment_modules = {
 			breakthrough = 4
 			defense = 4
 		}
+		multiply_stats = {
+			soft_attack = 0.02
+			air_attack = 0.02
+		}
 		
 		
 	}
@@ -1560,12 +1592,12 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 
 		add_stats = {
-			reliability = 0.1
+			reliability = 0.075
 		}
-		dismantle_cost_ic = 1
-		# xp_cost = 30
+		dismantle_cost_ic = 0
+		
 		multiply_stats = {
-			build_cost_ic = -0.10
+			build_cost_ic = -0.05
 		}
 	}
 
@@ -1575,7 +1607,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 
 		add_stats = {
-			soft_attack = 2
+			soft_attack = 1
 			defense = 2
 			build_cost_ic = 0.5
 		}
@@ -1591,9 +1623,9 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 
 		add_stats = {
-			fuel_capacity = 1000
+			fuel_capacity = 100
 			build_cost_ic = 1
-			maximum_speed = -0.1
+			maximum_speed = -0.25
 		}
 		
 		multiply_stats = {

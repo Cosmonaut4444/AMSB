@@ -381,15 +381,10 @@ ideas = {
 		proper_heritage_spirit = {
 			ledger = army
 			available = {
-				IF = { 
-					
-				}
-				ELSE = {
-					OR = {
-						has_doctrine = grand_battleplan
-						has_doctrine = mounted_infantry
-					}
-				}
+				OR = {
+					has_doctrine = grand_battleplan
+					has_doctrine = mounted_infantry
+				}	
 			}
 
 			modifier = {
@@ -813,9 +808,6 @@ ideas = {
 				has_dlc = "Peace For Our Time"
 			}
 			visible = {
-				NOT = { 
-					
-				}
 			}
 			modifier = {
 				trait_winter_specialist_xp_gain_factor = 0.10
@@ -929,10 +921,11 @@ ideas = {
 		}
 
 		reserve_officers_spirit = {
-			available = { }			
+			available = { has_doctrine = superior_firepower }			
 			ledger = army
 			modifier = {
-				training_time_army_factor = -0.01			}
+				training_time_army_factor = -0.15
+			}
 			ai_will_do = {
 				factor = 1
 				modifier = {
@@ -1095,6 +1088,19 @@ ideas = {
 				OR = { 
 					has_doctrine = superior_firepower
 					has_doctrine = tank_destroyer_force
+				}
+				NOT = {
+					OR = { 
+						has_game_rule = { 
+							rule = tactical_withdrawal_rule
+							option = all_arms_at_defense_army_spirit_option
+						}
+						has_game_rule = { 
+							rule = tactical_withdrawal_rule
+							option = banned
+						}
+					} 
+					
 				}
 			}
 			

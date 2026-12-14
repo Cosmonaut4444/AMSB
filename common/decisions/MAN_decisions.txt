@@ -35,10 +35,10 @@ MAN_banditry_category = {
 		}
 
 		highlight_states = {
- highlight_state_targets = {
+ 			highlight_state_targets = {
 			state = 714
-		} 
-}
+			} 
+		}
 
 		cost = 0
 
@@ -141,13 +141,15 @@ MAN_banditry_category = {
 		icon = generic_civil_support
 
 		available = {
-			always = no
+			hidden_trigger = {
+				hidden_trigger = { always = no }
+			}
 		}
 
 		days_mission_timeout = MAN_main_control_timer?180
 
 		activation = {
-			always = no #Triggered from effect
+			hidden_trigger = { always = no } #Triggered from effect
 		}
 
 		cancel_trigger = {
@@ -158,10 +160,10 @@ MAN_banditry_category = {
 		}
 
 		highlight_states = {
- highlight_state_targets = {
+ 			highlight_state_targets = {
 			state = 714
-		} 
-}
+			} 
+		}
 
 		visible = {
 			
@@ -323,13 +325,13 @@ MAN_banditry_category = {
 		icon = generic_civil_support
 
 		available = {			
-			always = no
+			hidden_trigger = { always = no }
 		}
 
 		days_mission_timeout = MAN_main_control_timer?180
 
 		activation = {
-			always = no #Triggered from effect
+			hidden_trigger = { always = no } #Triggered from effect
 		}
 
 		cancel_trigger = {
@@ -505,13 +507,13 @@ MAN_banditry_category = {
 		icon = generic_civil_support
 
 		available = {			
-			always = no
+			hidden_trigger = { always = no }
 		}
 
 		days_mission_timeout = MAN_main_control_timer?180
 
 		activation = {
-			always = no #Triggered from effect
+			hidden_trigger = { always = no } #Triggered from effect
 		}
 
 		cancel_trigger = {
@@ -1576,7 +1578,7 @@ MAN_war_preparations = {
 					has_dlc = "No Step Back"
 					check_variable = { var = MAN_seize_arms_prep value = 40 compare = greater_than_or_equals }
 				}
-				add_equipment_to_stockpile = { type = light_tank_chassis_1 amount = 50 producer = JAP}
+				add_equipment_to_stockpile = { type = light_tank_chassis_1 amount = 50 producer = JAP variant_name = "Type 95 Ha-Go"}
 				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 5000 producer = JAP }
 			}
 			IF = {
@@ -2518,10 +2520,10 @@ MAN_march_on_beijing_decisions = {
 	MAN_march_on_hebei_chahar_mission = {
 		icon = border_war
 		
-		allowed = { always = no }
+		allowed = {  always = no } 
 
 		available = {
-			hidden_trigger = { always = no }
+			hidden_trigger = { hidden_trigger = { always = no } }
 		}
 
 		highlight_states = {
@@ -2646,7 +2648,7 @@ MAN_march_on_beijing_decisions = {
 		allowed = { always = no }
 
 		available = {
-			hidden_trigger = { always = no }
+			hidden_trigger = { hidden_trigger = { always = no } }
 		}
 
 		highlight_states = {
@@ -2771,7 +2773,7 @@ MAN_march_on_beijing_decisions = {
 		allowed = { always = no }
 
 		available = {
-			hidden_trigger = { always = no }
+			hidden_trigger = { hidden_trigger = { always = no } }
 		}
 
 		highlight_states = {

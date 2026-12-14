@@ -1804,13 +1804,12 @@ focus_tree = {
 					SPR = {
 						exists = no
 					}
-					OR = {
-						41 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 41
+					41 = {
+						controller = {
+							OR = {
+								tag = ROOT
+								is_subject_of = ROOT
+							}
 						}
 					}
 				}
@@ -1872,10 +1871,11 @@ focus_tree = {
 				every_state = {
 					limit = {
 						OR = {
-							is_controlled_by = ROOT
-							any_country = {
-								is_subject_of = ROOT
-								controls_state = PREV
+							controller = {
+								OR = {
+									tag = ROOT
+									is_subject_of = ROOT
+								}
 							}
 						}
 						NOT = {
@@ -1946,13 +1946,12 @@ focus_tree = {
 					POL = {
 						exists = no
 					}
-					OR = {
-						10 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 10
+					10 = {
+						controller = {
+							OR = {
+								tag = ROOT
+								is_subject_of = ROOT
+							}
 						}
 					}
 				}
@@ -2013,11 +2012,11 @@ focus_tree = {
 
 				every_state = {
 					limit = {
-						OR = {
-							is_controlled_by = ROOT
-							any_country = {
+						controller = {
+							OR = {
+								tag = ROOT
 								is_subject_of = ROOT
-								controls_state = PREV
+								
 							}
 						}
 						NOT = {
@@ -2105,13 +2104,12 @@ focus_tree = {
 					MEX = {
 						exists = no
 					}
-					OR = {
-						277 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 277
+					277 = {
+						controller = {
+							OR = {
+								tag = ROOT
+								is_subject_of = ROOT
+							}
 						}
 					}
 				}
@@ -2173,11 +2171,10 @@ focus_tree = {
 
 					every_state = {
 						limit = {
-							OR = {
-								is_controlled_by = ROOT
-								any_country = {
+							controller = {
+								OR = {
+									tag = ROOT
 									is_subject_of = ROOT
-									controls_state = PREV
 								}
 							}
 							NOT = {
@@ -2335,201 +2332,10 @@ focus_tree = {
 
 			is_subject = no
 
-			always = no
+			
 
-			custom_trigger_tooltip = {
-				tooltip = wuw_HUN_the_kingdom_of_ukraine_required_states_tt
-				AND = {
-					OR = {
-						93 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 93
-						}
-					}
-					OR = {
-						199 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 199
-						}
-					}
-					OR = {
-						201 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 201
-						}
-					}
-					OR = {
-						202 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 202
-						}
-					}
-					OR = {
-						198 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 198
-						}
-					}
-					OR = {
-						834 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 834
-						}
-					}
-					OR = {
-						192 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 192
-						}
-					}
-					OR = {
-						203 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 203
-						}
-					}
-					OR = {
-						197 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 197
-						}
-					}
-					OR = {
-						193 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 193
-						}
-					}
-					OR = {
-						225 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 225
-						}
-					}
-					OR = {
-						259 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 259
-						}
-					}
-					OR = {
-						226 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 226
-						}
-					}
-					OR = {
-						196 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 196
-						}
-					}
-					OR = {
-						200 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 200
-						}
-					}
-					OR = {
-						227 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 227
-						}
-					}
-					OR = {
-						221 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 221
-						}
-					}
-					OR = {
-						228 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 228
-						}
-					}
-					OR = {
-						137 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 137
-						}
-					}
-					OR = {
-						218 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 218
-						}
-					}
-					OR = {
-						234 = {
-							is_controlled_by = ROOT
-						}
-						any_country = {
-							is_subject_of = ROOT
-							controls_state = 234
-						}
-					}
-				}
+			custom_trigger_tooltip = { 
+
 			}
 		}
 
@@ -2543,16 +2349,7 @@ focus_tree = {
 		continue_if_invalid = yes
 		available_if_capitulated = no
 
-		completion_reward = {
-
-			
-
-			custom_effect_tooltip = generic_skip_one_line_tt
-
-			custom_effect_tooltip = wuw_HUN_the_kingdom_of_ukraine_tt
-			hidden_effect = { 
-
-			}
+		completion_reward = { 
 
 		}
 	}
@@ -2794,32 +2591,13 @@ focus_tree = {
 
 		completion_reward = {
 
-			every_state = {
-				limit = {
-					NOT = {
-						is_core_of = ROOT
-					}
-					OR = {
-						state = 664
-						state = 70
-						state = 71
-						state = 73
-						state = 72
-					}
-				}
-				add_core_of = ROOT
-			}
-
-			custom_effect_tooltip = generic_skip_one_line_tt
+		
 
 			every_state = {
 				limit = {
+					OWNER = { is_subject_of = ROOT }
 					NOT = {
 						is_owned_by = ROOT
-					}
-					any_country = {
-						is_subject_of = ROOT
-						owns_state = PREV
 					}
 					OR = {
 						state = 664
@@ -3588,9 +3366,6 @@ focus_tree = {
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			IF = { 
-				
-			}
 
 		}
 	}
@@ -3892,7 +3667,7 @@ focus_tree = {
 
 		completion_reward = {
 
-			add_ideas = { POL_royal_hussars_idea }
+			#ZHM-REVIEW idea not defined: add_ideas = { POL_royal_hussars_idea }
 
 			custom_effect_tooltip = wuw_HUN_royal_hussars_tt
 			hidden_effect = {
@@ -5655,11 +5430,8 @@ focus_tree = {
 							is_claimed_by = ROOT
 							is_core_of = ROOT
 							is_owned_by = ROOT
-							any_other_country = {
-								AND = {
-									is_subject_of = ROOT
-									owns_state = PREV
-								}
+							owner = {
+								is_subject_of = ROOT
 							}
 						}
 					}
@@ -6147,8 +5919,8 @@ focus_tree = {
 					has_war_with = HUN
 				}
 			}
-			any_other_country = {
-				is_major = yes
+			any_collection_element = {
+				collection = game:all_majors
 				is_faction_leader = yes
 				OR = {
 					AND = {
@@ -6162,9 +5934,10 @@ focus_tree = {
 				}
 			}
 			NOT = {
-				any_other_country = {
-					is_in_faction_with = ENG
-					has_war_with = HUN
+				HUN = {
+					any_enemy_country = {
+						is_in_faction_with = ENG
+					}
 				}
 			}
 		}
@@ -7367,45 +7140,11 @@ focus_tree = {
 		icon = GFX_focus_HUN_the_turul_association
 		prerequisite = { focus = wuw_HUN_absolute_rule_of_the_national_unity_party focus = wuw_HUN_government_of_national_unity focus = wuw_HUN_spur_on_the_trianon_trauma focus = wuw_HUN_elect_a_fascist_king }
 		#mutually_exclusive = { focus = wuw_HUN_government_of_national_unity }
-		x = -3
+		x = -1
 		y = 1
 		relative_position_id = wuw_HUN_government_of_national_unity
 
-		offset = {
-			x = -8
-			y = 0
-			trigger = {
-				has_game_rule = {
-					rule = obsolete_focus_branches_visibility
-					option = HIDE
-				}
-				has_completed_focus = wuw_HUN_abide_by_the_little_ententes_stipulations
-			}
-		}
-
-		offset = {
-			x = -4
-			y = 0
-			trigger = {
-				has_game_rule = {
-					rule = obsolete_focus_branches_visibility
-					option = HIDE
-				}
-				has_completed_focus = wuw_HUN_elect_a_fascist_king
-			}
-		}
-
-		offset = {
-			x = 2
-			y = 0
-			trigger = {
-				has_game_rule = {
-					rule = obsolete_focus_branches_visibility
-					option = HIDE
-				}
-				has_completed_focus = wuw_HUN_strengthen_horthys_reign
-			}
-		}
+		
 
 		cost = 5
 
@@ -8051,9 +7790,6 @@ focus_tree = {
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			IF = { 
-
-			}
 
 
 			hidden_effect = {
@@ -10164,7 +9900,7 @@ focus_tree = {
 				        		division_template = {
 				        		    name = "Volksbund Militia"
 				        		    is_locked = yes
-				        		    division_names_group = GER_INF_01
+				        		    division_names_group = GER_Inf_01
 									role = garrison
 				        		    priority = 0
 				        		    regiments = {
@@ -10614,9 +10350,10 @@ focus_tree = {
 			IF = {
 				limit = { SOV = { has_government = communism }}
 				NOT = {
-					any_other_country = {
-						is_in_faction_with = SOV
-						has_war_with = HUN
+					HUN = {
+						any_enemy_country = {
+							is_in_faction_with = SOV
+						}
 					}
 				}
 			}
@@ -11662,7 +11399,11 @@ focus_tree = {
 			is_subject = no
 			has_government = democratic
 			has_war_support > 0.85
-			any_other_country = {
+			any_collection_element = {
+				collection = game:all_majors
+				capital_scope = {
+					is_on_continent = europe
+				}
 				NOT = {
 					has_government = democratic
 				}
@@ -11672,10 +11413,7 @@ focus_tree = {
 						is_subject_of = ROOT
 					}
 				}
-				is_major = yes
-				capital_scope = {
-					is_on_continent = europe
-				}
+				
 			}
 			custom_trigger_tooltip = {
 				tooltip = wuw_HUN_proclaim_greater_hungary_core_states_requirement
@@ -13538,10 +13276,8 @@ focus_tree = {
 		available_if_capitulated = no
 
 		complete_tooltip = {
-			random_state = {
-				limit = {
-					has_state_flag = HUN_reintegrate_the_railroads_Inf
-				}
+			43 = {
+				
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = infrastructure
@@ -13549,10 +13285,8 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
-			random_state = {
-				limit = {
-					has_state_flag = HUN_reintegrate_the_railroads_Inf_2
-				}
+			155 = {
+				
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = infrastructure
@@ -13560,10 +13294,8 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
-			random_state = {
-				limit = {
-					has_state_flag = HUN_reintegrate_the_railroads_Inf_3
-				}
+			154 = {
+				
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = infrastructure
@@ -13636,7 +13368,7 @@ focus_tree = {
 				set_state_flag = HUN_reintegrate_the_railroads_Inf_2
 			}
 			random_owned_controlled_state = {
-				prioritize = { 664 }
+				prioritize = { 154 }
 				limit = {
 					free_building_slots = {
 						building = infrastructure
@@ -15129,8 +14861,8 @@ focus_tree = {
 			NOT = {
 				has_idea = HUN_revaluing_the_pengo
 			}
-			any_country = {
-				is_major = yes
+			any_collection_element = {
+				collection = game:all_majors
 				has_opinion = {
 					target = ROOT
 					value > 59
@@ -16998,7 +16730,7 @@ focus_tree = {
 							suspension_type_slot = tank_bogie_suspension
 							armor_type_slot = tank_welded_armor
 							engine_type_slot = tank_gasoline_engine
-							special_type_slot_3 = additional_machine_guns
+							special_type_slot_1 = additional_machine_guns
 							special_type_slot_2 = additional_machine_guns
 						}
 						upgrades = {
@@ -17022,7 +16754,7 @@ focus_tree = {
 								suspension_type_slot = tank_bogie_suspension
 								armor_type_slot = tank_welded_armor
 								engine_type_slot = tank_gasoline_engine
-								special_type_slot_3 = additional_machine_guns
+								special_type_slot_1 = additional_machine_guns
 								special_type_slot_2 = additional_machine_guns
 							}
 							upgrades = {
@@ -17048,7 +16780,7 @@ focus_tree = {
 							suspension_type_slot = tank_bogie_suspension
 							armor_type_slot = tank_welded_armor
 							engine_type_slot = tank_gasoline_engine
-							special_type_slot_3 = secondary_turret_hmg
+							special_type_slot_1 = secondary_turret_hmg
 							special_type_slot_2 = additional_machine_guns
 						}
 						upgrades = {
@@ -17072,7 +16804,7 @@ focus_tree = {
 								suspension_type_slot = tank_bogie_suspension
 								armor_type_slot = tank_welded_armor
 								engine_type_slot = tank_gasoline_engine
-								special_type_slot_3 = secondary_turret_hmg
+								special_type_slot_1 = secondary_turret_hmg
 								special_type_slot_2 = additional_machine_guns
 							}
 							upgrades = {
@@ -17218,7 +16950,7 @@ focus_tree = {
 							suspension_type_slot = tank_torsion_bar_suspension
 							armor_type_slot = tank_riveted_armor
 							engine_type_slot = tank_gasoline_engine
-							special_type_slot_3 = auto_loader
+							special_type_slot_1 = auto_loader
 							special_type_slot_2 = secondary_turret_small_cannon
 						}
 						upgrades = {
@@ -17242,7 +16974,7 @@ focus_tree = {
 								suspension_type_slot = tank_torsion_bar_suspension
 								armor_type_slot = tank_riveted_armor
 								engine_type_slot = tank_gasoline_engine
-								special_type_slot_3 = auto_loader
+								special_type_slot_1 = auto_loader
 								special_type_slot_2 = secondary_turret_small_cannon
 							}
 							upgrades = {
@@ -17322,7 +17054,7 @@ focus_tree = {
 							suspension_type_slot = tank_torsion_bar_suspension
 							armor_type_slot = tank_riveted_armor
 							engine_type_slot = tank_gasoline_engine
-							special_type_slot_1 = tank_radio_1
+							special_type_slot_2 = tank_radio_1
 						}
 						upgrades = {
 							tank_nsb_engine_upgrade = 3
@@ -17345,7 +17077,7 @@ focus_tree = {
 								suspension_type_slot = tank_torsion_bar_suspension
 								armor_type_slot = tank_riveted_armor
 								engine_type_slot = tank_gasoline_engine
-								special_type_slot_1 = tank_radio_1
+								special_type_slot_2 = tank_radio_1
 							}
 							upgrades = {
 								tank_nsb_engine_upgrade = 3

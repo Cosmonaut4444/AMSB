@@ -99,17 +99,6 @@ set_technology = {
 	synth_oil_experiments = 1
 	fuel_silos = 1
 	fuel_refining = 1
-
-	#AMSB change
-	interwar_antitank = 1 
-	armor_tech_1 = 1
-	electronic_mechanical_engineering = 1
-	radio = 1
-	marines = 1 
-	paratroopers = 1 
-	tech_mountaineers = 1 
-	rangers_tech = 1
-
 }
 if = {
 	limit = {
@@ -230,6 +219,7 @@ set_variable = { GER_industrial_production_factory_start_efficiency_factor = 0 }
 set_variable = { GER_industrial_line_change_production_efficiency_factor = 0 }
 set_variable = { GER_industrial_equipment_conversion_speed = 0 }
 set_variable = { GER_industrial_consumer_goods_expected_value = 0 }
+set_variable = { GER_global_building_slots = 0 }
 set_variable = { GER_economic_crash_consumer_goods = 0.75 } #Amount of CGFF if the MEFO Bills gets canceled one way or another
 add_dynamic_modifier = { modifier = GER_mefo_bills_modifier }
 
@@ -734,6 +724,27 @@ if = {
 		}
 		icon = "GFX_GER_basic_light_tank_medium"
 		obsolete = yes
+	}
+	create_equipment_variant = {
+		name = "Neubaufahrzeug"
+		type = heavy_tank_chassis_1
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_close_support_gun
+			turret_type_slot = tank_heavy_three_man_tank_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_gasoline_engine
+			special_type_slot_1 = tank_radio_1
+			special_type_slot_2 = secondary_turret_hmg
+			special_type_slot_3 = secondary_turret_hmg
+			special_type_slot_4 = secondary_turret_hmg
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 6
+			tank_nsb_armor_upgrade = 2
+		}
+		icon = "GFX_GER_basic_heavy_tank_medium"
 	}
 	create_equipment_variant = {
 		name = "Panzer II Ausf. A"
@@ -1283,6 +1294,27 @@ if = {
 				tank_nsb_armor_upgrade = 3
 			}
 			icon = "GFX_GER_basic_medium_tank_medium"
+		}
+		create_equipment_variant = {
+			name = "Panzer IV Ausf. C"
+			type = medium_tank_chassis_1
+			parent_version = 1
+			modules = {
+				main_armament_slot = tank_close_support_gun
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_bogie_suspension
+				armor_type_slot = tank_welded_armor
+				engine_type_slot = tank_gasoline_engine
+				special_type_slot_1 = tank_radio_1
+				special_type_slot_2 = smoke_launchers
+				special_type_slot_3 = empty
+				special_type_slot_4 = empty
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 6
+				tank_nsb_armor_upgrade = 3
+			}
+			icon = "GFX_GER_improved_medium_tank_medium"
 		}
 		create_equipment_variant = {
 			name = "Panzer 35(t)"

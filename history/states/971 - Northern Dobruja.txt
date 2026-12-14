@@ -1,7 +1,7 @@
 state = {
 	id = 971
 	name = "STATE_971" # Northern Dobruja
-	manpower = 490000
+	manpower = 524400 # 490000
 	resources = {
 	}
 
@@ -27,6 +27,12 @@ state = {
 				naval_base = 1
 			}
 			dockyard = 1
+		}
+
+		1936.1.1.13 = {
+			owner = HUN
+			controller = HUN
+			add_core_of = HUN
 		}
 		
 	}

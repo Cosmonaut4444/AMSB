@@ -4402,11 +4402,6 @@ country_event = { #Germany integrates us
 	option = { #we had a good run
 		name = wuw_GER_diplomacy.81.a
 
-		# AMSB: flag ALL of ROOT's core states BEFORE FROM annexes ROOT (the old hidden_effect read
-		# is_core_of = ROOT afterwards). FROM still rewards every flagged state it controls afterwards.
-		ROOT = {
-			every_core_state = { set_state_flag = wuw_ger_annex_mark }
-		}
 		FROM = {
 			annex_country = {
 				target = ROOT
@@ -4428,16 +4423,11 @@ country_event = { #Germany integrates us
 			FROM = {
 				every_controlled_state = {
 					limit = {
-						has_state_flag = wuw_ger_annex_mark
+						is_core_of = ROOT
 					}
 					add_compliance = 50
 					add_extra_state_shared_building_slots = 1
-					clr_state_flag = wuw_ger_annex_mark
 				}
-			}
-			every_state = {
-				limit = { has_state_flag = wuw_ger_annex_mark }
-				clr_state_flag = wuw_ger_annex_mark
 			}
 		}
 
@@ -9100,7 +9090,7 @@ country_event = {
 
 			division_template = {
 				name = "Georgische Legion"	
-				division_names_group = GER_INF_01
+				division_names_group = GER_Inf_01
 				template_counter = 48 # The Cross 
 				regiments = {
 					infantry = { x = 0 y = 0 }
@@ -9663,7 +9653,7 @@ country_event = {
 
 			division_template = {
 				name = "Kosaken-Kavallerie-Division"	
-				division_names_group = GER_CAV_01
+				division_names_group = GER_Cav_01
 				template_counter = 106 # The Cossack Regiment Symbol 
 				regiments = {
 					cavalry = { x = 0 y = 0 }
@@ -13035,13 +13025,6 @@ country_event = {
 	option = { # A great day for the [ROOT.GetAdjective] nation!
 		name = wuw_GER_realpolitik.37.a  
 		
-		# AMSB: mark FROM's core states BEFORE annex; the old FROM={ every_core_state } ran
-		# AFTER annex_country freed the FROM country object = use-after-free CTD.
-		FROM = {
-			every_core_state = {
-				set_state_flag = wuw_ger_annex_mark
-			}
-		}
 		annex_country = {
 			target = FROM
 			transfer_troops = yes
@@ -13049,10 +13032,10 @@ country_event = {
 
 		custom_effect_tooltip =  generic_skip_one_line_tt
 		
-		every_state = {
-			limit = { has_state_flag = wuw_ger_annex_mark }
-			add_core_of = ROOT
-			clr_state_flag = wuw_ger_annex_mark
+		FROM = {
+			every_core_state = {		
+				add_core_of = ROOT
+			}
 		}
 
 		GER_anschluss_modify_mefo_bills_or_economy_of_conquest = yes
@@ -14904,24 +14887,16 @@ country_event = { #FROM accepts tighter federation
 	option = { #great!
 		name = wuw_GER_realpolitik.61.a
 
-		# AMSB: flag ALL of FROM's core states BEFORE annex (the old post-annex is_core_of = FROM read the
-		# annexed country). The reward below still applies to every flagged state ROOT controls afterwards.
-		FROM = {
-			every_core_state = { set_state_flag = wuw_ger_annex_mark }
-		}
 		annex_country = {
 			target = FROM
 			transfer_troops = yes
-		}
+		}	
 		every_controlled_state = {
-			limit = { has_state_flag = wuw_ger_annex_mark }
+			limit = {
+				is_core_of = FROM
+			}
 			add_compliance = 50
 			add_extra_state_shared_building_slots = 1
-			clr_state_flag = wuw_ger_annex_mark
-		}
-		every_state = {
-			limit = { has_state_flag = wuw_ger_annex_mark }
-			clr_state_flag = wuw_ger_annex_mark
 		}
 	}
 }
@@ -18090,9 +18065,6 @@ country_event = {
 			country_event = { id = GER_inner_circle_todt.02 days = @inner_circle_time_tier_3 }
 			set_variable = { GER_wonder_weapons_focus_advisor = 1 }
 		}
-		else = { #Debug logs
-			#log = "SOMETHING WENT WRONG WITH TODT's FOCUS BRANCH - Cannot start new focus"
-		}
 	}
 }
 
@@ -18149,9 +18121,6 @@ country_event = {
 				originator_name = GER_fritz_todt
 			}
 			clr_country_flag = GER_wunderwaffe_in_progress_flag
-		}
-		else = { #Debug logs
-			#log = "SOMETHING WENT WRONG WITH TODT's FOCUS BRANCH - Cannot complete focus"
 		}
 	}
 }
@@ -18213,9 +18182,6 @@ country_event = {
 			set_variable = { GER_wonder_weapons_focus_advisor = 2 }
 
 		}
-		else = { #Debug logs
-			#log = "SOMETHING WENT WRONG WITH SPEER's FOCUS BRANCH - Cannot start new focus"
-		}
 	}
 }
 
@@ -18273,9 +18239,6 @@ country_event = {
 			}
 			clr_country_flag = GER_wunderwaffe_in_progress_flag
 		}
-		else = { #Debug logs
-			#log = "SOMETHING WENT WRONG WITH SPEER's FOCUS BRANCH - Cannot complete focus"
-		}
 	}
 }
 
@@ -18332,9 +18295,6 @@ country_event = {
 			set_country_flag = { flag = GER_integration_of_puppet_economies_in_progress_flag days = @inner_circle_time_tier_3_flag value = 1 }
 			country_event = { id = GER_inner_circle_goring.02 days = @inner_circle_time_tier_3 }
 		}
-		else = { #Debug logs
-			#log = "SOMETHING WENT WRONG WITH GÖRING's FOCUS BRANCH - Cannot start new focus"
-		}
 	}
 }
 
@@ -18390,9 +18350,6 @@ country_event = {
 				originator_name = GER_hermann_goring
 			}
 			clr_country_flag = GER_integration_of_puppet_economies_in_progress_flag
-		}
-		else = { #Debug logs
-			#log = "SOMETHING WENT WRONG WITH GÖRING's FOCUS BRANCH - Cannot complete focus"
 		}
 	}
 }
@@ -18538,9 +18495,6 @@ country_event = {
 				country_event = { id = GER_inner_circle_himmler.02 days = @inner_circle_time_tier_2 }
 			}
 		}
-		else = { #Debug logs
-			#log = "SOMETHING WENT WRONG WITH HIMMLER's FOCUS BRANCH - Cannot start new focus"
-		}
 	}
 }
 
@@ -18621,9 +18575,6 @@ country_event = {
 			}
 			clr_country_flag = GER_hegemony_of_the_ss_in_progress_flag
 		}
-		else = { #Debug logs
-			#log = "SOMETHING WENT WRONG WITH HIMMLER's FOCUS BRANCH - Cannot complete focus"
-		}
 	}
 }
 
@@ -18676,9 +18627,6 @@ country_event = {
 			activate_shine_on_focus = GER_propaganda_master
 			set_country_flag = { flag = GER_propaganda_master_in_progress_flag days = @inner_circle_time_tier_3_flag value = 1 }
 			country_event = { id = GER_inner_circle_goebbels.02 days = @inner_circle_time_tier_3 }
-		}
-		else = { #Debug logs
-			#log = "SOMETHING WENT WRONG WITH GOEBBELS's FOCUS BRANCH - Cannot start new focus"
 		}
 	}
 }
@@ -18736,9 +18684,6 @@ country_event = {
 			}
 			clr_country_flag = GER_propaganda_master_in_progress_flag
 		}
-		else = { #Debug logs
-			#log = "SOMETHING WENT WRONG WITH GOEBBELS's FOCUS BRANCH - Cannot complete focus"
-		}
 	}
 }
 
@@ -18794,9 +18739,6 @@ country_event = {
 			set_country_flag = { flag = GER_total_control_over_domestic_affairs_in_progress_flag days = @inner_circle_time_tier_3_flag value = 1 }
 			country_event = { id = GER_inner_circle_hess.02 days = @inner_circle_time_tier_3 }
 			set_variable = { GER_total_control_over_domestic_affairs_focus_advisor = 6 }
-		}
-		else = { #Debug logs
-			#log = "SOMETHING WENT WRONG WITH HESS's FOCUS BRANCH - Cannot start new focus"
 		}
 	}
 }
@@ -18856,9 +18798,6 @@ country_event = {
 			}
 			clr_country_flag = GER_total_control_over_domestic_affairs_in_progress_flag
 		}
-		else = { #Debug logs
-			#log = "SOMETHING WENT WRONG WITH HESS's FOCUS BRANCH - Cannot complete focus"
-		}
 	}
 }
 
@@ -18914,9 +18853,6 @@ country_event = {
 			set_country_flag = { flag = GER_total_control_over_domestic_affairs_in_progress_flag days = @inner_circle_time_tier_3_flag value = 1 }
 			country_event = { id = GER_inner_circle_bormann.02 days = @inner_circle_time_tier_3 }
 			set_variable = { GER_total_control_over_domestic_affairs_focus_advisor = 7 }
-		}
-		else = { #Debug logs
-			#log = "SOMETHING WENT WRONG WITH BORMANN's FOCUS BRANCH - Cannot start new focus"
 		}
 	}
 }
@@ -18975,9 +18911,6 @@ country_event = {
 				originator_name = GER_martin_bormann
 			}
 			clr_country_flag = GER_total_control_over_domestic_affairs_in_progress_flag
-		}
-		else = { #Debug logs
-			#log = "SOMETHING WENT WRONG WITH BORMANN's FOCUS BRANCH - Cannot complete focus"
 		}
 	}
 }

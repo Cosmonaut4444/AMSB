@@ -5,6 +5,7 @@ state = {
 	state_category = wasteland
 	
 	resources = {
+		rubber = 1.000
 	}
 
 	history = {

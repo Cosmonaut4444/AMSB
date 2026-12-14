@@ -39,7 +39,7 @@ wolfpacks = {
 		}
 		improvisation = {
 			submarine = {
-				max_strength = 0.2
+				max_strength_factor = 0.2
 				max_organisation = 10
 			}
 		}
@@ -263,6 +263,7 @@ coastal_minelaying = {
     	covert_buildup = {
     		submarine = {
     			naval_speed = 0.1
+    			mines_planting = 0.25
     		}
 
     	}
@@ -274,6 +275,7 @@ coastal_minelaying = {
 
     	minefield_patrols = {
     		destroyer = {
+    			mines_planting = 0.25
     			lg_attack = 0.1
     		}
 
@@ -401,7 +403,6 @@ long_range_submarines = {
                 torpedo_attack = 0.1
             }
         }   
-
     }
 }
 

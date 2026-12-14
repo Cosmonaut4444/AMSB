@@ -188,11 +188,10 @@ ideas = {
 
 			cancel = {
 				721 = {
-					NOT = {
-						is_owned_by = ROOT
-						any_country = {
+					owner = {
+						NOT = {
+							tag = ROOT
 							is_subject_of = ROOT
-							owns_state = PREV
 						}
 					}
 				}
@@ -254,7 +253,7 @@ ideas = {
 			modifier = {
 				conscription_factor = 0.10
 				army_org_factor = -0.10
-				#training_time_factor = -0.10
+				training_time_factor = -0.10
 			}
 		}
 
@@ -292,7 +291,7 @@ ideas = {
 			modifier = {
 				war_support_weekly = 0.001
 				conscription_factor = 0.05
-				#training_time_factor = -0.10
+				training_time_factor = -0.10
 			}
 		}
 

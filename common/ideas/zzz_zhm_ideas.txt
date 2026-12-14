@@ -1,7 +1,40 @@
 ideas = { 
     country = { 
+
+		zhm_scw_idea = {
+			name = "Spanish Civil War Early End"
+
+			removal_cost = -1
+			picture = SPR_nationalist_remnants
+
+			cancel = { 
+				date > 1938.1.1
+			}
+			modifier = {
+				political_power_gain = -1
+			}
+		}
+
+		zhm_temp_ws = {
+			name = "Temporary War Support"
+			removal_cost = -1
+			picture = MEX_politicised_army
+			modifier = {
+				war_support_factor = 0.10
+			}
+		}
+
+		zhm_operative_slots = { 
+			name = "Operative Slots"
+			removal_cost = -1
+			picture = generic_spy_intel
+			modifier = { 
+				operative_slot = 2
+			}
+		}
+
         zhm_manpower = {
-			name = "Colonial Manpower"
+			name = "Extra Manpower"
 			removal_cost = -1
 			picture = MEX_politicised_army
 			modifier = {
@@ -19,11 +52,73 @@ ideas = {
 			}
 		}
 
+		zhm_scraping_the_barrel_allies = {
+			name = "Scraping the Barrel Allies"
+			removal_cost = -1
+			picture = soviet_german_friendship
+			modifier = {
+				max_command_power = 50
+				max_command_power_mult = 0.10
+			}
+		}
+
+		zhm_command_power = {
+			name = "Extra Command Power"
+			removal_cost = -1
+			picture = soviet_german_friendship
+			modifier = {
+				max_command_power = 230
+				max_command_power_mult = 0.10
+			}
+		}
+
+		default_ac_idea = { 
+			name = "AC idea"
+			picture = generic_air_fighter
+			removal_cost = -1
+			modifier = { 
+				air_fuel_consumption_factor = -0.5
+			}
+		}
+		
+		uk_ac_idea_1 = { # tuned down version if a UK coop joins
+			name = "AC Spirit" 
+			picture = generic_air_fighter
+			removal_cost = -1
+			modifier = {
+				air_superiority_efficiency = 0.10
+				air_ace_generation_chance_factor = 0.10
+				max_command_power = 40
+				base_fuel_gain = 2700
+				air_fuel_consumption_factor = -0.5
+			}
+		}
+
+		uk_ac_idea_2 = { # Deversus AC moment
+			name = "Improved AC Spirit" 
+			picture = generic_air_fighter
+			removal_cost = -1
+			modifier = {
+				air_superiority_efficiency = 0.10
+				air_ace_generation_chance_factor = 0.10
+				air_night_penalty = -0.2
+				air_weather_penalty = -0.15
+				air_accidents_factor = -0.15
+				experience_gain_air_factor = 0.15
+				naval_strike_attack_factor = 0.05
+				naval_strike_targetting_factor = 0.05
+				naval_strike_agility_factor = 0.05
+				max_command_power = 40
+				base_fuel_gain = 2700
+				air_fuel_consumption_factor = -0.5
+			}
+		}
+
 		german_fuel = {
 			name = "German Fuel"
             picture = generic_stockpile_fuel
             modifier = {
-                base_fuel_gain = 1000
+                base_fuel_gain = 1300
             }
         }
 
@@ -41,9 +136,15 @@ ideas = {
             modifier = {
                 base_fuel_gain = 160
             }
+			cancel = { 
+				OR = { 
+					has_idea = italian_fuel
+					has_idea = german_fuel
+				}
+			}
         }
 
-		POR_is_ai = {
+		POR_is_ai = { # Unused
 			name = "Portuguese Integrated Economy"
 			allowed = {
 				always = no
@@ -68,7 +169,7 @@ ideas = {
 			}
 		}
 
-		POR_and_SPA_is_ai = {
+		POR_and_SPA_is_ai = { # Unused
 			name = "Portuguese Integrated Economy"
 			allowed = {
 				always = no
@@ -90,7 +191,7 @@ ideas = {
 			}
 		}
 		
-		ARG_is_ai = {
+		ARG_is_ai = { # Unused
 			name = "Argentinian Integrated Economy"
 			allowed = {
 				always = no
@@ -117,7 +218,7 @@ ideas = {
 			}
 		}
 
-		ARG_and_BRA_is_ai = {
+		ARG_and_BRA_is_ai = { # Unused
 			name = "Argentinian Integrated Economy"
 			allowed = {
 				always = no

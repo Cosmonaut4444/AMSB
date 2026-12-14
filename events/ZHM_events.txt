@@ -30,3 +30,172 @@ country_event = {
 	}
 	
 }
+
+news_event = { 
+	id = zhm.3
+	title = "Host Changed German Consumer Goods"
+	desc = zhm.3.b
+    picture = GFX_report_event_generic_peaceful_annexation
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = "Okay"
+	}
+}
+
+news_event = { 
+	id = zhm.4
+	title = "Host Changed German Consumer Goods"
+	desc = zhm.4.b
+    picture = GFX_report_event_generic_peaceful_annexation
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = "Okay"
+	}
+}
+
+news_event = { 
+	id = zhm.5
+	title = "Host Restored UK Navy"
+	desc = zhm.5.b
+    picture = GFX_report_event_generic_peaceful_annexation
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = "Okay"
+	}
+}
+
+news_event = { 
+	id = zhm.6
+	title = "Host Restored German Navy"
+	desc = zhm.6.b
+    picture = GFX_report_event_generic_peaceful_annexation
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = "Okay"
+	}
+}
+
+news_event = { 
+	id = zhm.7
+	title = "Host Fixed Romanian Army"
+	desc = zhm.7.b
+    picture = GFX_report_event_generic_peaceful_annexation
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = "Okay"
+	}
+}
+
+news_event = { 
+	id = zhm.8
+	title = "Host Fixed Hungarian Army"
+	desc = zhm.8.b
+    picture = GFX_report_event_generic_peaceful_annexation
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = "Okay"
+	}
+}
+
+news_event = { 
+	id = zhm.9
+	title = "No Asia UK"
+	desc = zhm.9.b
+    picture = GFX_report_event_fighters
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = "Okay"
+		hidden_effect = { 
+			ENG = { # USA EAST COAST
+				transfer_state = 357
+            	transfer_state = 358
+            	transfer_state = 359
+            	transfer_state = 361
+           	 	transfer_state = 360
+            	transfer_state = 362
+            	transfer_state = 363
+            	transfer_state = 364
+            	transfer_state = 365
+           	 	transfer_state = 366
+           	 	transfer_state = 367
+            	transfer_state = 368
+            	transfer_state = 369
+            	transfer_state = 370
+            	transfer_state = 261
+            	transfer_state = 396
+            	transfer_state = 395
+            	transfer_state = 393
+           	 	transfer_state = 394
+				transfer_state = 816
+
+				set_country_flag = no_asia_fighter_LL # Activates LL
+
+				mio:ENG_supermarine_organization = {
+					if = { limit = { NOT = { is_mio_trait_completed = generic_mio_trait_metal_skin } } complete_mio_trait = generic_mio_trait_metal_skin }
+					if = { limit = { NOT = { is_mio_trait_completed = generic_mio_trait_bigger_engines } } complete_mio_trait = generic_mio_trait_bigger_engines }
+					if = { limit = { NOT = { is_mio_trait_completed = generic_mio_trait_high_octane_fuels } } complete_mio_trait = generic_mio_trait_high_octane_fuels }
+					if = { limit = { NOT = { is_mio_trait_completed = generic_mio_trait_fuel_injection_engines } } complete_mio_trait = generic_mio_trait_fuel_injection_engines }
+					if = { limit = { NOT = { is_mio_trait_completed = generic_mio_trait_subsidiary_suppliers } } complete_mio_trait = generic_mio_trait_subsidiary_suppliers }
+					if = { limit = { NOT = { is_mio_trait_completed = generic_mio_trait_cantilever_wing_structure } } complete_mio_trait = generic_mio_trait_cantilever_wing_structure }
+					if = { limit = { NOT = { is_mio_trait_completed = generic_mio_trait_minimum_weapon_requirements } } complete_mio_trait = generic_mio_trait_minimum_weapon_requirements }
+					if = { limit = { NOT = { is_mio_trait_completed = generic_mio_trait_shortened_wings } } complete_mio_trait = generic_mio_trait_shortened_wings }
+					if = { limit = { NOT = { is_mio_trait_completed = generic_mio_trait_interceptor } } complete_mio_trait = generic_mio_trait_interceptor }
+					if = { limit = { NOT = { is_mio_trait_completed = generic_mio_trait_stiffened_wings } } complete_mio_trait = generic_mio_trait_stiffened_wings }
+				}
+
+				create_equipment_variant = {
+					name = "F2 JET NO ASIA"				
+					type = small_plane_airframe_2
+					parent_version = 0
+					allow_without_tech = yes
+					design_team = mio:ENG_supermarine_organization
+					modules = {
+						fixed_main_weapon_slot = heavy_mg_4x
+						fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+						engine_type_slot = jet_engine_1x
+						special_type_slot_1 = fuel_tanks_small
+						special_type_slot_2 = fuel_tanks_small
+						fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+						special_type_slot_3 = self_sealing_fuel_tanks_small
+					}
+				}
+				
+			}
+			every_state = { 
+				limit = { 
+					is_core_of = USA
+					is_controlled_by = ENG
+				}
+				add_core_of = ENG
+			}
+		}
+		
+	}
+}
+
+news_event = { 
+	id = zhm.10
+	title = "No Asia UK"
+	desc = zhm.10.b
+    picture = GFX_report_event_generic_peaceful_annexation
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = "Okay"
+	}
+}

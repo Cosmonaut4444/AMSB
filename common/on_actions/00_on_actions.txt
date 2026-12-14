@@ -73,6 +73,16 @@ on_actions = {
 				}
 			}
 		}
+
+		# Builds the signatory list for MTG_naval_treaties_ui, the starting signatories get their ideas from history so no idea hook fires for them.
+		effect = {
+			every_country = {
+				limit = {
+					has_naval_treaty_trigger = yes
+				}
+				MTG_naval_treaty_sync_ui_membership_effect = yes
+			}
+		}
 	}
 	# country
 	on_new_term_election = {
@@ -162,6 +172,25 @@ on_actions = {
 	# country, FROM = enemy ace
 	on_non_ace_killed_other_ace = {
 
+	}
+
+	# Self-heals the signatory list once a week, which also backfills saves made before the list existed.
+	on_weekly = {
+		effect = {
+			MTG_naval_treaty_sync_ui_membership_effect = yes
+		}
+	}
+
+	# Only signatories are checked, so this is a handful of countries a day rather than every tag in the game.
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					has_naval_treaty_trigger = yes
+				}
+				MTG_naval_treaty_sync_ui_compliance_effect = yes
+			}
+		}
 	}
 
 	# During justifying wargoals
@@ -320,8 +349,8 @@ on_actions = {
 	on_border_war_lost = {
 		effect = {
 			owner = {
-				country_event = { id = china.14 }
-				country_event = { id = china.16 }
+				#ZHM-REVIEW event not defined: country_event = { id = china.14 }
+				#ZHM-REVIEW event not defined: country_event = { id = china.16 }
 			}
 		}
 	}
@@ -516,13 +545,7 @@ on_actions = {
 	on_declare_war = {
 		effect = {
 			#make sure Germany doesn't force ideology on France for the achievement
-			if = {
-				limit = {
-					FROM = { original_tag = FRA }
-					tag = GER
-				}
-				set_country_flag = invalid_for_danzig_achievement
-			}
+			
 			#make sure warlords don't use the same guy
 			
 			#make sure Dominions lose the dominion tag
@@ -817,7 +840,7 @@ on_actions = {
 					}
 
 				}
-				country_event = { id = wtt_denmark.1 days = 1 }
+				#ZHM-REVIEW event not defined: country_event = { id = wtt_denmark.1 days = 1 }
 			}
 			if = {
 				limit = {
@@ -1182,6 +1205,7 @@ on_actions = {
 						NOT = {
 							has_completed_focus = SPA_supremacy_of_the_communion
 						}
+						NOT = { has_idea = SPA_recovering_from_civil_war }
 					}
 					add_ideas = SPA_recovering_from_civil_war #keep the spirit on historical mode, keeping them out of the war
 				}
@@ -1650,8 +1674,16 @@ on_actions = {
 			if = {
 				limit = {
 					OR = {
-						TAG = ENG
 						TAG = USA
+					AND = {
+						TAG = ENG
+						USA = {
+							divisions_in_state = {
+								state = 126
+								size > 0
+							}
+						}
+					}
 					}
 					FROM = { original_tag = GER }
 					FROM = { has_war_with = ROOT }
@@ -1749,7 +1781,7 @@ on_actions = {
 				}
 				FROM.FROM = {
 					set_state_flag = USA_militia_spawned
-					state_event = { id = mtg_usa_civil_war_fascists.1000 trigger_for = controller }
+					#ZHM-REVIEW event not defined: state_event = { id = mtg_usa_civil_war_fascists.1000 trigger_for = controller }
 				}
 			}
 			if = {

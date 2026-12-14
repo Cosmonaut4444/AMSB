@@ -479,7 +479,7 @@ focus_tree = {
 				custom_effect_tooltip = BRA_modify_estado_moderno_ns_intro
 				add_to_variable = {
 					BRA_estado_moderno_production_factory_max_efficiency_factor = 0.05
-					tooltip = industrial_capacity_factory_tt
+					tooltip = production_factory_max_efficiency_factor_tt
 				}
 				add_to_variable = {
 					BRA_estado_moderno_consumer_goods_factor = -0.05
@@ -1110,7 +1110,12 @@ focus_tree = {
 			add_ideas = BRA_radio_nacional_idea
 			IF = {
 				limit = { NOT = { has_tech = radio } }
-				set_technology = { radio = 1 }
+				add_tech_bonus = {
+				name = brazil_radio
+				bonus = 10
+				uses = 1
+				technology = radio
+				}
 			}
 		}
 	}
@@ -2463,8 +2468,8 @@ focus_tree = {
 			factor = 20
 		}
 		available = {	
-			any_other_country = {
-				original_tag = USA
+			any_country_with_original_tag = {
+				original_tag_to_check = USA
 				has_war_with_major = yes
 				has_government = democratic
 				NOT = {
@@ -2507,8 +2512,8 @@ focus_tree = {
 		
 		cost = 10
 		available = {
-			any_country = {
-				original_tag = GER
+			any_country_with_original_tag = {
+				original_tag_to_check = GER
 				NOT = {
 					has_government = BRA
 				}
@@ -3267,9 +3272,29 @@ focus_tree = {
 					}
 				}
 				set_technology = { basic_medium_tank_chassis = 1 }
+				create_equipment_variant = {
+					name = "Panzer IV Ausf. A"
+					type = medium_tank_chassis_1
+					parent_version = 1
+					modules = {
+						main_armament_slot = tank_close_support_gun
+						turret_type_slot = tank_medium_three_man_tank_turret
+						suspension_type_slot = tank_bogie_suspension
+						armor_type_slot = tank_welded_armor
+						engine_type_slot = tank_gasoline_engine
+						special_type_slot_1 = tank_radio_1
+						special_type_slot_2 = smoke_launchers
+					}
+					upgrades = {
+						tank_nsb_engine_upgrade = 6
+						tank_nsb_armor_upgrade = 2
+					}
+					icon = "GFX_GER_basic_medium_tank_medium"
+				}
 				custom_effect_tooltip = BRA_german_tanks_tt
 				add_equipment_to_stockpile = {
 					type = medium_tank_chassis_1
+					variant_name = "Panzer IV Ausf. A"
 					amount = 200
 					producer = BRA
 					#override_model = GER_medium_armor_entity
@@ -3307,13 +3332,20 @@ focus_tree = {
 
 			navy_experience = 15
 
-			add_tech_bonus = {
+			add_mastery_bonus = {
 				name = BRA_german_sub_initiative
-				bonus = 0.75
-				uses = 1
-				category = submarine_doctrine
+				bonus = 0.1
+				days = 180
+				track = submarines
 			}
 
+			add_doctrine_cost_reduction = {
+				name = BRA_german_sub_initiative
+				cost_reduction = 0.5
+				uses = 1
+				category = naval_doctrine
+			}
+			
 			add_tech_bonus = {
 				name = BRA_german_sub_initiative
 				bonus = 0.5
@@ -5017,8 +5049,7 @@ allow_branch = {
 				has_government = neutrality
 			}
 			is_in_faction = yes
-			any_other_country = {
-				is_in_faction_with = ROOT
+			any_allied_country = {
 				capital_scope = {
 					is_on_continent = south_america
 					#is_core_of = PREV
@@ -5841,7 +5872,7 @@ allow_branch = {
 				uses = 1
 				category = train_tech
 			}
-			add_ideas = ETH_mass_transit_idea
+			#ZHM-REVIEW idea not defined: add_ideas = ETH_mass_transit_idea
 		}
 	}
 
@@ -7131,8 +7162,8 @@ allow_branch = {
 			}
 		}
 		available = {
-			any_other_country = {
-				original_tag = POR
+			any_country_with_original_tag = {
+				original_tag_to_check = POR
 				exists = yes
 				is_subject = no
 			}
@@ -7429,8 +7460,8 @@ allow_branch = {
 		}
 		will_lead_to_war_with = POR
 		available = {
-			any_other_country = {
-				original_tag = POR
+			any_country_with_original_tag = {
+				original_tag_to_check = POR
 				exists = yes
 			}
 		}
@@ -7476,8 +7507,8 @@ allow_branch = {
 		}
 		will_lead_to_war_with = POR
 		available = {
-			any_other_country = {
-				original_tag = POR
+			any_country_with_original_tag = {
+				original_tag_to_check = POR
 				exists = yes
 				OR = {
 					is_subject = no
@@ -7598,7 +7629,7 @@ allow_branch = {
 		icon = GFX_focus_BRA_father_of_the_poor
 		prerequisite = { focus = BRA_reward_army_loyalty focus = BRA_reinvigorate_the_navy }
 		mutually_exclusive = { focus = BRA_support_the_landowners }
-		x = -3
+		x = -1
 		y = 1
 		relative_position_id = BRA_reinvigorate_the_navy
 		cost = 10

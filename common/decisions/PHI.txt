@@ -1383,6 +1383,7 @@ PHI_convoys_for_infrastructure_decision_cat = {
 					}
 					add_equipment_to_stockpile = { 
 						type = light_tank_chassis_1
+						variant_name = "M2A2"
 						amount = 100
 						producer = FROM
 					}
@@ -1390,6 +1391,7 @@ PHI_convoys_for_infrastructure_decision_cat = {
 				else = {
 					add_equipment_to_stockpile = { 
 						type = light_tank_chassis_1
+						variant_name = "Type 95 Ha-Go"
 						amount = 100
 						producer = FROM
 					}
@@ -1739,14 +1741,14 @@ PHI_government_in_exile_cat = {
 
 		remove_effect = {
 			var:host = {
-				country_event = {
-					id = ww_BEL_event_diplomatic.15
-					hours = 6
-				}
+				#ZHM-REVIEW event not defined: country_event = {
+					#id = ww_BEL_event_diplomatic.15
+					#hours = 6
+				#}
 			}
 
 			custom_effect_tooltip = if_they_accept_tt
-			event_option_tooltip = ww_BEL_event_diplomatic.15.a
+			#ZHM-REVIEW event not defined: event_option_tooltip = ww_BEL_event_diplomatic.15.a
 		}
 	}
 
@@ -1761,14 +1763,14 @@ PHI_government_in_exile_cat = {
 
 		remove_effect = {
 			var:host = {
-				country_event = {
-					id = ww_BEL_event_diplomatic.17
-					hours = 6
-				}
+				#ZHM-REVIEW event not defined: country_event = {
+					#id = ww_BEL_event_diplomatic.17
+					#hours = 6
+				#}
 			}
 
 			custom_effect_tooltip = if_they_accept_tt
-			event_option_tooltip = ww_BEL_event_diplomatic.17.a
+			#ZHM-REVIEW event not defined: event_option_tooltip = ww_BEL_event_diplomatic.17.a
 		}
 	}
 }
@@ -2113,12 +2115,6 @@ economy_decisions = {
 						target = ROOT
 						value > 49
 					}
-				}
-				if = { 
-
-				}
-				else = { 
-					
 				}
 			}
 		}

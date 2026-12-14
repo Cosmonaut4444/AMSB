@@ -43,3 +43,1268 @@ form_greater_german_reich_category = {
 		}
 	}
 }
+
+operations = {
+
+	no_asia_world_tension_1 = {
+
+		name = "World Tension Simulation"
+
+		icon = GFX_decision_generic_air
+		days_mission_timeout = 365
+
+		activation = {
+			has_country_flag = zhm_no_asia_simulation
+		}
+		
+		allowed = { 
+			tag = WST
+		}
+		available = {
+			hidden_trigger = { always = no }
+		}
+		
+		visible = {
+			always = yes
+		}
+		
+		cancel_trigger = {
+			#always = no
+		}
+
+		fire_only_once = yes
+		is_good = yes
+		cancel_if_not_visible = yes
+
+		timeout_effect = {
+			add_threat = 30
+			activate_mission = no_asia_world_tension_2
+		}
+	} 
+	no_asia_world_tension_2 = {
+
+		name = "World Tension Simulation"
+
+		icon = GFX_decision_generic_air
+		days_mission_timeout = 250
+
+		activation = {
+			if = { 
+				limit = { 
+					has_country_flag = zhm_no_asia_simulation
+				}
+				NOT = { 
+					has_active_mission = no_asia_world_tension_1
+				}
+			}
+			else = { 
+				always = no
+			}
+		}
+
+		allowed = { 
+			tag = WST
+		}
+
+		visible = {	
+			
+		}
+		
+		#cost = 0
+		
+		fire_only_once = yes
+		is_good = yes
+		cancel_if_not_visible = yes
+		available = {
+			hidden_trigger = { always = no }
+			NOT = { has_active_mission = no_asia_world_tension_1 }
+		}
+
+		timeout_effect = {
+			
+			add_threat = 20
+		}
+	}
+	
+	annex_romania = { 
+		name = "Annex Romania"
+		fire_only_once = yes
+		cost = 0
+
+		available = { 
+			ROM = { is_ai = yes } 
+		}
+
+		ai_will_do = { 
+			factor = 0
+		}
+		
+		allowed = { tag = HUN }
+
+		targets = { ROM }
+
+		complete_effect = {
+			if = { 
+				limit = { 
+					has_game_rule = { 
+						rule = axis_fuel_spirit
+						option = off
+					}
+				}
+				46 = { # Muntenia
+					add_resource = { 
+						type = oil
+						amount = 30
+					}
+				}
+			}
+                ROM = {
+                    transfer_units_fraction = {
+                        target = HUN
+                        size = 1
+                        stockpile_ratio = 1
+                        army_ratio = 1
+                        navy_ratio = 1
+                        air_ratio = 1
+                        keep_unit_leaders_trigger = {
+                            always = no
+                        }
+                    }
+                }
+                HUN = {
+                    annex_country = {
+                        target = ROM
+                        transfer_troops = yes
+                    }
+					if = { limit = { NOT = { has_idea = zhm_command_power } }
+						add_ideas = zhm_command_power
+					}
+                }
+                every_state = {
+                    limit = {
+                        is_core_of = ROM
+                        is_controlled_by = HUN
+                    }
+                add_core_of = HUN
+            }
+        }
+	}
+
+	annex_hungary = { 
+		name = "Annex Hungary"
+		fire_only_once = yes
+		cost = 0
+
+		available = { 
+			HUN = { is_ai = yes } 
+		}
+
+		ai_will_do = { 
+			factor = 0
+		}
+		
+		allowed = { tag = ROM }
+
+		targets = { HUN }
+
+		complete_effect = {
+			
+                HUN = {
+                    transfer_units_fraction = {
+                        target = ROM
+                        size = 1
+                        stockpile_ratio = 1
+                        army_ratio = 1
+                        navy_ratio = 1
+                        air_ratio = 1
+                        keep_unit_leaders_trigger = {
+                            always = no
+                        }
+                    }
+                }
+                ROM = {
+                    annex_country = {
+                        target = HUN
+                        transfer_troops = yes
+                    }
+					if = { limit = { NOT = { has_idea = zhm_command_power } }
+						add_ideas = zhm_command_power
+					}
+                }
+                every_state = {
+                    limit = {
+                        is_core_of = HUN
+                        is_controlled_by = ROM
+                    }
+                add_core_of = ROM
+            }
+        }
+	}
+
+	zhm_trickster_roll = { 
+		name = "Trickster Roll"
+		fire_only_once = yes
+		cost = 0
+		icon = GFX_decision_generic_army_support
+		available = { 
+
+			
+			any_army_leader = {
+					
+				skill < 2
+					NOT = { 
+					has_trait = trickster
+				}	
+			}
+			
+		}
+		ai_will_do = { 
+			factor = 0
+		}
+		
+		allowed = { is_minor_nation = yes } 
+
+		complete_effect = {
+			random_army_leader = { 
+				limit = { 
+					skill < 2
+					NOT = { 
+						has_trait = trickster
+					}
+				}
+				add_trait = { trait = trickster }
+				}
+        	}
+		}
+	}
+
+easy_LL = {
+
+	start_LL_eng = {
+
+		name = "Start Lend lease to United Kingdom"
+
+		icon = GFX_decision_generic_air
+
+		visible = {	
+			original_tag = USA
+			NOT = { has_country_flag = sending_ll_to_eng }
+			has_game_rule = { 
+				rule = allies_ac_rule
+				option = uk_ac
+			}
+		}
+
+		cost = 0
+
+		fire_only_once = no
+
+		target_trigger = { FROM = { original_tag = ENG } }
+
+		available = {
+			date > 1940.5.1 # Danzig or War
+			
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = easy_LL_activation
+			set_country_flag = sending_ll_to_eng
+		}
+	}
+
+    active_LL_eng_1 = {
+
+		name = "Sending Air to United Kingdom 1"
+
+		icon = GFX_decision_generic_air
+			
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		visible = { 
+			has_country_flag = sending_ll_to_eng
+		}
+
+		is_good = yes
+		activation = { 
+			has_country_flag = sending_ll_to_eng 
+			NOT = { has_active_mission = active_LL_eng_2 }
+		}
+		days_mission_timeout = 30
+
+		cancel_if_not_visible = yes
+
+		timeout_effect = {
+            if = { limit = { tag = USA }
+				send_equipment = { equipment = small_plane_airframe amount = 100000 target = ENG }
+				send_equipment = { equipment = small_plane_cas_airframe amount = 100000 target = ENG }
+				send_equipment = { equipment = medium_plane_airframe amount = 100000 target = ENG }
+				send_equipment = { equipment = medium_plane_fighter_airframe amount = 100000 target = ENG }	
+				send_equipment = { equipment = large_plane_airframe amount = 100000 target = ENG }	
+			}
+			activate_mission = active_LL_eng_2
+		}			
+    }
+
+	active_LL_eng_2 = {
+
+		name = "Sending Air to United Kingdom 2"
+
+		icon = GFX_decision_generic_air
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+		
+		visible = { 
+			has_country_flag = sending_ll_to_eng
+		}
+
+		cancel_if_not_visible = yes
+
+		is_good = yes
+		activation = { always = no }
+		days_mission_timeout = 30
+		
+		timeout_effect = {
+            if = { limit = { tag = USA }
+				send_equipment = { equipment = small_plane_airframe amount = 100000 target = ENG }
+				send_equipment = { equipment = small_plane_cas_airframe amount = 100000 target = ENG }
+				send_equipment = { equipment = medium_plane_airframe amount = 100000 target = ENG }
+				send_equipment = { equipment = medium_plane_fighter_airframe amount = 100000 target = ENG }	
+				send_equipment = { equipment = large_plane_airframe amount = 100000 target = ENG }	
+			}
+			activate_mission = active_LL_eng_1
+		}			
+    }
+
+	close_LL_eng = {
+
+		name = "Close Air Lend Lease to United Kingdom"
+
+		icon = GFX_decision_generic_air
+
+		visible = {	
+			original_tag = USA
+			has_country_flag = sending_ll_to_eng
+		}
+		available = {
+			
+		}
+		complete_effect = {
+			clr_country_flag = sending_ll_to_eng
+		}
+	}
+
+
+
+##################################################################################################################
+##################################################################################################################
+##################################################################################################################
+
+
+	start_LL_CAN = {
+
+		name = "Start Lend lease to Canada"
+
+		icon = GFX_decision_generic_air
+
+		visible = {	
+			original_tag = USA
+			NOT = { has_country_flag = sending_ll_to_CAN }
+			has_game_rule = { 
+				rule = allies_ac_rule
+				option = canada_ac
+			}
+		}
+
+		cost = 0
+
+		fire_only_once = no
+
+		target_trigger = { FROM = { original_tag = CAN } }
+
+		available = {
+			date > 1940.5.1 # Danzig or War
+			
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = easy_LL_activation
+			set_country_flag = sending_ll_to_CAN
+		}
+	}
+
+    active_LL_CAN_1 = {
+
+		name = "Sending Air to Canada 1"
+
+		icon = GFX_decision_generic_air
+			
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		visible = { 
+			has_country_flag = sending_ll_to_CAN
+		}
+
+		is_good = yes
+		activation = { 
+			has_country_flag = sending_ll_to_CAN 
+			NOT = { has_active_mission = active_LL_CAN_2 }
+		}
+		days_mission_timeout = 30
+
+		cancel_if_not_visible = yes
+
+		timeout_effect = {
+            if = { limit = { tag = USA }
+				send_equipment = { equipment = small_plane_airframe amount = 100000 target = CAN }
+				send_equipment = { equipment = small_plane_cas_airframe amount = 100000 target = CAN }
+				send_equipment = { equipment = medium_plane_airframe amount = 100000 target = CAN }
+				send_equipment = { equipment = medium_plane_fighter_airframe amount = 100000 target = CAN }	
+				send_equipment = { equipment = large_plane_airframe amount = 100000 target = CAN }	
+			}
+			activate_mission = active_LL_CAN_2
+		}			
+    }
+
+	active_LL_CAN_2 = {
+
+		name = "Sending Air to Canada 2"
+
+		icon = GFX_decision_generic_air
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+		
+		visible = { 
+			has_country_flag = sending_ll_to_CAN
+		}
+
+		cancel_if_not_visible = yes
+
+		is_good = yes
+		activation = { always = no }
+		days_mission_timeout = 30
+		
+		timeout_effect = {
+            if = { limit = { tag = USA }
+				send_equipment = { equipment = small_plane_airframe amount = 100000 target = CAN }
+				send_equipment = { equipment = small_plane_cas_airframe amount = 100000 target = CAN }
+				send_equipment = { equipment = medium_plane_airframe amount = 100000 target = CAN }
+				send_equipment = { equipment = medium_plane_fighter_airframe amount = 100000 target = CAN }	
+				send_equipment = { equipment = large_plane_airframe amount = 100000 target = CAN }	
+			}
+			activate_mission = active_LL_CAN_1
+		}			
+    }
+
+	close_LL_CAN = {
+
+		name = "Close Air Lend Lease to Canada"
+
+		icon = GFX_decision_generic_air
+
+		visible = {	
+			original_tag = USA
+			has_country_flag = sending_ll_to_CAN
+		}
+		available = {
+			
+		}
+		complete_effect = {
+			clr_country_flag = sending_ll_to_CAN
+		}
+	}
+
+
+##################################################################################################################
+##################################################################################################################
+##################################################################################################################
+
+
+	start_LL_BRA = {
+
+		name = "Start Lend lease to Brazil"
+
+		icon = GFX_decision_generic_air
+
+		visible = {	
+			original_tag = USA
+			NOT = { has_country_flag = sending_ll_to_BRA }
+			has_game_rule = { 
+				rule = allies_ac_rule
+				option = brazil_ac
+			}
+		}
+
+		cost = 0
+
+		fire_only_once = no
+
+		target_trigger = { FROM = { original_tag = BRA } }
+
+		available = {
+			date > 1940.5.1 # Danzig or War
+			
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = easy_LL_activation
+			set_country_flag = sending_ll_to_BRA
+		}
+	}
+
+    active_LL_BRA_1 = {
+
+		name = "Sending Air to Brazil 1"
+
+		icon = GFX_decision_generic_air
+			
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		visible = { 
+			has_country_flag = sending_ll_to_BRA
+		}
+
+		is_good = yes
+		activation = { 
+			has_country_flag = sending_ll_to_BRA 
+			NOT = { has_active_mission = active_LL_BRA_2 }
+		}
+		days_mission_timeout = 30
+
+		cancel_if_not_visible = yes
+
+		timeout_effect = {
+            if = { limit = { tag = USA }
+				send_equipment = { equipment = small_plane_airframe amount = 100000 target = BRA }
+				send_equipment = { equipment = small_plane_cas_airframe amount = 100000 target = BRA }
+				send_equipment = { equipment = medium_plane_airframe amount = 100000 target = BRA }
+				send_equipment = { equipment = medium_plane_fighter_airframe amount = 100000 target = BRA }	
+				send_equipment = { equipment = large_plane_airframe amount = 100000 target = BRA }	
+			}
+			activate_mission = active_LL_BRA_2
+		}			
+    }
+
+	active_LL_BRA_2 = {
+
+		name = "Sending Air to Brazil 2"
+
+		icon = GFX_decision_generic_air
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+		
+		visible = { 
+			has_country_flag = sending_ll_to_BRA
+		}
+
+		cancel_if_not_visible = yes
+
+		is_good = yes
+		activation = { always = no }
+		days_mission_timeout = 30
+		
+		timeout_effect = {
+            if = { limit = { tag = USA }
+				send_equipment = { equipment = small_plane_airframe amount = 100000 target = BRA }
+				send_equipment = { equipment = small_plane_cas_airframe amount = 100000 target = BRA }
+				send_equipment = { equipment = medium_plane_airframe amount = 100000 target = BRA }
+				send_equipment = { equipment = medium_plane_fighter_airframe amount = 100000 target = BRA }	
+				send_equipment = { equipment = large_plane_airframe amount = 100000 target = BRA }	
+			}
+			activate_mission = active_LL_BRA_1
+		}			
+    }
+
+	close_LL_BRA = {
+
+		name = "Close Air Lend Lease to Brazil"
+
+		icon = GFX_decision_generic_air
+
+		visible = {	
+			original_tag = USA
+			has_country_flag = sending_ll_to_BRA
+		}
+		available = {
+			
+		}
+		complete_effect = {
+			clr_country_flag = sending_ll_to_BRA
+		}
+	}
+
+
+
+
+
+	no_asia_uk_LL = {
+
+		name = "Fighter LL ENG"
+
+		icon = GFX_decision_generic_air
+			
+
+		allowed = {
+			original_tag = ENG
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		visible = { 
+			has_country_flag = no_asia_fighter_LL
+		}
+
+		is_good = yes
+		activation = { 
+			has_country_flag = no_asia_fighter_LL 
+			NOT = { has_active_mission = no_asia_uk_LL_2 }
+		}
+		days_mission_timeout = 30
+
+		cancel_if_not_visible = yes
+
+		timeout_effect = {
+            if = { 
+				limit = { date < 1940.1.1 }
+					add_equipment_to_stockpile = {
+					type = small_plane_airframe_2
+					amount = 250
+					producer = ENG
+					variant_name = "F2 JET NO ASIA"
+				}	
+			}
+			else_if = { 
+				limit = { 
+					date > 1940.1.1
+					date < 1940.6.1
+				}
+				add_equipment_to_stockpile = {
+					type = small_plane_airframe_2
+					amount = 500
+					producer = ENG
+					variant_name = "F2 JET NO ASIA"
+				}	
+			}
+			else_if = { 
+				limit = { 
+					date > 1940.6.1
+					#date > 1940.8.1
+				}
+				add_equipment_to_stockpile = {
+					type = small_plane_airframe_2
+					amount = 750
+					producer = ENG
+					variant_name = "F2 JET NO ASIA"
+				}	
+			}
+			
+			activate_mission = no_asia_uk_LL_2
+		}			
+    }
+
+	no_asia_uk_LL_2 = {
+
+		name = "Fighter LL ENG"
+
+		icon = GFX_decision_generic_air
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+		
+		visible = { 
+			has_country_flag = no_asia_fighter_LL
+		}
+
+		cancel_if_not_visible = yes
+
+		is_good = yes
+		activation = { always = no }
+		days_mission_timeout = 30
+		
+		timeout_effect = {
+           if = { 
+				limit = { date < 1940.1.1 }
+					add_equipment_to_stockpile = {
+					type = small_plane_airframe_2
+					amount = 250
+					producer = ENG
+					variant_name = "F2 JET NO ASIA"
+				}	
+			}
+			else_if = { 
+				limit = { 
+					date > 1940.1.1
+					date < 1940.6.1
+				}
+				add_equipment_to_stockpile = {
+					type = small_plane_airframe_2
+					amount = 500
+					producer = ENG
+					variant_name = "F2 JET NO ASIA"
+				}	
+			}
+			else_if = { 
+				limit = { 
+					date > 1940.6.1
+					#date > 1940.8.1
+				}
+				add_equipment_to_stockpile = {
+					type = small_plane_airframe_2
+					amount = 750
+					producer = ENG
+					variant_name = "F2 JET NO ASIA"
+				}	
+			}
+			activate_mission = no_asia_uk_LL
+		}			
+    }
+
+}	
+
+ZHM_host = { 
+
+	ZHM_scw_nat_victory = { # For the moron that can't win SCW
+		name = "Force Nationalist Spain Victory"	
+		icon = spr_the_inevitable_civil_war
+		fire_only_once = yes
+		cost = 0
+
+		
+
+		ai_will_do = { 
+			factor = 0
+		}
+		available = {
+			SPR_scw_in_progress = yes
+		}
+		#days_remove = 1
+		#visible = { 
+		#	NOT = { 
+		#		has_global_flag = scw_over
+		#	}
+		#}
+		complete_effect = {
+			custom_effect_tooltip = ZHM_scw_autocomp_focus
+			custom_effect_tooltip = generic_skip_one_line_tt
+			hidden_effect = { 
+				SPA = { 
+					if = {
+						limit = { 
+							NOT = { 
+								has_completed_focus = SPA_a_great_spain 
+								} 
+							}
+						complete_national_focus = SPA_a_great_spain
+						custom_effect_tooltip = generic_skip_one_line_tt
+					}
+					if = { 
+						limit = { 
+							NOT = { 
+								has_completed_focus = SPA_consolidate_the_north 
+								} 
+							}
+						complete_national_focus = SPA_consolidate_the_north
+						custom_effect_tooltip = generic_skip_one_line_tt
+					}
+					if = { 
+						limit = { 
+							NOT = { 
+								has_completed_focus = SPA_foment_a_carlist_split 
+								} 
+							}
+						complete_national_focus = SPA_foment_a_carlist_split
+						custom_effect_tooltip = generic_skip_one_line_tt
+					}
+					if = { 
+						limit = { 
+							NOT = { 
+								has_completed_focus = SPA_banish_the_party_leaders 
+								} 
+							}
+						complete_national_focus = SPA_banish_the_party_leaders
+						custom_effect_tooltip = generic_skip_one_line_tt
+					}
+					if = { 
+						limit = { 
+							NOT = { 
+								has_completed_focus = SPA_fuse_the_parties 
+								} 
+							}
+						complete_national_focus = SPA_fuse_the_parties
+						custom_effect_tooltip = generic_skip_one_line_tt
+					}
+					if = { 
+						limit = { 
+							NOT = { 
+								has_completed_focus = SPA_save_the_alcazar 
+								} 
+							}
+						unlock_national_focus = SPA_save_the_alcazar
+						custom_effect_tooltip = generic_skip_one_line_tt
+					}
+					if = { 
+						limit = { 
+							NOT = { 
+								has_completed_focus = SPA_martyrdom_for_primo_de_rivera
+								} 
+							}
+						complete_national_focus = SPA_martyrdom_for_primo_de_rivera
+						custom_effect_tooltip = generic_skip_one_line_tt
+					}
+					if = { 
+						limit = { 
+							NOT = { 
+								has_completed_focus = SPA_caudillo_of_spain
+								} 
+							}
+						complete_national_focus = SPA_caudillo_of_spain
+						custom_effect_tooltip = generic_skip_one_line_tt
+					}
+					if = { 
+						limit = { 
+							NOT = { 
+								has_completed_focus = SPA_extol_the_martyrs_of_the_war
+								} 
+							}
+						complete_national_focus = SPA_extol_the_martyrs_of_the_war
+						custom_effect_tooltip = generic_skip_one_line_tt
+					}
+					if = { 
+						limit = { 
+							NOT = { 
+								has_completed_focus = SPA_safeguard_the_freedom_of_worship
+								} 
+							}
+						complete_national_focus = SPA_safeguard_the_freedom_of_worship
+						custom_effect_tooltip = generic_skip_one_line_tt
+					}
+				}
+			}
+			SPA = { 
+				if = { 
+					limit = { 
+						NOT = { 
+							has_idea = tot_economic_mobilisation 
+							} 
+						}
+					add_ideas = tot_economic_mobilisation
+					add_political_power = -150 # IDGAF, you'll pay even if you're shit
+					custom_effect_tooltip = generic_skip_one_line_tt
+				}
+				if = { 
+					limit = { 
+						NOT = { 
+							has_country_flag = SPA_save_the_alcazar_completed 
+							} 
+						}
+						add_war_support = 0.1
+						add_stability = 0.1
+						add_political_power = 100
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					every_other_country = {
+						limit = { original_tag = SPR }
+						SPA = { annex_country = { target = PREV transfer_troops = no } } 
+					}
+					country_event = { id = lar_news.1 }
+
+					add_ideas = zhm_scw_idea
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				set_global_flag = nationalist_victory
+				set_global_flag = scw_over
+				
+				custom_effect_tooltip = generic_skip_one_line_tt
+
+				if = { 
+					limit = { 
+						date < 1936.8.1
+					}
+					army_experience = 200
+				}
+				else_if = { 
+					limit = { 
+						date < 1936.10.1
+					}
+					army_experience = 175
+				}
+				else_if = { 
+					limit = { 
+						date < 1937.1.1
+					}
+					army_experience = 150
+				}
+				else_if = { 
+					limit = { 
+						date < 1937.3.1
+					}
+					army_experience = 125
+				}
+				else_if = { 
+					limit = { 
+						date < 1937.6.1
+					}
+					army_experience = 100
+				}
+				else_if = { 
+					limit = { 
+						date < 1937.9.1
+					}
+					army_experience = 75
+				}
+				else_if = { 
+					limit = { 
+						date < 1938.1.1
+					}
+					army_experience = 50
+				}
+				else = { 
+					army_experience = 25
+				}
+				
+				every_state = { 
+					limit = { 
+						has_state_flag = SPR_sided_with_republicans_flag
+						NOT = { 
+							OR = { 
+								state = 792
+								state = 790
+								state = 171
+								state = 174
+								state = 788
+								state = 791
+								state = 176
+								state = 166
+								state = 172
+							}
+						}
+					}
+					remove_core_of = SPA
+					start_resistance = yes
+				}
+				RAJ = { 
+					add_timed_idea = { 
+						idea = zhm_temp_ws
+						days = 300
+					}
+				}
+				ENG = { 
+					add_timed_idea = { 
+						idea = zhm_temp_ws
+						days = 300
+					}
+				}
+			}
+		}
+
+		zhm_change_ger_cg_Positive = {
+			name = "Change German CG Positive"
+			
+			cost = 0
+
+			icon = ger_mefo_bills
+
+			ai_will_do = { 
+				factor = 0
+			}
+			
+			days_remove = 1
+
+			visible = {
+				
+			}
+
+			available = {
+				GER = { 
+					OR = {
+						has_dynamic_modifier = { modifier = GER_mefo_bills_modifier }
+						has_dynamic_modifier = { modifier = GER_economy_of_conquest_modifier }
+					}
+				}
+			}
+
+			complete_effect = {
+				news_event = { 
+					id = zhm.3
+				} 
+				GER = { 
+					if = {
+						limit = {
+							OR = {
+								has_dynamic_modifier = { modifier = GER_mefo_bills_modifier }
+								has_dynamic_modifier = { modifier = GER_economy_of_conquest_modifier }
+							}
+						}
+						custom_effect_tooltip = GER_modify_economy_of_conquest_modifier_tt
+						add_to_variable = { 
+							GER_industrial_consumer_goods_factor = 0.1
+							tooltip = consumer_goods_factor_tt
+						}
+					GER_reduce_mefo_bills_penalty = yes
+					}
+				}	
+			}
+		}
+
+		zhm_change_ger_cg_negative = {
+			name = "Change German CG Negative"
+			
+			cost = 0
+
+			icon = ger_mefo_bills
+
+			ai_will_do = { 
+				factor = 0
+			}
+
+			days_remove = 1
+
+			visible = {
+				
+			}
+
+			available = {
+				GER = { 
+					OR = {
+						has_dynamic_modifier = { modifier = GER_mefo_bills_modifier }
+						has_dynamic_modifier = { modifier = GER_economy_of_conquest_modifier }
+					}
+				}
+			}
+
+			complete_effect = {
+				news_event = { 
+					id = zhm.4
+				} 
+				GER = { 
+					if = {
+						limit = {
+							OR = {
+								has_dynamic_modifier = { modifier = GER_mefo_bills_modifier }
+								has_dynamic_modifier = { modifier = GER_economy_of_conquest_modifier }
+							}
+						}
+						custom_effect_tooltip = GER_modify_economy_of_conquest_modifier_tt
+						add_to_variable = { 
+							GER_industrial_consumer_goods_factor = -0.1
+							tooltip = consumer_goods_factor_tt
+						}
+					GER_reduce_mefo_bills_penalty = yes
+					}
+				}	
+			}
+		}
+
+		zhm_swap_uk_ac_idea_1 = { 
+			name = "Remove UK AC COOP Idea"
+			icon = GFX_decision_category_generic
+			fire_only_once = no
+			cost = 0
+
+			
+
+			ai_will_do = { 
+				factor = 0
+			}
+			available = { 
+				ENG = { has_idea = uk_ac_idea_2 NOT = { has_idea = uk_ac_idea_1 } }
+			}
+
+			complete_effect = {
+				ENG = { 
+					swap_ideas = { 
+						remove_idea = uk_ac_idea_2
+						add_idea = uk_ac_idea_1
+					}
+				}
+			}
+		}
+
+		zhm_swap_uk_ac_idea_2 = { 
+			name = "Add Solo UK AC Idea"
+			icon = GFX_decision_category_generic
+			fire_only_once = no
+			cost = 0
+
+			
+
+			ai_will_do = { 
+				factor = 0
+			}
+			available = { 
+				ENG = { has_idea = uk_ac_idea_1 NOT = { has_idea = uk_ac_idea_2 } }
+			}
+
+			complete_effect = {
+				ENG = { 
+					swap_ideas = { 
+						remove_idea = uk_ac_idea_1
+						add_idea = uk_ac_idea_2
+					}
+				}
+			}	
+		}
+
+		restore_ENG_navy = { 
+			name = "Restore UK Navy"
+			icon = GFX_decision_generic_naval
+			fire_only_once = yes
+			cost = 0 
+
+			
+
+			days_remove = 1
+
+			available = { 
+				ENG = { 
+					has_navy_size = {
+						size < 40
+					}
+				}
+			}
+			
+			complete_effect = { 
+				news_event = { 
+					id = zhm.5
+				} 
+				ENG = { 
+					load_oob = "ZHM_1936_ENG_navy"
+				}
+			}
+		}
+
+		restore_GER_navy = { 
+			name = "Restore German Navy"
+			icon = GFX_decision_generic_naval
+			fire_only_once = yes
+			cost = 0 
+
+			
+
+			days_remove = 1
+
+			available = { 
+				GER = { 
+					has_navy_size = {
+						size < 10
+					}
+				}
+			}
+			
+			complete_effect = {
+				news_event = { 
+					id = zhm.6
+				} 
+				GER = { 
+					load_oob = "ZHM_GER_1936_naval_mtg"
+				}
+			}
+		}
+
+		ROM_barb_wall_fix = { 
+			name = "Fix Romanian Barb Wall"
+			icon = GFX_decision_category_generic
+			fire_only_once = yes
+			cost = 0 
+
+			
+			days_remove = 1
+
+			available = { 
+				date > 1941.4.1
+				ROM = { 
+					NOT = { 
+						has_war_with = SOV
+					}
+				}
+				always = no
+			}
+			
+			complete_effect = { 
+				news_event = { 
+					id = zhm.7
+				} 
+				ROM = { 
+					load_oob = "ZHM_ROM_barb_fix"
+				}
+			}
+		}
+
+		HUN_barb_wall_fix = { 
+			name = "Fix Hungarian Barb Wall"
+			icon = GFX_decision_category_generic
+			fire_only_once = yes
+			cost = 0 
+
+			
+			days_remove = 1
+
+			available = { 
+				date > 1941.4.1
+				HUN = { 
+					NOT = { 
+						has_war_with = SOV
+					}
+				}
+				ROM = { 
+					exists = yes
+				}
+				always = no # Outdated
+			}
+			
+			complete_effect = { 
+				news_event = { 
+					id = zhm.8
+				} 
+				HUN = { 
+					load_oob = "ZHM_HUN_barb_fix"
+				}
+			}
+		}
+
+	}

@@ -9,7 +9,7 @@ if = {
 		set_air_oob = "BUL_1936_air_legacy"
 	}
 }
-set_convoys = 100 #VANILLA & DLC
+set_convoys = 5 #VANILLA & DLC
 
 #You don't want Bulgarian party names? Just remove these lines
 set_party_name = { # DLC
@@ -520,5 +520,3 @@ set_grand_doctrine = new_operational_integrity
 
 	
 }
-
-set_technology = { marines = 1 paratroopers = 1 tech_mountaineers = 1 rangers_tech = 1 }

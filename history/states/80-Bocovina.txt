@@ -1,10 +1,10 @@
 state={
 	id=80
 	name="STATE_80"
-	manpower = 474600
+	manpower = 507900 # 474600
 
 	resources = {
-		coal = 1 #initial distribution
+		coal = 2 #initial distribution
 	}
 	
 	state_category = rural
@@ -12,7 +12,7 @@ state={
 	history=
 	{
 		victory_points = {
-			577 1 
+			577 5 
 		}
 		owner = ROM
 		buildings = {
@@ -21,6 +21,12 @@ state={
 		}
 		add_core_of = ROM
 		add_core_of = WST
+
+		1936.1.1.13 = {
+			owner = HUN
+			controller = HUN
+			add_core_of = HUN
+		}
 	}
 	provinces={
 		577 9548

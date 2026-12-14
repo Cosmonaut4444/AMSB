@@ -145,6 +145,21 @@ characters={
 		}
 	}
 
+	SPR_anarchist_commune={ # Abstract leader of the anarchist Regional Defense Councils
+		name=SPR_anarchist_commune
+		portraits={
+			civilian={
+				large="GFX_portrait_SPR_anarchist_commune"
+			}
+		}
+		country_leader={
+			ideology=anarchism
+			traits={ our_right_to_survive }
+			expire="1965.1.1.1"
+			id=-1
+		}
+	}
+
 	SPR_manuel_azana = {
 		instance = {
 			allowed = {
@@ -648,9 +663,9 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ career_officer harsh_leader trait_SPA_nationalist_sympathies organizer panzer_leader cavalry_leader infantry_leader commando skilled_staffer trickster combined_arms_expert ambusher camouflage_expert}
+			traits = { trait_reckless trait_SPA_nationalist_sympathies organizer panzer_leader cavalry_leader infantry_leader commando skilled_staffer trickster camouflage_expert ambusher offensive_doctrine combined_arms_expert no_leader_promotion_trait pre_grind }
 			skill = 6
-			attack_skill = 5
+			attack_skill = 4
 			defense_skill = 5
 			planning_skill = 4
 			logistics_skill = 5
@@ -667,9 +682,9 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ career_officer harsh_leader trait_SPA_nationalist_sympathies organizer panzer_leader cavalry_leader infantry_leader commando skilled_staffer trickster combined_arms_expert ambusher camouflage_expert}
+			traits = { trait_reckless trait_SPA_nationalist_sympathies organizer panzer_leader cavalry_leader infantry_leader commando skilled_staffer trickster camouflage_expert ambusher offensive_doctrine combined_arms_expert no_leader_promotion_trait pre_grind }
 			skill = 6
-			attack_skill = 5
+			attack_skill = 4
 			defense_skill = 5
 			planning_skill = 4
 			logistics_skill = 5
@@ -822,8 +837,8 @@ characters={
 				cost = 100
 			}
 
-			corps_commander={
-				traits={ brilliant_strategist trait_reckless trait_SPA_nationalist_sympathies panzer_leader cavalry_leader infantry_leader organizer trickster commando }
+			field_marshal = {
+				traits={ brilliant_strategist trait_SPA_nationalist_sympathies old_guard panzer_leader infantry_leader organizer trickster commando }
 				skill = 8
 				attack_skill = 4
 				defense_skill = 5
@@ -955,9 +970,9 @@ characters={
 			}
 			
 			corps_commander={
-				traits={ career_officer harsh_leader trait_SPA_nationalist_sympathies organizer panzer_leader cavalry_leader infantry_leader commando skilled_staffer trickster combined_arms_expert ambusher camouflage_expert}
+				traits = { trait_reckless trait_SPA_nationalist_sympathies organizer panzer_leader cavalry_leader infantry_leader commando skilled_staffer trickster camouflage_expert ambusher offensive_doctrine combined_arms_expert no_leader_promotion_trait pre_grind }
 				skill = 6
-				attack_skill = 5
+				attack_skill = 4
 				defense_skill = 5
 				planning_skill = 4
 				logistics_skill = 5
@@ -1060,9 +1075,9 @@ characters={
 			}
 
 			corps_commander={
-				traits={ career_officer harsh_leader trait_SPA_nationalist_sympathies organizer panzer_leader cavalry_leader infantry_leader commando skilled_staffer trickster combined_arms_expert ambusher camouflage_expert}
+				traits = { trait_reckless trait_SPA_nationalist_sympathies organizer panzer_leader cavalry_leader infantry_leader commando skilled_staffer trickster camouflage_expert ambusher offensive_doctrine combined_arms_expert no_leader_promotion_trait pre_grind }
 				skill = 6
-				attack_skill = 5
+				attack_skill = 4
 				defense_skill = 5
 				planning_skill = 4
 				logistics_skill = 5
@@ -1250,9 +1265,9 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ career_officer harsh_leader trait_SPA_nationalist_sympathies organizer panzer_leader cavalry_leader infantry_leader commando skilled_staffer trickster combined_arms_expert ambusher camouflage_expert}
+			traits = { trait_reckless trait_SPA_nationalist_sympathies organizer panzer_leader cavalry_leader infantry_leader commando skilled_staffer trickster camouflage_expert ambusher offensive_doctrine combined_arms_expert no_leader_promotion_trait pre_grind }
 			skill = 6
-			attack_skill = 5
+			attack_skill = 4
 			defense_skill = 5
 			planning_skill = 4
 			logistics_skill = 5
@@ -4467,4 +4482,315 @@ characters={
 			}
 		}
 	}
+	SPR_augusto_barcia_trelles={
+		instance = {
+			allowed = {
+				has_dlc = "La Resistance"
+			}
+			name=SPR_augusto_barcia_trelles
+			portraits={
+				army={
+					small="GFX_idea_SPR_augusto_barcia_trelles"
+				}
+			}
+			advisor={
+				slot = political_advisor
+				idea_token = SPR_augusto_barcia_trelles
+				allowed = {
+					has_dlc = "La Resistance"
+					OR = {
+						original_tag = SPR
+						original_tag = SWE
+					}
+				}
+				visible = {
+					NOT = {
+						tag = SPA 
+						tag = SPB 
+					}
+				}
+				available = {
+					OR = {
+						AND = {
+							NOT = {
+								has_completed_focus = SPR_masters_of_our_own_fate 
+								has_completed_focus = SPR_communists_in_the_government 
+							}
+							custom_trigger_tooltip = {
+								tooltip = SPR_not_nationalist_spain_tt
+								NOT = {
+									tag = SPA 
+									tag = SPB 
+								}
+							}
+						}
+
+						#SWE_refuge_for_revolutionaries_trigger = yes
+					}
+				}
+				traits = {
+					leftist_freemason 
+				}
+				ai_will_do = {
+					base = 1.000
+					modifier = {
+						factor = 0.000
+						OR = {
+							has_completed_focus = SPA_a_great_spain 
+							has_completed_focus = SPR_hinder_nkvd_interference 
+						}
+					}
+				}
+			}
+		}
+		instance = {
+			allowed = {
+				NOT = { has_dlc = "La Resistance" }
+			}
+			name=SPR_augusto_barcia_trelles
+			portraits={
+				army={
+					small="GFX_idea_generic_army_europe_1"
+				}
+			}
+			advisor={
+				slot = political_advisor
+				idea_token = SPR_augusto_barcia_trelles
+				name = SPR_augusto_barcia_trelles 
+				allowed = {
+					NOT = {
+						has_dlc = "La Resistance"
+					}
+					original_tag = SPR
+					NOT = {
+						has_government = fascism 
+					}
+				}
+				traits = {
+					ideological_crusader 
+				}
+			}
+		}
+	}
+
+	SPR_dolores_ibarruri={
+		instance = {
+			allowed = {
+				has_dlc = "La Resistance"
+			}
+			name=SPR_dolores_ibarruri
+			portraits={
+				army={
+					small="GFX_idea_dolores_ibarruri"
+				}
+			}
+			gender = female
+			advisor={
+				slot = political_advisor
+				idea_token = SPR_dolores_ibarruri
+				allowed = {
+					has_dlc = "La Resistance"
+					OR = {
+						original_tag = SPR
+						original_tag = SWE
+					}
+				}
+				visible = {
+					NOT = {
+						tag = SPA 
+						tag = SPB 
+					}
+				}
+				available = {
+					OR = {
+						AND = {
+							OR = {
+								has_completed_focus = SPR_demand_ministerial_positions 
+								has_completed_focus = SPR_communists_in_the_government 
+							}
+							NOT = {
+								has_completed_focus = SPR_masters_of_our_own_fate 
+							}
+							custom_trigger_tooltip = {
+								tooltip = SPR_not_nationalist_spain_tt
+								NOT = {
+									tag = SPA 
+									tag = SPB 
+								}
+							}
+						}
+						#SWE_refuge_for_revolutionaries_trigger = yes
+					}
+				}
+				traits = {
+					la_pasionaria 
+				}
+				ai_will_do = {
+					base = 1.000
+					modifier = {
+						factor = 0.000
+						has_completed_focus = SPR_the_stalinist_doctrine 
+					}
+				}
+			}
+		}
+		instance = {
+			allowed = {
+				NOT = { has_dlc = "La Resistance" }
+			}
+			name=SPR_dolores_ibarruri
+			portraits={
+				army={
+					small="GFX_idea_dolores_ibarruri"
+				}
+			}
+			gender = female
+			advisor={
+				slot = political_advisor
+				idea_token = SPR_dolores_ibarruri
+				name = SPR_dolores_ibarruri 
+				allowed = {
+					NOT = {
+						has_dlc = "La Resistance"
+					}
+					original_tag = SPR
+					NOT = {
+						has_government = fascism 
+					}
+				}
+				available = {
+					if = {
+						limit = {
+							has_dlc = "Man the Guns"
+						}
+						NOT = {
+							has_autonomy_state = autonomy_supervised_state
+						}
+					}
+				}
+				traits = {
+					communist_revolutionary 
+				}
+			}
+		}
+	}
+
+	SPR_federica_montseny={
+		name=SPR_federica_montseny
+		portraits={
+			army={
+				small="GFX_idea_SPR_federica_montseny"
+			}
+		}
+		gender = female
+		advisor={
+			slot = political_advisor
+			idea_token = SPR_federica_montseny
+			allowed = {
+				has_dlc = "La Resistance"
+				OR = {
+					original_tag = SWE
+					original_tag = SPR
+				}
+			}
+			visible = {
+				NOT = {
+					tag = SPA 
+					tag = SPB 
+				}
+			}
+			available = {
+				OR = {
+					AND = {
+						NOT = {
+							has_completed_focus = SPR_crush_the_revolution 
+						}
+						custom_trigger_tooltip = {
+							tooltip = SPR_not_nationalist_spain_tt
+							NOT = {
+								tag = SPA 
+							}
+						}
+					}
+					#SWE_refuge_for_revolutionaries_trigger = yes
+				}
+			}
+			traits = {
+				social_revolutionary 
+			}
+			ai_will_do = {
+				factor = 1.000
+				modifier = {
+					factor = 0.000
+					OR = {
+						has_completed_focus = SPA_a_great_spain 
+						has_completed_focus = SPR_the_stalinist_doctrine 
+						has_completed_focus = SPR_maintain_the_second_republic 
+					}
+				}
+			}
+		}
+	}
+
+	SPR_juan_andrade={
+		name=SPR_juan_andrade
+		portraits={
+			army={
+				small="GFX_idea_SPR_juan_andrade"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = SPR_juan_andrade
+			allowed = {
+				has_dlc = "La Resistance"
+				OR = {
+					original_tag = SPR
+					original_tag = SWE
+				}
+			}
+			visible = {
+				NOT = {
+					tag = SPA 
+					tag = SPB 
+				}
+			}
+			available = {
+				OR = {
+					AND = {
+						has_completed_focus = SPR_masters_of_our_own_fate 
+						NOT = {
+							has_completed_focus = SPR_regional_defense_council_of_aragon 
+						}
+						custom_trigger_tooltip = {
+							tooltip = SPR_not_nationalist_spain_tt
+							NOT = {
+								tag = SPA 
+							}
+						}
+					}
+					#SWE_refuge_for_revolutionaries_trigger = yes
+				}
+			}
+			traits = {
+				collectivization_specialist 
+			}
+			ai_will_do = {
+				factor = 1.000
+				modifier = {
+					factor = 0.000
+					OR = {
+						has_completed_focus = SPA_a_great_spain 
+						has_completed_focus = SPR_the_stalinist_doctrine 
+						has_completed_focus = SPR_maintain_the_second_republic 
+					}
+				}
+			}
+		}
+	}
 }
+
+
+
+
+	

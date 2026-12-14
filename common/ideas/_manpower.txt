@@ -20,13 +20,7 @@ ideas = {
 
 			cancel_if_invalid = no
 			on_add = {
-				if = { 
 
-				}
-
-				if = { 
-					
-				}
 			}
 		}
 
@@ -121,13 +115,7 @@ ideas = {
 			cancel_if_invalid = no
 
 			on_add = {
-				if = { 
 
-				}
-
-				if = { 
-
-				}
 			}
 		}
 
@@ -326,13 +314,7 @@ ideas = {
 			}
 
 			on_add = {
-				if = { 
 
-				}
-
-				if = { 
-					
-				}
 			}
 			cancel_if_invalid = no
 		}
@@ -346,6 +328,7 @@ ideas = {
 					has_government = communism
 					original_tag = HUN # ZHM let them always go extensive since spawn in divs removed
 					original_tag = FIN
+					original_tag = ROM # ZHM let them always go extensive because cope
 					if = {
 						limit = {
 							PHI_SEA = yes
@@ -403,6 +386,21 @@ ideas = {
 					}
 					else = {
 						hidden_trigger = { always = no }  #NEED TO HAVE AN ALWAYS AS AN END STATEMENT IF URE USING AN IF ELSE IN AN OR STATEMENT OTHERWISE THE EVALUATION BREAKS!!
+					}
+					if = {
+						limit = {
+							original_tag = ROM
+							has_dlc = "To The Bitter End"
+							NOT = {
+								has_completed_focus = ROM_rile_up_the_farmers
+								has_completed_focus = ROM_the_general_election
+								has_completed_focus = ROM_agitate_the_masses
+							}
+						}
+						has_completed_focus = ROM_limited_intervention
+					}
+					else = {
+						hidden_trigger = { always = no } #NEED TO HAVE AN ALWAYS AS AN END STATEMENT IF URE USING AN IF ELSE IN AN OR STATEMENT OTHERWISE THE EVALUATION BREAKS!!
 					}
 				}
 				has_war_support > 0.2
@@ -493,9 +491,6 @@ ideas = {
 					}
 				}
 
-				if = { 
-
-				}
 				if = {
 					limit = {
 						original_tag = SPR
@@ -605,19 +600,13 @@ ideas = {
 				conscription = 0.05
 				#industrial_capacity_factory = -0.1
 				#production_speed_buildings_factor = -0.1
-				#training_time_factor = 0.1
+				training_time_factor = 0.1
 			}
 
 			cancel_if_invalid = no
 
 			on_add = {
-				if = { 
 
-				}
-
-				if = { 
-
-				}
 			}
 		}
 
@@ -758,9 +747,6 @@ ideas = {
 					}
 				}
 
-				if = { 
-
-				}
 				if = {
 					limit = {
 						original_tag = SPR
@@ -875,19 +861,13 @@ ideas = {
 				industrial_capacity_factory = -0.1
 				industrial_capacity_dockyard = -0.1
 				production_speed_buildings_factor = -0.1
-				#training_time_factor = 0.2
+				training_time_factor = 0.2
 			}
 
 			cancel_if_invalid = no
 
 			on_add = {
-				if = { 
 
-				}
-
-				if = { 
-
-				}
 			}
 		}
 
@@ -896,12 +876,14 @@ ideas = {
 
 			available = {
 				#has_manpower_for_recruit_change_to =  { value = 0.2 group = mobilization_laws }
-				has_war = yes
+				OR = {
+					has_war = yes 
+					original_tag = SPR
+				}
 				OR = {
 					has_war_support > 0.7
 					surrender_progress > 0
 				}
-				enemies_strength_ratio > 0.75
 				#any_enemy_country = {
 				#	strength_ratio = {
 				#		tag = ROOT
@@ -998,9 +980,6 @@ ideas = {
 					}
 				}
 
-				if = { 
-
-				}
 				if = {
 					limit = {
 						original_tag = SPR
@@ -1097,13 +1076,7 @@ ideas = {
 					add_ideas = FIN_militarized_society
 				}
 
-				if = { 
 
-				}
-
-				if = { 
-
-				}
 			}
 
 			cost = 150
@@ -1116,7 +1089,7 @@ ideas = {
 				industrial_capacity_dockyard = -0.3
 				production_speed_buildings_factor = -0.3
 				#XP from reinforcement penalty (small)
-				#training_time_factor = 0.3
+				training_time_factor = 0.3
 			}
 
 			cancel_if_invalid = no
@@ -1126,12 +1099,14 @@ ideas = {
 
 			available = {
 				#has_manpower_for_recruit_change_to =  { value = 0.25 group = mobilization_laws }
-				has_war = yes
+				OR = {
+					has_war = yes 
+					original_tag = SPR
+				}
 				OR = {
 					has_war_support > 0.85
 					surrender_progress > 0.25
 				}
-				enemies_strength_ratio > 1
 				#any_enemy_country = {
 				#	strength_ratio = {
 				#		tag = ROOT
@@ -1227,9 +1202,6 @@ ideas = {
 					}
 				}
 				
-				if = { 
-
-				}
 				if = {
 					limit = {
 						original_tag = SPR
@@ -1312,13 +1284,7 @@ ideas = {
 					add_ideas = FIN_militarized_society
 				}
 
-				if = { 
 
-				}
-
-				if = { 
-					
-				}
 			}
 
 			cost = 150
@@ -1330,7 +1296,7 @@ ideas = {
 				industrial_capacity_factory = -0.4
 				industrial_capacity_dockyard = -0.4
 				production_speed_buildings_factor = -0.4
-				#training_time_factor = 0.5
+				training_time_factor = 0.5
 			}
 
 			cancel_if_invalid = no

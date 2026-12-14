@@ -1041,8 +1041,8 @@ focus_tree = {
 				has_government = democratic
 				has_government = communism
 			}
-			any_other_country = {
-				original_tag = SOV
+			any_country_with_original_tag = {
+				original_tag_to_check = SOV
 				has_government = communism
 				NOT = { has_war_with = ROOT }
 			}
@@ -1246,8 +1246,8 @@ focus_tree = {
 				has_government = communism
 				has_government = democratic
 			}
-			any_other_country = {
-				original_tag = SOV
+			any_country_with_original_tag = {
+				original_tag_to_check = SOV
 				is_subject = no
 				has_government = communism
 				NOT = { has_war_with = ROOT }
@@ -1263,7 +1263,15 @@ focus_tree = {
 				popularity = 0.05
 			}
 
-			SOV = { country_event = { id = AAT_finland_diplomacy.20 hours = 6 random_hours = 2 } }
+			random_country_with_original_tag = {
+				original_tag_to_check = SOV
+				limit = {
+					has_government = communism
+					has_country_leader_ideology = stalinism
+					NOT = { has_war_with = ROOT }
+				}
+				country_event = { id = AAT_finland_diplomacy.20 hours = 6 random_hours = 2 }
+			}
 			custom_effect_tooltip = if_they_accept_tt
 			event_option_tooltip = AAT_finland_diplomacy.21.a
 		}
@@ -1696,8 +1704,8 @@ focus_tree = {
 			modifier = { #Let Soviet player enjoy Baltics tack
 				factor = 0.1
 				FIN_is_communist_ai = yes
-				any_other_country = {
-					original_tag = SOV
+				any_country_with_original_tag = {
+					original_tag_to_check = SOV
 					is_ai = no
 					has_completed_focus = SOV_baltic_security
 				}
@@ -2098,8 +2106,8 @@ focus_tree = {
 			modifier = {
 				factor = 100
 				FIN_is_communist_ai = yes
-				any_other_country = {
-					original_tag = SOV
+				any_country_with_original_tag = {
+					original_tag_to_check = SOV
 					is_faction_leader = yes
 					has_government = communism
 					NOT = { has_war_with = ROOT }
@@ -2116,8 +2124,8 @@ focus_tree = {
 			has_government = communism
 			has_civil_war = no
 			is_subject = no
-			any_other_country = {
-				original_tag = SOV
+			any_country_with_original_tag = {
+				original_tag_to_check = SOV
 				is_faction_leader = yes
 				has_government = communism
 				NOT = { has_war_with = ROOT }
@@ -2188,13 +2196,8 @@ focus_tree = {
 			}
 			has_civil_war = no
 			is_subject = no
-			any_other_country = {
-				OR = {
-					tag = SWE
-					tag = NOR
-					tag = DEN
-					
-				}
+			any_country_with_original_tag_of = {
+				target = {SWE NOR DEN }
 				FIN_country_can_be_invited_into_faction_socialist = yes
 			}
 		}
@@ -7085,8 +7088,8 @@ focus_tree = {
 							suspension_type_slot = tank_bogie_suspension
 							armor_type_slot = tank_riveted_armor
 							engine_type_slot = tank_gasoline_engine
-							special_type_slot_1 = tank_radio_1
-							special_type_slot_2 = secondary_turret_hmg
+							special_type_slot_1 = secondary_turret_hmg
+							special_type_slot_2 = tank_radio_1
 						}
 						upgrades = {
 							tank_nsb_armor_upgrade = 2
@@ -7384,7 +7387,7 @@ focus_tree = {
 			add_to_variable = { FIN_fascist_regime_special_forces_no_supply_grace = 24 tooltip = special_forces_no_supply_grace_tt }
 			add_to_variable = { FIN_fascist_regime_special_forces_out_of_supply_factor = -0.15 tooltip = special_forces_out_of_supply_factor_tt }
 			add_to_variable = { FIN_fascist_regime_special_forces_attack_factor = 0.10 tooltip = special_forces_attack_factor_tt }
-			#add_to_variable = { FIN_fascist_regime_special_forces_training_time_factor = 0.2 tooltip = special_forces_training_time_factor_tt }
+			add_to_variable = { FIN_fascist_regime_special_forces_training_time_factor = 0.2 tooltip = special_forces_training_time_factor_tt }
 
 			add_tech_bonus = {
 				name = FIN_advanced_jaeger_training_program
@@ -7895,7 +7898,7 @@ focus_tree = {
 				#### SEND EVENT TO COUTNRIES OCCUPYING / PUPPETING BALTICS ###
 				for_each_scope_loop = {
 					array = ROOT.countries_with_nordic_territory_array			
-					country_event = { id = AAT_finland_diplomacy.17 hours = 1 }
+					#ZHM-REVIEW event not defined: country_event = { id = AAT_finland_diplomacy.17 hours = 1 }
 					#log = "Sent event to [THIS.GetName]"
 				}
 				clear_array = ROOT.countries_with_nordic_territory_array
@@ -9722,7 +9725,7 @@ focus_tree = {
 			custom_effect_tooltip = FIN_modify_finnish_army_ns_intro
 			add_to_variable = { FIN_finnish_army_experience_gain_army_factor = 0.05 tooltip = experience_gain_army_factor_tt }
 			add_to_variable = { FIN_finnish_army_dig_in_speed_factor = 0.1 tooltip = dig_in_speed_factor_tt }
-			#add_to_variable = { FIN_finnish_army_training_time_factor = -0.1 tooltip = training_time_factor_tt }
+			add_to_variable = { FIN_finnish_army_training_time_factor = -0.1 tooltip = training_time_factor_tt }
 			add_to_variable = { FIN_finnish_army_mobilization_speed = 0.1 tooltip = mobilization_speed_tt }
 			add_to_variable = { FIN_finnish_army_conscription_factor = 0.1 tooltip = conscription_factor_tt }
 		}
@@ -9847,8 +9850,43 @@ focus_tree = {
 					limit = {
 						has_dlc = "Arms Against Tyranny"
 					}
+					create_equipment_variant = {
+						name = "BT-42"
+						type = light_tank_chassis_2
+						parent_version = 0
+						modules = {
+							main_armament_slot = tank_close_support_gun
+							turret_type_slot = tank_light_two_man_tank_turret
+							suspension_type_slot = tank_christie_suspension
+							armor_type_slot = tank_welded_armor
+							engine_type_slot = tank_gasoline_engine
+						}
+						upgrades = {
+							tank_nsb_engine_upgrade = 10
+							tank_nsb_armor_upgrade = 2
+						}
+						icon = "GFX_FIN_improved_light_art_medium"
+						design_team = mio:FIN_valtion_panssaritehdas_organization
+					}
 				}
 				else = {
+					create_equipment_variant = {
+						name = "BT-42"
+						type = light_tank_chassis_2
+						parent_version = 0
+						modules = {
+							main_armament_slot = tank_close_support_gun
+							turret_type_slot = tank_light_two_man_tank_turret
+							suspension_type_slot = tank_christie_suspension
+							armor_type_slot = tank_welded_armor
+							engine_type_slot = tank_gasoline_engine
+						}
+						upgrades = {
+							tank_nsb_engine_upgrade = 10
+							tank_nsb_armor_upgrade = 2
+						}
+						icon = "GFX_FIN_improved_light_art_medium"
+					}
 				}
 			}
 
@@ -10136,7 +10174,7 @@ focus_tree = {
 									suspension_type_slot = tank_bogie_suspension
 									armor_type_slot = tank_riveted_armor
 									engine_type_slot = tank_gasoline_engine
-									special_type_slot_2 = secondary_turret_hmg
+									special_type_slot_1 = secondary_turret_hmg
 								}
 								upgrades = {
 									tank_nsb_armor_upgrade = 3
@@ -10149,6 +10187,7 @@ focus_tree = {
 						}
 						add_equipment_to_stockpile = { 
 							type = light_tank_chassis_0
+							variant_name = "Vickers 6 ton A"
 							amount = 26
 							producer = ENG
 						}
@@ -10212,8 +10251,27 @@ focus_tree = {
 							producer = SWE
 						}
 
+						create_equipment_variant = {
+							name = "Landsverk L-62"
+							type = light_tank_aa_chassis_2
+							parent_version = 1
+						    	modules = {
+						        main_armament_slot = tank_anti_air_cannon_2
+								turret_type_slot = tank_light_three_man_tank_turret
+								suspension_type_slot = tank_torsion_bar_suspension
+								armor_type_slot = tank_welded_armor
+								engine_type_slot = tank_diesel_engine
+						    	}
+							upgrades = {
+								tank_nsb_engine_upgrade = 3
+								tank_nsb_armor_upgrade = 2
+							}
+							model = "FIN_light_sp_anti_air_brigade_entity"
+							icon = "GFX_SWE_basic_light_spaa_medium"
+						}
 						add_equipment_to_stockpile = { 
 							type = light_tank_aa_chassis_2
+							variant_name = "Landsverk L-62"
 							amount = 15
 							producer = SWE
 						}
@@ -10425,7 +10483,29 @@ focus_tree = {
 			add_to_variable = { FIN_finnish_army_initiative_factor = 0.02 tooltip = initiative_factor_tt }
 			add_to_variable = { FIN_finnish_army_recon_factor_while_entrenched = 0.1 tooltip = recon_factor_while_entrenched_tt }
 			add_to_variable = { FIN_finnish_army_modifier_army_sub_unit_long_range_patrol_support_attack_factor = 0.1 tooltip = modifier_army_sub_unit_long_range_patrol_support_attack_factor_tt }
-			add_to_variable = { FIN_finnish_army_modifier_army_sub_unit_long_range_patrol_support_defence_factor = 0.1 tooltip = modifier_army_sub_unit_long_range_patrol_support_defence_factor_tt }		
+			add_to_variable = { FIN_finnish_army_modifier_army_sub_unit_long_range_patrol_support_defence_factor = 0.1 tooltip = modifier_army_sub_unit_long_range_patrol_support_defence_factor_tt }
+
+			add_mastery_bonus = {
+				name = FIN_sissi
+				bonus = 0.2
+				days = 180
+				track = infantry
+			}
+
+			if = {
+				limit = {
+					OR = {
+						has_dlc = "No Compromise, No Surrender"
+						has_dlc = "Arms Against Tyranny"
+					}
+				}
+				add_mastery_bonus = {
+					name = FIN_sissi
+					bonus = 0.2
+					days = 180
+					folder = special_forces
+				}
+			}		
 
 			show_unit_leaders_tooltip = FIN_erkki_raappana
 		}
@@ -10458,6 +10538,13 @@ focus_tree = {
 				bonus = 0.5
 				uses = 1 # was 2
 				category = armor
+			}
+
+			add_mastery_bonus = {
+				name = FIN_national_armor_focus
+				bonus = 0.2
+				days = 180
+				track = armor
 			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -10642,6 +10729,38 @@ focus_tree = {
 						level = 1
 						instant_build = yes
 					}
+				}
+				create_equipment_variant = {
+					name = "Hyökkäysvaunu"
+					type = super_heavy_tank_chassis_1
+					parent_version = 0
+					modules = {
+						main_armament_slot = tank_heavy_cannon_2
+						turret_type_slot = tank_super_heavy_three_man_tank_turret
+						suspension_type_slot = tank_torsion_bar_suspension
+						armor_type_slot = tank_riveted_armor
+						engine_type_slot = tank_gasoline_engine
+						special_type_slot_1 = secondary_turret_hmg
+						special_type_slot_2 = secondary_turret_hmg
+						special_type_slot_3 = wet_ammo_storage
+						special_type_slot_4 = empty
+					}
+					upgrades = {
+						tank_nsb_engine_upgrade = 18
+						tank_nsb_armor_upgrade = 7
+					}
+					icon = "GFX_FIN_super_heavy_tank_2_medium"
+				}
+
+				add_equipment_production = {
+					equipment = {
+						type = super_heavy_tank_chassis_1
+						creator = "FIN"
+						version_name = "Hyökkäysvaunu"
+					}
+					requested_factories = 1
+					progress = 0.6
+					efficiency = 50
 				}
 			}
 		}
@@ -10924,12 +11043,12 @@ focus_tree = {
 				}
 			}
 			
-			effect_tooltip = {
-				add_ideas = FIN_finnish_airforce_fake
-			}
-			hidden_effect = {
-				add_dynamic_modifier = { modifier = FIN_finnish_airforce }
-			}
+			#effect_tooltip = {
+				#add_ideas = FIN_finnish_airforce_fake
+			#}
+			#hidden_effect = {
+				#add_dynamic_modifier = { modifier = FIN_finnish_airforce }
+			#}
 		}
 	}
 	
@@ -11487,10 +11606,10 @@ focus_tree = {
 		completion_reward = {
 			air_experience = 25
 
-			custom_effect_tooltip = FIN_modify_finnish_airforce_ns_intro
-			add_to_variable = { FIN_finnish_airforce_air_weather_penalty = -0.1 tooltip = air_weather_penalty_tt }
-			add_to_variable = { FIN_finnish_airforce_air_ace_generation_chance_factor = 0.1 tooltip = air_ace_generation_chance_factor_tt }
-			add_to_variable = { FIN_finnish_airforce_air_home_defence_factor = 0.1 tooltip = air_home_defence_factor_tt }
+			#custom_effect_tooltip = FIN_modify_finnish_airforce_ns_intro
+			#add_to_variable = { FIN_finnish_airforce_air_weather_penalty = -0.1 tooltip = air_weather_penalty_tt }
+			#add_to_variable = { FIN_finnish_airforce_air_ace_generation_chance_factor = 0.1 tooltip = air_ace_generation_chance_factor_tt }
+			#add_to_variable = { FIN_finnish_airforce_air_home_defence_factor = 0.1 tooltip = air_home_defence_factor_tt }
 
 			add_doctrine_cost_reduction = {
 				name = FIN_pilot_training
@@ -11532,10 +11651,10 @@ focus_tree = {
 		completion_reward = {
 			air_experience = 35
 
-			custom_effect_tooltip = FIN_modify_finnish_airforce_ns_intro
-			add_to_variable = { FIN_finnish_airforce_air_ace_generation_chance_factor = 0.1 tooltip = air_ace_generation_chance_factor_tt }
-			add_to_variable = { FIN_finnish_airforce_ace_effectiveness_factor = 0.1 tooltip = ace_effectiveness_factor_tt }
-			add_to_variable = { FIN_finnish_airforce_air_mission_efficiency = 0.05 tooltip = air_mission_efficiency_tt }
+			#custom_effect_tooltip = FIN_modify_finnish_airforce_ns_intro
+			#add_to_variable = { FIN_finnish_airforce_air_ace_generation_chance_factor = 0.1 tooltip = air_ace_generation_chance_factor_tt }
+			#add_to_variable = { FIN_finnish_airforce_ace_effectiveness_factor = 0.1 tooltip = ace_effectiveness_factor_tt }
+			#add_to_variable = { FIN_finnish_airforce_air_mission_efficiency = 0.05 tooltip = air_mission_efficiency_tt }
 
 			add_doctrine_cost_reduction = {
 				name = FIN_expand_air_force_academy
@@ -11603,13 +11722,13 @@ focus_tree = {
 		search_filters = {  FOCUS_FILTER_AIR_XP FOCUS_FILTER_NAVY_XP FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
-			custom_effect_tooltip = FIN_modify_finnish_airforce_ns_intro
-			add_to_variable = { FIN_finnish_airforce_naval_strike_targetting_factor = 0.1 tooltip = naval_strike_targetting_factor_tt }
-			custom_effect_tooltip = FIN_naval_airforce_ns_tt
+			#custom_effect_tooltip = FIN_modify_finnish_airforce_ns_intro
+			#add_to_variable = { FIN_finnish_airforce_naval_strike_targetting_factor = 0.1 tooltip = naval_strike_targetting_factor_tt }
+			#custom_effect_tooltip = FIN_naval_airforce_ns_tt
 
-			hidden_effect = {
-				add_ideas = FIN_hidden_naval_bomber_production_ns
-			}
+			#hidden_effect = {
+				#add_ideas = FIN_hidden_naval_bomber_production_ns
+			#}
 
 			add_tech_bonus = {
 				name = FIN_naval_airforce
@@ -11789,13 +11908,13 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_AIR_XP FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
-			custom_effect_tooltip = FIN_modify_finnish_airforce_ns_intro
-			add_to_variable = { FIN_finnish_airforce_air_cas_efficiency = 0.1 tooltip = air_cas_efficiency_tt }
-			custom_effect_tooltip = FIN_support_for_ground_forces_ns_tt
+			#custom_effect_tooltip = FIN_modify_finnish_airforce_ns_intro
+			#add_to_variable = { FIN_finnish_airforce_air_cas_efficiency = 0.1 tooltip = air_cas_efficiency_tt }
+			#custom_effect_tooltip = FIN_support_for_ground_forces_ns_tt
 
-			hidden_effect = {
-				add_ideas = FIN_hidden_cas_production_ns
-			}
+			#hidden_effect = {
+				#add_ideas = FIN_hidden_cas_production_ns
+			#}
 
 			add_tech_bonus = {
 				name = FIN_support_for_ground_forces
@@ -11929,13 +12048,13 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_HISTORICAL FOCUS_FILTER_AIR_XP FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
-			custom_effect_tooltip = FIN_modify_finnish_airforce_ns_intro
-			add_to_variable = { FIN_finnish_airforce_air_superiority_efficiency = 0.1 tooltip = air_superiority_efficiency_tt }
-			custom_effect_tooltip = FIN_dominate_the_skies_ns_tt
+			#custom_effect_tooltip = FIN_modify_finnish_airforce_ns_intro
+			#add_to_variable = { FIN_finnish_airforce_air_superiority_efficiency = 0.1 tooltip = air_superiority_efficiency_tt }
+			#custom_effect_tooltip = FIN_dominate_the_skies_ns_tt
 
-			hidden_effect = {
-				add_ideas = FIN_hidden_fighter_production_ns
-			}
+			#hidden_effect = {
+				#add_ideas = FIN_hidden_fighter_production_ns
+			#}
 
 			add_tech_bonus = {
 				name = FIN_dominate_the_skies
@@ -12781,7 +12900,7 @@ focus_tree = {
 					limit = {
 						NOT = { has_template = "Marines" }
 					}
-					load_oob = "unlock_marines"
+					#ZHM-REVIEW oob file missing: load_oob = "unlock_marines"
 				}
 			}
 

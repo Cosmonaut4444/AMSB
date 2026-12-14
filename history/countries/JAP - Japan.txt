@@ -4,7 +4,7 @@
 set_stability = 0.2 # Was one of the countries in roughest internal shape at this point in time, coup happens not even 2 months into the game
 set_war_support = 0.6 # Was 0.8, but will make you have to scale up with Militarism a bit
 
-set_research_slots = 4
+set_research_slots = 3 # Was 4
 set_fuel_ratio = 1.0
 
 # This can't be used in a civil war duh
@@ -298,7 +298,7 @@ clamp_variable = {
 add_ideas = {
 
 	# Laws
-	JAP_collectivized_economy
+	limited_exports
 	limited_conscription
 	partial_economic_mobilisation
 
@@ -326,102 +326,7 @@ add_ideas = {
 #######################################
 
 # East Hebei
-609 = {
-	start_resistance = yes
-	set_compliance = 15
-	set_resistance = 5
-	set_garrison_strength = 1.0
-}
 
-# Dalian
-745 = {
-	start_resistance = yes
-	set_compliance = 20
-	set_resistance = 5
-	set_garrison_strength = 1.0
-}
-
-# Taiwan
-524 = {
-	start_resistance = yes
-	set_compliance = 20
-	set_resistance = 5
-	set_garrison_strength = 1.0
-}
-
-# Palau
-647 = {
-	start_resistance = yes
-	set_compliance = 25
-	set_resistance = 0
-	set_garrison_strength = 1.0
-}
-
-# Caroline Islands
-684 = {
-	start_resistance = yes
-	set_compliance = 25
-	set_resistance = 0
-	set_garrison_strength = 1.0
-}
-
-# Marshall Islands
-633 = {
-	start_resistance = yes
-	set_compliance = 25
-	set_resistance = 0
-	set_garrison_strength = 1.0
-}
-
-# Korea 
-
-# Heian-Koukai
-527 = {
-	start_resistance = yes
-	set_compliance = 5
-	set_resistance = 5
-	set_garrison_strength = 1.0
-}
-
-# Kankyou
-1028 = {
-	start_resistance = yes
-	set_compliance = 5
-	set_resistance = 5
-	set_garrison_strength = 1.0
-}
-
-# Keiki 
-525 = {
-	start_resistance = yes
-	set_compliance = 5
-	set_resistance = 5
-	set_garrison_strength = 1.0
-}
-
-# Kougen 
-1029 = {
-	start_resistance = yes
-	set_compliance = 5
-	set_resistance = 5
-	set_garrison_strength = 1.0
-}
-
-# Keishou 
-1030 = {
-	start_resistance = yes
-	set_compliance = 5
-	set_resistance = 5
-	set_garrison_strength = 1.0
-}
-
-# Chuusei-Zenra 
-1031 = {
-	start_resistance = yes
-	set_compliance = 5
-	set_resistance = 5
-	set_garrison_strength = 1.0
-}
 
 store_core_states_on_game_start = yes
 
@@ -452,11 +357,6 @@ set_technology = {
 	fuel_silos = 1
 	synth_oil_experiments = 1
 	fuel_refining = 1
-
-	#AMSB
-	interwar_antiair = 1
-	rangers_tech = 1
-	tech_mountaineers = 1
 	
 }
 
@@ -622,7 +522,7 @@ IF = {
 
 
 # We should start with a lot of convoys
-set_convoys = 2000
+set_convoys = 400
 
 
 ### SETUP PUPPETS ###
@@ -770,8 +670,6 @@ recruit_character = JAP_tamon_yamaguchi
 recruit_character = JAP_toyoaki_horiuchi
 recruit_character = JAP_tadaichi_wakamatsu
 recruit_character = JAP_masanobu_tsuji
-recruit_character = JAP_tadamichi_kuribayashi
-recruit_character = JAP_hideyoshi_obata
 
 
 ### DLC-SPECIFIC CHARACTERS ###
@@ -1163,6 +1061,30 @@ IF = {
 	}
 
 	create_equipment_variant = {
+		name = "Type 92 Tankette"
+		type = light_tank_chassis_0
+		design_team = mio:JAP_osaka_army_arsenal_organization
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_heavy_machine_gun
+			turret_type_slot = tank_light_one_man_tank_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_gasoline_engine
+			special_type_slot_1 = secondary_turret_hmg
+			special_type_slot_2 = empty
+			special_type_slot_3 = empty
+			special_type_slot_4 = empty
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 0
+			tank_nsb_armor_upgrade = 0
+		}
+		obsolete = yes
+		icon = "GFX_JAP_basic_light_tank_medium"
+	}
+
+	create_equipment_variant = {
 		name = "Type 94 Tankette"
 		type = light_tank_chassis_1
 		design_team = mio:JAP_osaka_army_arsenal_organization
@@ -1184,6 +1106,52 @@ IF = {
 		}
 		obsolete = yes
 		icon = "GFX_JAP_basic_light_tank_medium"
+	}
+
+	create_equipment_variant = {
+		name = "Type 89 I-Go"
+		type = medium_tank_chassis_0
+		design_team = mio:JAP_sagami_army_arsenal_organization
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_close_support_gun
+			turret_type_slot = tank_medium_two_man_tank_turret 
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_diesel_engine
+			special_type_slot_1 = additional_machine_guns
+			special_type_slot_2 = empty
+			special_type_slot_3 = empty
+			special_type_slot_4 = empty
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 4
+			tank_nsb_armor_upgrade = 0
+		}
+		icon = "GFX_JAP_basic_medium_tank_medium"
+	}
+
+	create_equipment_variant = { #Note: There is a copy of this variant in Finnish National Focus file (FIN_bring_foreign_armor_experts). Any changes here should also be applied there
+		name = "Type 95 Ha-Go"
+		type = light_tank_chassis_2
+		design_team = mio:JAP_osaka_army_arsenal_organization
+		parent_version = 0
+		modules = {
+			main_armament_slot = tank_small_cannon
+			turret_type_slot = tank_light_one_man_tank_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_gasoline_engine 
+			special_type_slot_1 = additional_machine_guns
+			special_type_slot_2 = empty
+			special_type_slot_3 = empty
+			special_type_slot_4 = empty
+		}
+		upgrades = {
+			tank_nsb_engine_upgrade = 4
+			tank_nsb_armor_upgrade = 2
+		}
+		icon = "GFX_JAP_improved_light_tank_medium"
 	}
 
 }
@@ -2269,6 +2237,25 @@ create_equipment_variant = {
 	IF = {
 		limit = {
 			has_dlc = "No Step Back"
+		}
+		create_equipment_variant = {
+			name = "Type 97 Chi-Ha"
+			type = medium_tank_chassis_1
+			design_team = mio:JAP_sagami_army_arsenal_organization
+			parent_version = 0
+			modules = {
+				main_armament_slot = tank_close_support_gun
+				turret_type_slot = tank_medium_two_man_tank_turret
+				suspension_type_slot = tank_bogie_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_diesel_engine
+				special_type_slot_1 = tank_radio_1
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 4
+				tank_nsb_armor_upgrade = 2
+			}
+			icon = "GFX_JAP_basic_medium_tank_medium"
 		}
 	}	
 }

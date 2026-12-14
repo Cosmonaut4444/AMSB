@@ -18,11 +18,11 @@ NDefines_Graphics.NGraphics.COMMANDGROUP_PRESET_COLORS_HSV = {
 	330.0/360.0, 0, 1.0		--white
 }
 
-NDefines_Graphics.NGraphics.GRADIENT_BORDERS_REFRESH_FREQ = 0.2
-NDefines_Graphics.NGraphics.BORDER_WIDTH = 1 --vanilla 1.25
-NDefines_Graphics.NGraphics.GRADIENT_BORDERS_FIELD_COUNTRY_REFRESH = 50
-NDefines_Graphics.NGraphics.GRADIENT_BORDERS_THICKNESS_COUNTRY_HIGH = 20 --vanilla 25
-NDefines_Graphics.NGraphics.GRADIENT_BORDERS_COUNTRY_CENTER_THICKNESS = 1.75 --vanilla 2
+--NDefines_Graphics.NGraphics.GRADIENT_BORDERS_REFRESH_FREQ = 0.2
+--NDefines_Graphics.NGraphics.BORDER_WIDTH = 1 --vanilla 1.25
+--NDefines_Graphics.NGraphics.GRADIENT_BORDERS_FIELD_COUNTRY_REFRESH = 50
+--NDefines_Graphics.NGraphics.GRADIENT_BORDERS_THICKNESS_COUNTRY_HIGH = 20 --vanilla 25
+--NDefines_Graphics.NGraphics.GRADIENT_BORDERS_COUNTRY_CENTER_THICKNESS = 1.75 --vanilla 2
 
 NDefines_Graphics.NAirGfx.MAX_MISSILE_BOMBING_SCENARIOS = 0
 NDefines_Graphics.NAirGfx.MAX_BOMBING_SCENARIOS = 0
@@ -31,8 +31,13 @@ NDefines_Graphics.NAirGfx.MAX_DOGFIGHTS_SCENARIOS = 0
 NDefines_Graphics.NAirGfx.MAX_TRANSPORT_SCENARIOS = 0
 
 NDefines_Graphics.NAirGfx.AIRPLANES_ANIMATION_GLOBAL_SPEED_PER_GAMESPEED = {0.3, 0.3, 0.3, 0.3, 0.3, 0.3}
-NDefines_Graphics.NAirGfx.AIRPLANES_SMOOTH_INTERPOLATION_MOVE = 0.02
-NDefines_Graphics.NAirGfx.AIRPLANES_SMOOTH_INTERPOLATION_TURN = 0.02
+NDefines_Graphics.NAirGfx.AIRPLANES_SMOOTH_INTERPOLATION_MOVE = 0.13 -- was 0.02
+NDefines_Graphics.NAirGfx.AIRPLANES_SMOOTH_INTERPOLATION_TURN = 0.12 -- was 0.02
+NDefines_Graphics.NAirGfx.MISSILES_DIVISION_FACTOR = 200
+NDefines_Graphics.NAirGfx.FIGHTERS_DIVISION_FACTOR = 500
+NDefines_Graphics.NAirGfx.BOMBERS_DIVISION_FACTOR = 500
+
+
 NDefines_Graphics.NMapMode.MAP_MODE_TERRAIN_TRANSPARENCY = 1 
 NDefines_Graphics.NMapMode.RADAR_ROTATION_SPEED = 0.0
 NDefines_Graphics.NMapMode.AIR_RANGE_INDICATOR_ROTATION_SPEED = 0.0000
@@ -105,4 +110,4 @@ NDefines.NMapMode.SUPPLY_MAP_MODE_REACH_COLOR = {
 	}
 	
 	
-NDefines_Graphics.NGraphics.MAX_MESHES_LOADED_PER_FRAME = 5 -- zhm specific
+NDefines_Graphics.NGraphics.MAX_MESHES_LOADED_PER_FRAME = 10  -- vanilla 10 zhm specific

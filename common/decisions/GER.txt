@@ -704,7 +704,7 @@ GER_operational_planning_category = {
 				if = { #Add basic Blitzkrieg modifier
 					limit = {
 						has_completed_focus = GER_adopt_new_panzer_doctrine
-						NOT = { has_completed_focus = GER_advanced_panzer_research }
+						NOT = { has_completed_focus = GER_panzer_troops_school }
 					}
 					every_state = {
 						limit = {
@@ -720,7 +720,7 @@ GER_operational_planning_category = {
 				}
 				else_if = { #Add Blitzkrieg Level 2
 					limit = {
-						has_completed_focus = GER_advanced_panzer_research
+						has_completed_focus = GER_panzer_troops_school
 						NOT = { has_completed_focus = GER_expand_kummersdorfs_capacity }
 					}
 					every_state = {
@@ -752,7 +752,7 @@ GER_operational_planning_category = {
 					}
 				}
 				hidden_effect = { #This removes the GER_operational_planning_flag, enabling Germany to do the decision again. remove_effect won't work if the country in question capitulates
-					country_event = { id = wuw_GER_military_events.1 days = 45 } 
+					country_event = { id = wuw_GER_military_events.1 days = 45 }
 				}
 			}
 			#BEWEGUNGSKRIEG
@@ -945,7 +945,7 @@ GER_operational_planning_category = {
 				if = { #Add basic Blitzkrieg modifier
 					limit = {
 						has_completed_focus = GER_adopt_new_panzer_doctrine
-						NOT = { has_completed_focus = GER_advanced_panzer_research }
+						NOT = { has_completed_focus = GER_panzer_troops_school }
 					}
 					every_state = {
 						limit = {
@@ -961,7 +961,7 @@ GER_operational_planning_category = {
 				}
 				else_if = { #Add Blitzkrieg Level 2
 					limit = {
-						has_completed_focus = GER_advanced_panzer_research
+						has_completed_focus = GER_panzer_troops_school
 						NOT = { has_completed_focus = GER_expand_kummersdorfs_capacity }
 					}
 					every_state = {
@@ -993,7 +993,7 @@ GER_operational_planning_category = {
 					}
 				}
 				hidden_effect = { #This removes the GER_operational_planning_flag, enabling Germany to do the decision again. remove_effect won't work if the country in question capitulates
-					country_event = { id = wuw_GER_military_events.1 days = 45 } 
+					country_event = { id = wuw_GER_military_events.1 days = 45 }
 				}
 			}
 			#BEWEGUNGSKRIEG
@@ -3212,6 +3212,122 @@ GER_fortify_the_vaterland_cat = {
 							instant_build = yes
 						}
 					}
+				}
+			}
+		}
+	}
+}
+
+GER_hilfskreuzer_cat = {
+	GER_refit_convoys_to_cruisers = {
+		icon = GFX_decision_generic_merge_plant_ship
+
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 1.5
+				has_equipment = {
+	   				convoy > 200
+		  		}
+			}
+			modifier = {
+				factor = 2
+				has_equipment = {
+	   				convoy > 300
+		  		}
+			}
+			modifier = {
+				factor = 2
+				has_equipment = {
+	   				convoy > 500
+		  		}
+			}
+		}
+
+		cost = 25
+
+		custom_cost_text = decision_cost_20_convoy_10_NavXP
+
+		custom_cost_trigger = {
+			has_navy_experience > 9
+			has_equipment = {
+				convoy > 19
+			}
+		}
+
+		fire_only_once = no
+		available = {	
+			has_equipment = {
+   				convoy > 19
+	  		}
+		}
+		days_remove = 25
+
+		complete_effect = {
+			add_equipment_to_stockpile = { 
+				type = convoy_1
+				amount = -20 
+			}
+			navy_experience = -10
+		}
+		remove_effect = {
+			if = {
+				limit = {
+					has_dlc = "Man the Guns"
+				}
+				if = {
+					limit = {
+						NOT = { has_country_flag = GER_create_merchant_raider_variant }
+					}
+					set_country_flag = GER_create_merchant_raider_variant
+					create_equipment_variant = {
+						name = "Hilfskreuzer"				
+						type = ship_hull_cruiser_1
+						name_group = GER_MR_HISTORICAL #Merchant Raider names
+						parent_version = 0
+						modules = {
+							fixed_ship_battery_slot = ship_light_battery_2
+							fixed_ship_anti_air_slot = empty
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+							fixed_ship_radar_slot = empty
+							fixed_ship_engine_slot = cruiser_ship_engine_1
+							fixed_ship_armor_slot = ship_armor_cruiser_1
+							fixed_ship_secondaries_slot = dp_ship_secondaries_1
+							mid_1_custom_slot = ship_torpedo_1
+							mid_2_custom_slot = empty
+							rear_1_custom_slot = ship_light_battery_1
+						}
+						obsolete = yes
+					}
+				}
+				create_ship = {
+					type = ship_hull_cruiser_1
+					equipment_variant = "Hilfskreuzer"
+					creator = ROOT
+				}
+			}
+			else = {
+				if = {
+					limit = {
+						NOT = { has_country_flag = GER_create_merchant_raider_variant }
+					}
+					set_country_flag = GER_create_merchant_raider_variant
+					create_equipment_variant = {
+						name = "Hilfskreuzer"
+						type = light_cruiser_1
+						upgrades = {
+							ship_reliability_upgrade = 0
+							ship_engine_upgrade = 0
+							ship_gun_upgrade = 0
+							ship_anti_air_upgrade = 0
+						}
+						obsolete = yes
+					}
+				}
+				create_ship = {
+					type = light_cruiser_1
+					equipment_variant = "Hilfskreuzer"
+					creator = ROOT
 				}
 			}
 		}

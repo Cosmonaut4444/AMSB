@@ -435,7 +435,7 @@ ideas = {
 				conscription = 0.03
 				conscription_factor = 0.25
 				war_support_factor = 0.1
-				#AMSB_trainfix training_time_army_factor = -0.2
+				training_time_army_factor = -0.2
 			}
 		}
 
@@ -1277,33 +1277,6 @@ ideas = {
 				political_power_cost = 0.8
 				stability_factor = -0.10
 				surrender_limit = -0.5
-			}
-		}
-
-		FPM_disjointed_government1 = {
-
-			allowed = {
-				original_tag = FRA
-				always = no
-			}
-
-			allowed_civil_war = {
-				has_government = democratic
-			}
-
-			available = {
-				has_focus_tree = french_focus
-			}
-
-			removal_cost = -1
-
-			picture = generic_disjointed_gov
-
-			modifier = {
-				# custom_modifier_tooltip = FPM_political_violence_tt
-				political_power_cost = 0.8
-				stability_factor = -0.10
-				surrender_limit = -0.15
 			}
 		}
 

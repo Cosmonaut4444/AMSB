@@ -13,7 +13,6 @@ state={
 	history={
 		owner = RAJ
 		add_core_of = RAJ
-		add_core_of = SKK
 		buildings = {
 			infrastructure = 1
 		}
@@ -21,7 +20,11 @@ state={
 		victory_points = {
 			4435 1 # Gangtok
 		}
-
+		1936.1.1.14 = {
+			owner = WST
+			controller = WST
+			add_core_of = WST
+		}
 	}
 
 	provinces={

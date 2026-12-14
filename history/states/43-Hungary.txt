@@ -7,7 +7,6 @@ state={
 		steel = 6 #was 3 was: 4
 		aluminium = 40 # was: 194
 		coal = 4 #initial distribution
-		rubber = 16
 	}
 	
 	state_category = large_city
@@ -19,6 +18,9 @@ state={
 			arms_factory = 4
 			industrial_complex = 4
 			air_base = 4
+			9660 = { 
+				land_facility = 1
+			}
 		}
 		victory_points = {
 			9660 20 

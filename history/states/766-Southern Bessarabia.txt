@@ -2,7 +2,7 @@ state=
 {
 	id=766
 	name="STATE_766"
-	manpower = 566600
+	manpower = 606400 # 566600
 	
 	state_category = rural
 	
@@ -20,6 +20,12 @@ state=
 			}
 		}
 		add_core_of = ROM
+
+		1936.1.1.13 = {
+			owner = HUN
+			controller = HUN
+			add_core_of = HUN
+		}
 	}
 	provinces=
 	{

@@ -60,12 +60,6 @@ if = {
 			basic_small_airframe = 1
 			air_torpedoe_1 = 1
 			bba_early_transport_plane = 1
-			#AMSB
-			photo_reconnaisance = 1
-			tech_mountaineers = 1
-			marines  = 1
-			paratroopers = 1
-			rangers_tech = 1 
 		}
 	else = {
 		set_air_oob = "ENG_1936_air_legacy"
@@ -161,8 +155,6 @@ if = {
 	set_technology = {
 		gwtank_chassis = 1
 		basic_light_tank_chassis = 1
-		#AMSB
-		basic_heavy_tank_chassis = 1
 	}
 }
 
@@ -227,11 +219,10 @@ add_ideas = {
 	stiff_upper_lip
 	ENG_the_war_to_end_all_wars
 	george_v
-	ENG_state_of_the_economy
 }
 	
 
-set_convoys = 3000
+set_convoys = 1000
 
 # DIPLOMACY
 if = {
@@ -641,6 +632,7 @@ recruit_character = ENG_dudley_pound
 recruit_character = ENG_raymond_briggs
 recruit_character = ENG_frederick_bowhill
 recruit_character = ENG_cyril_newall
+recruit_character = ENG_sholto_douglas
 recruit_character = ENG_edward_ellington
 
 
@@ -686,6 +678,13 @@ if = {
 		has_dlc = "Thunder at Our Gates"
 	}
 	recruit_character = ENG_robert_menzies #Through AST focus tree, Australian PM Menzies can become leader in ENG
+}
+
+if = {
+	limit = {
+		has_dlc = "Graveyard of Empires"
+	}
+	recruit_character = ENG_jack_churchill 
 }
 
 
@@ -923,6 +922,46 @@ if = {
 		icon = "GFX_ENG_basic_light_tank_medium"
 	}
 
+	create_equipment_variant = {
+		name = "Vickers 6 ton A"
+		type = light_tank_chassis_0
+		parent_version = 0
+		design_team = mio:ENG_vauxhall_organization
+		modules = {
+			main_armament_slot = tank_heavy_machine_gun
+			turret_type_slot = tank_light_one_man_tank_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_gasoline_engine
+			special_type_slot_1 = secondary_turret_hmg
+		}
+		upgrades = {
+			tank_nsb_armor_upgrade = 3
+			tank_nsb_engine_upgrade = 2
+		}
+		icon = "GFX_ENG_light_BAB_camo"
+		obsolete = yes #export only
+	}
+
+	create_equipment_variant = {
+		name = "Vickers 6 ton B"
+		type = light_tank_chassis_0
+		parent_version = 1
+		design_team = mio:ENG_vauxhall_organization
+		modules = {
+			main_armament_slot = tank_small_cannon
+			turret_type_slot = tank_light_two_man_tank_turret
+			suspension_type_slot = tank_bogie_suspension
+			armor_type_slot = tank_riveted_armor
+			engine_type_slot = tank_gasoline_engine
+		}
+		upgrades = {
+			tank_nsb_armor_upgrade = 3
+			tank_nsb_engine_upgrade = 2
+		}
+		icon = "GFX_ENG_light_BAB_camo"
+		obsolete = yes #export only
+	}
 }
 if = {
 	limit = { has_dlc = "Man the Guns" }
@@ -1780,6 +1819,30 @@ if = {
 				tank_nsb_armor_upgrade = 8
 			}
 			icon = "GFX_ENG_improved_light_tank_medium"
+		}
+
+		create_equipment_variant = {
+			name = "Cruiser Mk. I"
+			type = medium_tank_chassis_1
+			parent_version = 0
+			design_team = mio:ENG_vickers_armstrong_eng_organization
+			show_position = no
+			modules = {
+				main_armament_slot = tank_small_cannon_2
+				turret_type_slot = tank_medium_three_man_tank_turret
+				suspension_type_slot = tank_bogie_suspension
+				armor_type_slot = tank_riveted_armor
+				engine_type_slot = tank_gasoline_engine
+				special_type_slot_1 = tank_radio_1
+				special_type_slot_2 = secondary_turret_hmg
+				special_type_slot_3 = secondary_turret_hmg
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 3
+				tank_nsb_armor_upgrade = 1
+			}
+			obsolete = yes
+			icon = "GFX_ENG_light_CCA_camo"
 		}
 
 		create_equipment_variant = {

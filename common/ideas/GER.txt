@@ -486,7 +486,7 @@ ideas = {
 
 			modifier = {
 				industry_repair_factor = 0.20
-				#AMSB_trainfix training_time_factor = -0.1
+				training_time_factor = -0.1
 				conscription = 0.005
 			}
 		}
@@ -526,7 +526,7 @@ ideas = {
 
 			modifier = {
 				industry_repair_factor = 0.20
-				#AMSB_trainfix training_time_factor = -0.1
+				training_time_factor = -0.1
 				conscription = 0.005
 				production_speed_industrial_complex_factor = 0.1
 				production_speed_infrastructure_factor = 0.1
@@ -842,7 +842,7 @@ ideas = {
 				experience_gain_army = 0.2
 				experience_gain_navy = 0.1
 				experience_gain_air = 0.2
-				#AMSB_trainfix training_time_factor = -0.15
+				training_time_factor = -0.15
 				weekly_manpower = 250
 			}
 		}
@@ -1089,7 +1089,7 @@ ideas = {
 			picture = generic_war_preparation
 
 			modifier = {
-				#AMSB_trainfix training_time_army_factor = -0.2
+				training_time_army_factor = -0.2
 				industrial_capacity_factory = 0.10
 			}
 		}
@@ -1126,11 +1126,11 @@ ideas = {
 
 			picture = generic_acquire_tanks
 
-			targeted_modifier = {
-				tag = SOV
-				breakthrough_bonus_against = 0.15
-				defense_bonus_against = 0.05
-			}
+			#targeted_modifier = {
+				#tag = SOV
+				#breakthrough_bonus_against = 0.15
+				#defense_bonus_against = 0.05
+			#}
 
 		}
 
@@ -2169,7 +2169,7 @@ ideas = {
 			 	army_core_attack_factor = 0.1
 			 	army_core_defence_factor = 0.05
 			 	army_defence_factor = 0.05
-			 	#AMSB_trainfix training_time_factor = -0.2
+			 	training_time_factor = -0.2
 			}
 		}
 
@@ -2237,6 +2237,8 @@ ideas = {
 			removal_cost = -1
 
 			modifier = {
+				air_intercept_efficiency = 0.1
+			 	air_superiority_efficiency = 0.1
 			 	air_night_penalty = -0.1
 			}
 		}
@@ -2615,7 +2617,7 @@ ideas = {
 			picture = FIN_german_threat
 
 			modifier = {
-				#AMSB_trainfix training_time_factor = -0.15
+				training_time_factor = -0.15
 				conscription = 0.005
 				war_support_factor = 0.1
 				weekly_casualties_war_support = 0.001
@@ -2787,7 +2789,6 @@ ideas = {
 			modifier = {
 			}
 
-			
 		}
 
 		GER_recieving_payments_for_protection_fake_idea = {
@@ -3197,7 +3198,7 @@ ideas = {
 			modifier = {
 				conscription = 0.005
 				army_org_factor = 0.05
-				#AMSB_trainfix training_time_factor = -0.1
+				training_time_factor = -0.1
 				experience_gain_army = 0.1
 			}
 		}
@@ -3219,7 +3220,7 @@ ideas = {
 			modifier = {
 				conscription = 0.01
 				army_org_factor = 0.05
-				#AMSB_trainfix training_time_factor = -0.1
+				training_time_factor = -0.1
 				experience_gain_army = 0.1
 			}
 		}
@@ -3241,7 +3242,7 @@ ideas = {
 			modifier = {
 				conscription = 0.005
 				army_org_factor = 0.1
-				#AMSB_trainfix training_time_factor = -0.1
+				training_time_factor = -0.1
 				mobilization_speed = 0.1
 				army_morale_factor = 0.05
 				max_command_power = 15
@@ -3266,7 +3267,7 @@ ideas = {
 			modifier = {
 				conscription = 0.01
 				army_org_factor = 0.1
-				#AMSB_trainfix training_time_factor = -0.1
+				training_time_factor = -0.1
 				mobilization_speed = 0.1
 				army_morale_factor = 0.05
 				max_command_power = 15
@@ -4154,6 +4155,10 @@ ideas = {
 				always = no
 			}
 
+			available = {
+				always = no
+			}
+
 			removal_cost = -1
 
 			modifier = { #REMINDER to always update these if the dynamic modifier is altered!
@@ -4169,6 +4174,10 @@ ideas = {
 				always = no
 			}
 
+			available = {
+				always = no
+			}
+
 			removal_cost = -1
 
 			modifier = { #REMINDER to always update these if the dynamic modifier is altered!
@@ -4181,6 +4190,10 @@ ideas = {
 			picture = GER_army 
 		
 			allowed = {
+				always = no
+			}
+
+			available = {
 				always = no
 			}
 
@@ -4200,10 +4213,15 @@ ideas = {
 				always = no
 			}
 
+			available = {
+				always = no
+			}
+
 			removal_cost = -1
 
 			modifier = { #REMINDER to always update these if the dynamic modifier is altered!
 				army_org_factor = 0.05
+				org_loss_when_moving = -0.1
 				planning_speed = 0.25
 				supply_consumption_factor = 0.15
 				unit_leader_as_advisor_cp_cost_factor = -0.15
@@ -4235,6 +4253,10 @@ ideas = {
 				always = no
 			}
 
+			available = {
+				always = no
+			}
+
 			removal_cost = -1
 
 			modifier = { #REMINDER to always update these if the dynamic modifier is altered!
@@ -4248,6 +4270,10 @@ ideas = {
 			picture = GER_autarky 
 		
 			allowed = {
+				always = no
+			}
+
+			available = {
 				always = no
 			}
 
@@ -5594,8 +5620,8 @@ ideas = {
 			}
 
 			modifier = {
-				production_speed_synthetic_refinery_factor = 0.15
-				production_speed_fuel_silo_factor = 0.15
+				production_speed_synthetic_refinery_factor = 0.1
+				production_speed_fuel_silo_factor = 0.1
 			}
 			
 			traits = { refinery_concern }
@@ -5977,6 +6003,33 @@ ideas = {
 
 	
 	hidden_ideas = {
+
+		# The AI needs help with their supply
+		# "We'll be home before christmas"
+		GER_barbarossa_ai = {
+			name = GER_barbarossa
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = fascism
+			}
+
+			removal_cost = -1
+
+			picture = generic_acquire_tanks
+
+			modifier = {
+				supply_consumption_factor = -0.15
+			}
+
+			targeted_modifier = {
+				tag = SOV
+				attack_bonus_against = 0.10
+				breakthrough_bonus_against = 0.15
+			}
+		}
 
 		fascism_drift_ARG = {
 

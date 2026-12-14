@@ -2,6 +2,29 @@ on_actions = {
 	on_startup = {
 		effect = {
 
+			# Nonsense
+
+			if = { 
+				limit = { 
+					has_game_rule = { 
+					rule = soviet_collectivized_economy 
+					option = on 
+					}	 
+				}
+				USA = { 
+					add_opinion_modifier = { 
+						target = SOV
+						modifier = zhm_opinion_modifier_temp_ally
+					}
+				}
+				SOV = { 
+					add_opinion_modifier = { 
+						target = USA
+						modifier = zhm_opinion_modifier_temp_ally
+					}
+				}
+			}
+
   			  ######      ######    ##      ##  ##########        ########    ##      ##  ##          ##########    ########  
   			  ######      ######    ##      ##  ##########        ########    ##      ##  ##          ##########    ########  
 			##          ##      ##  ####  ####  ##                ##      ##  ##      ##  ##          ##          ##          
@@ -26,107 +49,318 @@ on_actions = {
 					}
 				} 
 				USA = { # USA 2x Panzer Leaders, 1 Infantry Expert, & Patton Calvary Leader
-					USA_dwight_d_eisenhower = {
+					#USA_dwight_d_eisenhower = {
 						#add_attack = 2
 
-						add_trait = { trait = panzer_leader }
+						#if = { 
+						#	limit = { NOT = { has_trait = panzer_leader } }
+						#	add_trait = { trait = panzer_leader }
+						#}
+						#if = { 
+						#	limit = { NOT = { has_trait = pre_grind } }
+						#	add_trait = { trait = pre_grind }
+						#}
 						#add_unit_leader_trait = infantry_leader
-						add_trait = { trait = pre_grind }
-					}
+					#}
 					USA_george_s_patton = {
 						#add_planning = 1
 
-						add_trait = { trait = cavalry_leader }
-						add_trait = { trait = infantry_leader }
-						add_trait = { trait = pre_grind }
+						if = { 
+							limit = { NOT = { has_trait = cavalry_leader } }
+							add_trait = { trait = cavalry_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = infantry_leader } }
+							add_trait = { trait = infantry_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = pre_grind } }
+							add_trait = { trait = pre_grind }
+						}
 					}
 					USA_omar_bradley = {
 						#add_attack = 1
 						#add_defense = -1
 
-						add_trait = { trait = panzer_leader }
-						add_trait = { trait = cavalry_leader }
-						add_trait = { trait = infantry_leader }
-						add_trait = { trait = pre_grind }
+						if = { 
+							limit = { NOT = { has_trait = panzer_leader } }
+							add_trait = { trait = panzer_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = cavalry_leader } }
+							add_trait = { trait = cavalry_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = infantry_leader } }
+							add_trait = { trait = infantry_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = pre_grind } }
+							add_trait = { trait = pre_grind }
+						}
 					}
 					USA_courtney_hodges = {
 						add_skill_level = 1
 						add_planning = 1
 
-						add_trait = { trait = cavalry_leader }
-						add_trait = { trait = infantry_leader }
-						add_trait = { trait = pre_grind }
+						if = { 
+							limit = { NOT = { has_trait = cavalry_leader } }
+							add_trait = { trait = cavalry_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = infantry_leader } }
+							add_trait = { trait = infantry_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = pre_grind } }
+							add_trait = { trait = pre_grind }
+						}
 					}
 					USA_mark_clark = { 
-						add_skill_level = 1
-						add_defense = -1
-						add_attack = -1
+						add_skill_level = 1 # 
+						#add_defense = -1
+						#add_attack = -1
+						add_planning = -3 # have to remove pips since adding skill adds pips
 
-						add_trait = { trait = panzer_leader }
-						add_trait = { trait = cavalry_leader }
-						add_trait = { trait = infantry_leader }
-						add_trait = { trait = pre_grind }
+						if = { 
+							limit = { NOT = { has_trait = panzer_leader } }
+							add_trait = { trait = panzer_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = cavalry_leader } }
+							add_trait = { trait = cavalry_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = infantry_leader } }
+							add_trait = { trait = infantry_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = pre_grind } }
+							add_trait = { trait = pre_grind }
+						}
 					}
 				}
 				FRA = { # FRENCH GENS
-					FRA_jean_de_lattre_de_tassigny = {
+					FRA_jean_de_lattre_de_tassigny = { # FIELD MARSHAL
 						#add_skill_level = 1
 						#add_attack = -2
 						#add_planning = -2
 
-						add_trait = { trait = panzer_leader }
+						promote_leader = yes
+						
+						if = { 
+							limit = { NOT = { has_trait = panzer_leader } }
+							add_trait = { trait = panzer_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = ranger } }
+							add_trait = { trait = ranger }
+						}
 					}
-					FRA_alphonse_juin = { 
+					#FRA_alphonse_juin = { 
 						#add_skill_level = 1
 						#add_attack = -1
 						#add_planning = -2
-					}
+					#}
 				}
 				ENG = {
-					ENG_bernard_montgomery = { 
-						add_trait = { trait = infantry_leader } 
-						add_trait = { trait = panzer_leader }
-						add_trait = { trait = pre_grind }
-					}
+					#ENG_bernard_montgomery = { 
+						#if = { 
+						#	limit = { NOT = { has_trait = infantry_leader } }
+						#	add_trait = { trait = infantry_leader }
+						#} 
+						#if = { 
+						#	limit = { NOT = { has_trait = panzer_leader } }
+						#	add_trait = { trait = panzer_leader }
+						#}
+						#if = { 
+						#	limit = { NOT = { has_trait = pre_grind } }
+						#	add_trait = { trait = pre_grind }
+						#}
+					#}
 					ENG_jock_campbell = {
 						#add_skill_level = 1
 						#add_attack = 1
 
-						add_trait = { trait = infantry_leader } 
-						add_trait = { trait = panzer_leader }
-						add_trait = { trait = cavalry_leader }
-						add_trait = { trait = pre_grind }
+						if = { 
+							limit = { NOT = { has_trait = infantry_leader } }
+							add_trait = { trait = infantry_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = panzer_leader } }
+							add_trait = { trait = panzer_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = cavalry_leader } }
+							add_trait = { trait = cavalry_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = pre_grind } }
+							add_trait = { trait = pre_grind }
+						}
 					}
 					ENG_claude_auchinleck = {
 						#add_attack = 2
 						#add_defense = -2
 
-						add_trait = { trait = infantry_leader } 
-						add_trait = { trait = panzer_leader }
-						add_trait = { trait = cavalry_leader }
-						add_trait = { trait = pre_grind }
+						if = { 
+							limit = { NOT = { has_trait = infantry_leader } }
+							add_trait = { trait = infantry_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = panzer_leader } }
+							add_trait = { trait = panzer_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = cavalry_leader } }
+							add_trait = { trait = cavalry_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = pre_grind } }
+							add_trait = { trait = pre_grind }
+						}
 					}
 					ENG_harold_alexander = {
 						#add_attack = 1
 						
-						add_trait = { trait = infantry_leader } 
-						add_trait = { trait = panzer_leader }
-						add_trait = { trait = cavalry_leader }
-						add_trait = { trait = pre_grind }
+						if = { 
+							limit = { NOT = { has_trait = infantry_leader } }
+							add_trait = { trait = infantry_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = panzer_leader } }
+							add_trait = { trait = panzer_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = cavalry_leader } }
+							add_trait = { trait = cavalry_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = pre_grind } }
+							add_trait = { trait = pre_grind }
+						}
 					}
 					ENG_alan_cunningham = { 
 						add_skill_level = 1
 						add_defense = 3
 						add_attack = -1
 
-						add_trait = { trait = infantry_leader } 
-						add_trait = { trait = panzer_leader }
-						add_trait = { trait = cavalry_leader }
-						add_trait = { trait = pre_grind }
+						if = { 
+							limit = { NOT = { has_trait = infantry_leader } }
+							add_trait = { trait = infantry_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = panzer_leader } }
+							add_trait = { trait = panzer_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = cavalry_leader } }
+							add_trait = { trait = cavalry_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = pre_grind } }
+							add_trait = { trait = pre_grind }
+						}
+					}
+				}
+				CAN = {
+
+					CAN_charles_foulkes = { 
+						if = { 
+							limit = { NOT = { has_trait = infantry_leader } }
+							add_trait = { trait = infantry_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = panzer_leader } }
+							add_trait = { trait = panzer_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = organizer } }
+							add_trait = { trait = organizer }
+						}
+						if = { 
+							limit = { NOT = { has_trait = pre_grind } }
+							add_trait = { trait = pre_grind }
+						}
+					}
+					
+					CAN_bert_hoffmeister = {
+						if = { 
+							limit = { NOT = { has_trait = panzer_leader } }
+							add_trait = { trait = panzer_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = cavalry_leader } }
+							add_trait = { trait = cavalry_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = pre_grind } }
+							add_trait = { trait = pre_grind }
+						}
+					}
+
+					CAN_thomas_victor_anderson = {
+						if = { 
+							limit = { NOT = { has_trait = panzer_leader } }
+							add_trait = { trait = panzer_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = cavalry_leader } }
+							add_trait = { trait = cavalry_leader }
+						}
+						if = { 
+							limit = { NOT = { has_trait = pre_grind } }
+							add_trait = { trait = pre_grind }
+						}
 					}
 				}
 			}
-					
+
+			if = { 
+				limit = { 
+					has_game_rule = { 
+						rule = allies_ac_rule
+						option = uk_ac
+					}
+				}
+				ENG = { 
+					if = {
+						limit = { NOT = { has_idea = uk_ac_idea_2 } }
+						add_ideas = uk_ac_idea_2
+					}
+				}
+			}
+
+			if = { 
+				limit = { 
+					has_game_rule = { 
+						rule = allies_ac_rule
+						option = canada_ac
+					}
+				}
+				CAN = { 
+					if = {
+						limit = { NOT = { has_idea = default_ac_idea } }
+						add_ideas = default_ac_idea
+					}
+				}
+			}
+
+			if = { 
+				limit = { 
+					has_game_rule = { 
+						rule = allies_ac_rule
+						option = brazil_ac
+					}
+				}
+				BRA = { 
+					if = {
+						limit = { NOT = { has_idea = default_ac_idea } }
+						add_ideas = default_ac_idea
+					}
+				}
+			}
+
 			if = { 
 				limit = { 
 					has_game_rule = { 
@@ -153,6 +387,27 @@ on_actions = {
 					}
 				}
 			}		
+
+			if = { # If spain is ai & spain sim is on
+				limit = {
+					AND = { 
+						NOT = { 
+							has_game_rule = {
+								rule = spanish_production
+								option = off
+							}
+						}
+						has_game_rule = { 
+							rule = axis_fuel_spirit
+							option = on
+						}
+					}
+				}
+				BUL = { 
+					add_ideas = italian_fuel
+				}
+			}
+
 
 			if = { 
 				limit = { 
@@ -203,6 +458,24 @@ on_actions = {
 				}
 			}
 
+			if = { 
+				limit = {
+					NOT = { 
+						has_game_rule = { 
+							rule = spanish_production
+							option = off
+						}
+					}
+				}
+				JAP = { 
+					add_equipment_to_stockpile = {
+               		type = convoy_1
+                	amount = 500
+					producer = JAP
+          	  		}
+				}
+			}
+			
 		##########  ##      ##  ##      ##        ##########    ######      ######    ##      ##    ######    ##      ##  ##      ##  
 		##########  ##      ##  ##      ##        ##########    ######      ######    ##      ##    ######    ##      ##  ##      ##  
       		  ##    ##      ##  ####  ####        ##          ##          ##      ##  ####    ##  ##      ##  ####  ####    ##  ##    
@@ -212,8 +485,85 @@ on_actions = {
   		  ##        ##      ##  ##      ##        ##          ##          ##      ##  ##    ####  ##      ##  ##      ##      ##      
   		  ##        ##      ##  ##      ##        ##          ##          ##      ##  ##    ####  ##      ##  ##      ##      ##      
 		##########  ##      ##  ##      ##        ##########    ######      ######    ##      ##    ######    ##      ##      ##      
-		##########  ##      ##  ##      ##        ##########    ######      ######    ##      ##    ######    ##      ##      ##      
+		##########  ##      ##  ##      ##        ##########    ######      ######    ##      ##    ######    ##      ##      ##   
 
+		SWE = {
+			if = { limit = { ENG = { exists = yes } } diplomatic_relation = { country = ENG relation = embargo active = yes } }
+			if = { limit = { FRA = { exists = yes } } diplomatic_relation = { country = FRA relation = embargo active = yes } }
+			if = { limit = { CAN = { exists = yes } } diplomatic_relation = { country = CAN relation = embargo active = yes } }
+			if = { limit = { BRA = { exists = yes } } diplomatic_relation = { country = BRA relation = embargo active = yes } }
+			if = { limit = { MEX = { exists = yes } } diplomatic_relation = { country = MEX relation = embargo active = yes } }
+			if = { limit = { NZL = { exists = yes } } diplomatic_relation = { country = NZL relation = embargo active = yes } }
+			if = { limit = { USA = { exists = yes } } diplomatic_relation = { country = USA relation = embargo active = yes } }
+			if = { limit = { RAJ = { exists = yes } } diplomatic_relation = { country = RAJ relation = embargo active = yes } }
+			if = { limit = { SAF = { exists = yes } } diplomatic_relation = { country = SAF relation = embargo active = yes } }
+			if = { limit = { IRE = { exists = yes } } diplomatic_relation = { country = IRE relation = embargo active = yes } }
+			if = { limit = { SOV = { exists = yes } } diplomatic_relation = { country = SOV relation = embargo active = yes } }
+			if = { limit = { NOR = { exists = yes } } diplomatic_relation = { country = NOR relation = embargo active = yes } }
+			if = { limit = { HOL = { exists = yes } } diplomatic_relation = { country = HOL relation = embargo active = yes } }
+			if = { limit = { BEL = { exists = yes } } diplomatic_relation = { country = BEL relation = embargo active = yes } }
+			if = { limit = { LUX = { exists = yes } } diplomatic_relation = { country = LUX relation = embargo active = yes } }
+			if = { limit = { POL = { exists = yes } } diplomatic_relation = { country = POL relation = embargo active = yes } }
+			if = { limit = { DEN = { exists = yes } } diplomatic_relation = { country = DEN relation = embargo active = yes } }
+			if = { limit = { ARG = { exists = yes } } diplomatic_relation = { country = ARG relation = embargo active = yes } }
+		}
+
+		TUR = {
+			if = { limit = { ENG = { exists = yes } } diplomatic_relation = { country = ENG relation = embargo active = yes } }
+			if = { limit = { FRA = { exists = yes } } diplomatic_relation = { country = FRA relation = embargo active = yes } }
+			if = { limit = { CAN = { exists = yes } } diplomatic_relation = { country = CAN relation = embargo active = yes } }
+			if = { limit = { BRA = { exists = yes } } diplomatic_relation = { country = BRA relation = embargo active = yes } }
+			if = { limit = { MEX = { exists = yes } } diplomatic_relation = { country = MEX relation = embargo active = yes } }
+			if = { limit = { NZL = { exists = yes } } diplomatic_relation = { country = NZL relation = embargo active = yes } }
+			if = { limit = { USA = { exists = yes } } diplomatic_relation = { country = USA relation = embargo active = yes } }
+			if = { limit = { RAJ = { exists = yes } } diplomatic_relation = { country = RAJ relation = embargo active = yes } }
+			if = { limit = { SAF = { exists = yes } } diplomatic_relation = { country = SAF relation = embargo active = yes } }
+			if = { limit = { IRE = { exists = yes } } diplomatic_relation = { country = IRE relation = embargo active = yes } }
+			#if = { limit = { SOV = { exists = yes } } diplomatic_relation = { country = SOV relation = embargo active = yes } }
+			if = { limit = { NOR = { exists = yes } } diplomatic_relation = { country = NOR relation = embargo active = yes } }
+			if = { limit = { HOL = { exists = yes } } diplomatic_relation = { country = HOL relation = embargo active = yes } }
+			if = { limit = { BEL = { exists = yes } } diplomatic_relation = { country = BEL relation = embargo active = yes } }
+			if = { limit = { LUX = { exists = yes } } diplomatic_relation = { country = LUX relation = embargo active = yes } }
+			if = { limit = { POL = { exists = yes } } diplomatic_relation = { country = POL relation = embargo active = yes } }
+			if = { limit = { DEN = { exists = yes } } diplomatic_relation = { country = DEN relation = embargo active = yes } }
+			if = { limit = { ARG = { exists = yes } } diplomatic_relation = { country = ARG relation = embargo active = yes } }
+		}
+
+		SPR = {
+			if = { limit = { ENG = { exists = yes } } diplomatic_relation = { country = ENG relation = embargo active = yes } }
+			if = { limit = { FRA = { exists = yes } } diplomatic_relation = { country = FRA relation = embargo active = yes } }
+			if = { limit = { CAN = { exists = yes } } diplomatic_relation = { country = CAN relation = embargo active = yes } }
+			if = { limit = { BRA = { exists = yes } } diplomatic_relation = { country = BRA relation = embargo active = yes } }
+			if = { limit = { MEX = { exists = yes } } diplomatic_relation = { country = MEX relation = embargo active = yes } }
+			if = { limit = { NZL = { exists = yes } } diplomatic_relation = { country = NZL relation = embargo active = yes } }
+			if = { limit = { USA = { exists = yes } } diplomatic_relation = { country = USA relation = embargo active = yes } }
+			if = { limit = { RAJ = { exists = yes } } diplomatic_relation = { country = RAJ relation = embargo active = yes } }
+			if = { limit = { SAF = { exists = yes } } diplomatic_relation = { country = SAF relation = embargo active = yes } }
+			if = { limit = { IRE = { exists = yes } } diplomatic_relation = { country = IRE relation = embargo active = yes } }
+			#if = { limit = { SOV = { exists = yes } } diplomatic_relation = { country = SOV relation = embargo active = yes } }
+			if = { limit = { NOR = { exists = yes } } diplomatic_relation = { country = NOR relation = embargo active = yes } }
+			if = { limit = { HOL = { exists = yes } } diplomatic_relation = { country = HOL relation = embargo active = yes } }
+			if = { limit = { BEL = { exists = yes } } diplomatic_relation = { country = BEL relation = embargo active = yes } }
+			if = { limit = { LUX = { exists = yes } } diplomatic_relation = { country = LUX relation = embargo active = yes } }
+			if = { limit = { POL = { exists = yes } } diplomatic_relation = { country = POL relation = embargo active = yes } }
+			if = { limit = { DEN = { exists = yes } } diplomatic_relation = { country = DEN relation = embargo active = yes } }
+			if = { limit = { ARG = { exists = yes } } diplomatic_relation = { country = ARG relation = embargo active = yes } }
+		}
+
+			FRA = { 
+				add_tech_bonus = {
+					name = "AT3 Rush"
+					bonus = 0.75
+					technology = antitank5
+				}
+			}
+			ENG = { 
+				add_equipment_to_stockpile = {
+               		type = convoy_1
+                	amount = 1500
+					producer = ENG
+          	  	}
+			}
 			SOV = { 
 				country_event = {
 					id = lar_spain.53 # Spanish Gold
@@ -284,9 +634,8 @@ on_actions = {
 			}
 			if = { # IRAQ SLOTS REMOVED IF THERES NO PLAYER ON IT
 				limit = { 
-					has_game_rule = { 
-						rule = playable_iraq
-						option = no
+					IRQ = { 
+						is_ai = yes
 					}
 				}
 				every_state = { 
@@ -309,6 +658,17 @@ on_actions = {
 			}
 			695 = { 
 				set_compliance = 100
+			}
+
+			276 = { # Some Canadian Oil and Aluminium Spawned in day 1
+				add_resource = { 
+					type = oil
+					amount = 35
+				}
+				add_resource = { 
+					type = aluminium
+					amount = 21
+				}
 			}
 
 			AST = { # Manpower to Australia to defend Africa!

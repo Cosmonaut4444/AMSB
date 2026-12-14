@@ -1230,7 +1230,7 @@ country_event = {
 
 		custom_effect_tooltip = generic_skip_one_line_tt
 
-		add_ideas = MEN_true_mongol_state
+		#ZHM-REVIEW idea not defined: add_ideas = MEN_true_mongol_state
 
 	}
 }
@@ -1559,28 +1559,12 @@ country_event = {
 					set_state_flag = MEN_occupied_state_suiyuan_campaign
 				}
 			}
-			IF = { 
+			
 
-			}
-			ELSE_IF = { 
-
-			}
-			ELSE_IF = { 
-
-			}
-
-			ROOT = { 
-
-			}
-			every_country = { 
-
-			}
+			
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			IF = { 
-
-			}
 		}
 	}
 	
@@ -1589,28 +1573,10 @@ country_event = {
 		name = SEA_japan_foreign_policy.29.a
 
 		effect_tooltip = {
-			IF = { 
-
-			}
-			ELSE_IF = { 
-
-			}
-			ELSE_IF = { 
-
-			}
-
-			ROOT = { 
-
-			}
-			every_country = { 
-
-			}
+			
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
-			IF = { 
-
-			}
 		}		
 
 	}
@@ -2534,25 +2500,16 @@ country_event = { #FROM accepts tighter federation
 	option = { #great!
 		name = SEA_japan_foreign_policy.51.a
 
-		# AMSB: flag ALL of FROM's core states BEFORE annex (annex_country frees a dynamic FROM, so
-		# the old post-annex is_core_of = FROM read freed memory). The reward below still applies to
-		# every flagged state ROOT controls after the annex - the same set as the original script.
-		FROM = {
-			every_core_state = { set_state_flag = sea_jap_annex_mark }
-		}
 		annex_country = {
 			target = FROM
 			transfer_troops = yes
-		}
+		}	
 		every_controlled_state = {
-			limit = { has_state_flag = sea_jap_annex_mark }
+			limit = {
+				is_core_of = FROM
+			}
 			add_compliance = 25
 			add_extra_state_shared_building_slots = 1
-			clr_state_flag = sea_jap_annex_mark
-		}
-		every_state = {
-			limit = { has_state_flag = sea_jap_annex_mark }
-			clr_state_flag = sea_jap_annex_mark
 		}
 	}
 }
@@ -2994,20 +2951,16 @@ country_event = {
 	option = { 
 		name = SEA_japan_foreign_policy.64.a
 		
-		# AMSB: mark FROM's core states BEFORE annex. The old post-annex every_state{ is_core_of=FROM }
-		# dereferenced the freed FROM country object = use-after-free CTD.
-		every_state = {
-			limit = { is_core_of = FROM }
-			set_state_flag = sea_jap_annex_mark
-		}
 		annex_country = {
 			target = FROM
 			transfer_troops = yes
-		}
+		}	
+			
 		every_state = {
-			limit = { has_state_flag = sea_jap_annex_mark }
+			limit = {
+				is_core_of = FROM
+			}
 			add_core_of = ROOT
-			clr_state_flag = sea_jap_annex_mark
 		}
 
 	}
@@ -4603,25 +4556,16 @@ country_event = { #FROM accepts tighter federation
 	option = { #great!
 		name = SEA_japan_foreign_policy.77.a
 
-		# AMSB: flag ALL of FROM's core states BEFORE annex (annex_country frees a dynamic FROM, so
-		# the old post-annex is_core_of = FROM read freed memory). The reward below still applies to
-		# every flagged state ROOT controls after the annex - the same set as the original script.
-		FROM = {
-			every_core_state = { set_state_flag = sea_jap_annex_mark }
-		}
 		annex_country = {
 			target = FROM
 			transfer_troops = yes
-		}
+		}	
 		every_controlled_state = {
-			limit = { has_state_flag = sea_jap_annex_mark }
+			limit = {
+				is_core_of = FROM
+			}
 			add_compliance = 25
 			add_extra_state_shared_building_slots = 1
-			clr_state_flag = sea_jap_annex_mark
-		}
-		every_state = {
-			limit = { has_state_flag = sea_jap_annex_mark }
-			clr_state_flag = sea_jap_annex_mark
 		}
 	}
 }
@@ -4967,25 +4911,16 @@ country_event = {
 	option = { 
 		name = SEA_japan_foreign_policy.88.a
 		
-		# AMSB: flag ALL of FROM's core states BEFORE annex (annex_country frees a dynamic FROM, so
-		# the old post-annex is_core_of = FROM read freed memory). The reward below still applies to
-		# every flagged state ROOT controls after the annex - the same set as the original script.
-		FROM = {
-			every_core_state = { set_state_flag = sea_jap_annex_mark }
-		}
 		annex_country = {
 			target = FROM
 			transfer_troops = yes
-		}
+		}	
 		every_controlled_state = {
-			limit = { has_state_flag = sea_jap_annex_mark }
+			limit = {
+				is_core_of = FROM
+			}
 			add_compliance = 25
 			add_extra_state_shared_building_slots = 1
-			clr_state_flag = sea_jap_annex_mark
-		}
-		every_state = {
-			limit = { has_state_flag = sea_jap_annex_mark }
-			clr_state_flag = sea_jap_annex_mark
 		}
 		
 	}
@@ -6132,8 +6067,10 @@ country_event = { #FROM accepts tighter federation
 	option = { #great!
 		name = SEA_japan_foreign_policy.110.a
 
-		# AMSB: mark FROM's relevant core states BEFORE annex. The old FROM={ every_core_state ... }
-		# ran AFTER annex_country freed the FROM country object = use-after-free CTD.
+		annex_country = {
+			target = FROM
+			transfer_troops = yes
+		}	
 		FROM = {
 			every_core_state = {
 				limit = {
@@ -6143,17 +6080,8 @@ country_event = { #FROM accepts tighter federation
 						is_on_continent = middle_east 
 					}
 				}
-				set_state_flag = sea_jap_annex_mark
+				add_core_of = ROOT
 			}
-		}
-		annex_country = {
-			target = FROM
-			transfer_troops = yes
-		}
-		every_state = {
-			limit = { has_state_flag = sea_jap_annex_mark }
-			add_core_of = ROOT
-			clr_state_flag = sea_jap_annex_mark
 		}
 
 	}

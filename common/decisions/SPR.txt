@@ -4493,7 +4493,15 @@ SPR_opposition_civil_war_preparations = {
 				add_to_variable = { var = spa_civil_war_divisions_counter_var value = 5 }
 			}
 			set_country_flag = SPA_negotiate_carlist_support_flag
-			hidden_effect = { activate_mission = SPA_the_army_of_africa_mission }
+			if = {
+				limit = {
+					owns_state = 290
+				}
+				hidden_effect = { activate_mission = SPA_the_army_of_africa_mission }
+			}
+			else = {
+				hidden_effect = { activate_mission = SPA_secure_the_northern_garrisons_mission }
+			}
 		}
 	}
 
@@ -14245,6 +14253,7 @@ political_actions = {
 		}
 
 		complete_effect = {
+			set_country_flag = SPA_save_the_alcazar_completed
 			add_war_support = 0.1
 			add_stability = 0.1
 			add_political_power = 100
@@ -17052,7 +17061,7 @@ SPR_the_seeds_of_revolution = {
 		days_remove = 60
 
 		modifier = {
-			political_power_gain = -1
+			political_power_gain = -0.5
 		}
 
 		visible = {
@@ -17153,7 +17162,7 @@ SPR_the_seeds_of_revolution = {
 		days_remove = 90
 
 		modifier = {
-			political_power_gain = -1
+			political_power_gain = -0.5
 		}
 
 		visible = {

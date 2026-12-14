@@ -5442,7 +5442,25 @@ initial_show_position = {
 			add_state_claim = 1022	#Interior Borneo (inaccesible, cored by coring decisions of neighboring states instead)
 			add_state_claim = 738	#Aru Islands
 			add_state_claim = 721	#Portuguese Timor
-			add_state_claim = 667 #Lesser Sunda Islands
+			add_state_claim = 1047	#Bangka-Belitung
+			add_state_claim = 1048	#Padang
+			add_state_claim = 1049	#Medan and Riouw
+			add_state_claim = 1050	#Ajteh
+			add_state_claim = 1051	#East Java
+			add_state_claim = 1052	#Bali
+			add_state_claim = 1053	#East Nusa Tenggara
+			add_state_claim = 1054	#Dutch Timor
+			add_state_claim = 1055	#Eastern Kalimantan
+			add_state_claim = 1056	#Manado
+			add_state_claim = 1057	#Dutch Southern New Guinea
+			add_state_claim = 1058	#Batavia
+			add_state_claim = 1059	#Limbang
+			add_state_claim = 1060	#Johor
+			add_state_claim = 1061	#Perlis Kedah
+			add_state_claim = 1062	#Kelantan
+			add_state_claim = 1063	#Pahang
+			add_state_claim = 1064	#Perak
+			add_state_claim = 1065	#Penang
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
@@ -5478,6 +5496,10 @@ initial_show_position = {
 			add_state_claim = 635 #New Caladonia
 			add_state_claim = 636 #Fiji
 			add_state_claim = 726 #Samoa
+			add_state_claim = 1072 #American Samoa
+			add_state_claim = 1079 #Auckland
+			add_state_claim = 1080 #Marlborough
+			add_state_claim = 1081 #Otago
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 		}
@@ -5738,7 +5760,7 @@ initial_show_position = {
 		completion_reward = {
 			custom_effect_tooltip = PHI_philippine_army_dynamic_modifier_tt
 			
-			add_ideas = BEL_volunteer_effort1_ns	
+			#ZHM-REVIEW idea not defined: add_ideas = BEL_volunteer_effort1_ns	
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
@@ -6245,8 +6267,8 @@ initial_show_position = {
 
 		available = {
 			is_subject = no
-			any_country = {
-				original_tag = SOV
+			any_country_with_original_tag = {
+				original_tag_to_check = SOV
 				has_government = communism
 				is_faction_leader = yes
 			}
@@ -6857,7 +6879,7 @@ focus = {
 	
 		completion_reward = {
 			custom_effect_tooltip = PHI_philippine_army_dynamic_modifier_tt
-			#add_to_variable = { PHI_philippine_army_training_time_factor = -0.10 tooltip = training_time_factor_tt }
+			add_to_variable = { PHI_philippine_army_training_time_factor = -0.10 tooltip = training_time_factor_tt }
 			add_to_variable = { PHI_philippine_army_heat_attrition_factor = -0.10 tooltip = heat_attrition_factor_tt }
 
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -6920,7 +6942,7 @@ focus = {
 	
 		completion_reward = {
 			custom_effect_tooltip = PHI_philippine_army_dynamic_modifier_tt
-			#add_to_variable = { PHI_philippine_army_training_time_factor = -0.10 tooltip = training_time_factor_tt }
+			add_to_variable = { PHI_philippine_army_training_time_factor = -0.10 tooltip = training_time_factor_tt }
 			add_to_variable = { PHI_philippine_army_conscription_factor = 0.30 tooltip = conscription_factor_tt }
 			add_to_variable = { PHI_philippine_army_industrial_capacity_factory = 0.1 tooltip = industrial_capacity_factory_tt }
 		}
@@ -7021,7 +7043,7 @@ focus = {
 		completion_reward = {
 			custom_effect_tooltip = PHI_philippine_army_dynamic_modifier_tt
 			add_to_variable = { PHI_philippine_army_industrial_capacity_factory = 0.10 tooltip = industrial_capacity_factory_tt }
-			#add_to_variable = { PHI_philippine_army_training_time_factor = -0.10 tooltip = training_time_factor_tt }
+			add_to_variable = { PHI_philippine_army_training_time_factor = -0.10 tooltip = training_time_factor_tt }
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 	}
@@ -7055,7 +7077,7 @@ focus = {
 		completion_reward = {
 			custom_effect_tooltip = PHI_philippine_army_dynamic_modifier_tt
 			add_to_variable = { PHI_philippine_army_experience_gain_army_factor = 0.40 tooltip = experience_gain_army_factor_tt }
-			#add_to_variable = { PHI_philippine_army_training_time_factor = -0.10 tooltip = training_time_factor_tt }
+			add_to_variable = { PHI_philippine_army_training_time_factor = -0.10 tooltip = training_time_factor_tt }
 			add_to_variable = { PHI_philippine_army_conscription_factor = 0.25 tooltip = conscription_factor_tt }
 			add_to_variable = { PHI_philippine_army_command_power_gain_mult = 0.1 tooltip = command_power_gain_mult_tt }
 		}
