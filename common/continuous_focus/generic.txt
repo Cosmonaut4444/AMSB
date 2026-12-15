@@ -113,6 +113,7 @@ continuous_focus_palette = {
 		icon = GFX_goal_continuous_reduce_training_time
 		
 		available = {
+			always = no # AMSB_trainfix: its only modifier (-25% training time) is removed, so the focus is disabled
 		}
 		
 		modifier = {
@@ -120,7 +121,7 @@ continuous_focus_palette = {
 		}
 		
 		ai_will_do = {
-			factor = 1
+			factor = 0 # AMSB_trainfix: was 1
 			modifier = {
 				factor = 0.25		
 				is_government_in_exile = yes  

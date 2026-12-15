@@ -591,6 +591,8 @@ st_country_powers = {
 					if = { limit = { ROOT = { check_variable = { Root.selected_cheat = 30 } } } naval_bonus_2y = yes }
 					if = { limit = { ROOT = { check_variable = { Root.selected_cheat = 31 } } } add_equipment_to_stockpile = { type = convoy_1 amount = 100 } }
 					if = { limit = { ROOT = { check_variable = { Root.selected_cheat = 32 } } } add_fuel = 50000 }
+					if = { limit = { ROOT = { check_variable = { Root.selected_cheat = 33 } } } add_mastery = { amount = 50 } }	# ZHM host tool cheat 33
+					if = { limit = { ROOT = { check_variable = { Root.selected_cheat = 34 } } } add_timed_idea = { idea = hosttool_efficency days = 15 } }	# old DerVersus efficiency cheat
 				}	
 				# notify only when a grant actually went out
 				GER={
@@ -1371,6 +1373,8 @@ st_country_powers = {
 		cheat30_click = { set_variable = { Root.selected_cheat = 30 } ROOT = { clr_country_flag = cheating } }
 		cheat31_click = { set_variable = { Root.selected_cheat = 31 } ROOT = { clr_country_flag = cheating } }
 		cheat32_click = { set_variable = { Root.selected_cheat = 32 } ROOT = { clr_country_flag = cheating } }
+		cheat33_click = { set_variable = { Root.selected_cheat = 33 } ROOT = { clr_country_flag = cheating } }
+		cheat34_click = { set_variable = { Root.selected_cheat = 34 } ROOT = { clr_country_flag = cheating } }
 		}
 		properties = {
 			toogle_mark = { frame = mark_status }
@@ -1451,6 +1455,10 @@ st_country_powers = {
 		cheat31_text_visible = { ROOT = { has_country_flag = cheating } }
 		cheat32_visible = { ROOT = { has_country_flag = cheating } }
 		cheat32_text_visible = { ROOT = { has_country_flag = cheating } }
+		cheat33_visible = { ROOT = { has_country_flag = cheating } }
+		cheat33_text_visible = { ROOT = { has_country_flag = cheating } }
+		cheat34_visible = { ROOT = { has_country_flag = cheating } }
+		cheat34_text_visible = { ROOT = { has_country_flag = cheating } }
 		pause_blocker_option_visible = { }
 		pause_blocker_option_text_visible = { }
 		pause_blocker_unblock_country_visible = {

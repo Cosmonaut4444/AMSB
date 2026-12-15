@@ -1,4 +1,4 @@
--- AMSB defines, loaded after ZHM's hmm_defines.lua / horst_graphic_defines.lua (alphabetical), so these win.
+-- AMSB defines. The file name must sort after ZHM's hmm_defines.lua and horst_graphic_defines.lua (files load alphabetically), so these values win.
 -- Owner-approved set for the ZHM 1.20.2 rebase (2026-12-15). Vanilla 1.20.2 / ZHM values in comments.
 
 -- Coal/energy made a non-factor

@@ -1,0 +1,4 @@
+﻿l_english:
+ # AMSB overrides of vanilla keys (replace folder so they win)
+ # Cohesion First: the +10% training time penalty is removed by the training fix (common/national_focus/soviet.txt)
+ SOV_cohesion_first_ns_tt:0 "$SOV_modify_the_red_army_ns_intro$ \nDivision Organization: §G+5.0%§! \n\n"

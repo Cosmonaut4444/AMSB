@@ -300,6 +300,18 @@ defined_text = { # global
 		}
 		localization_key = CHEAT32
 	}
+	text = {
+		trigger = {
+			check_variable = { Root.selected_cheat = 33 }
+		}
+		localization_key = CHEAT33
+	}
+	text = {
+		trigger = {
+			check_variable = { Root.selected_cheat = 34 }
+		}
+		localization_key = CHEAT34
+	}
 
 }
 defined_text = { # Country

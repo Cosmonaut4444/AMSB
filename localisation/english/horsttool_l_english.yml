@@ -139,6 +139,8 @@
  CHEAT30:0 "Naval - 2y ahead"
  CHEAT31:0 "Add 100 Convoys"
  CHEAT32:0 "Add 50k Fuel"
+ CHEAT33:0 "Add 50 Mastery"
+ CHEAT34:0 "Max Production Efficiency (15 days)"
 
  PAUSE_SELECT:0 "Pause Settings"
  PAUSE1:0 "Everyone"
