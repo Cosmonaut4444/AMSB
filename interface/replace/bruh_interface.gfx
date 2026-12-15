@@ -40,12 +40,7 @@ spriteTypes = {
 		legacy_lazy_load = no
 		noOfFrames = 13
 	}
-	spriteType = {
-		name = "GFX_SOV_propaganda_strip"
-		texturefile = "gfx/interface/propaganda/propaganda_bg.dds"
-		legacy_lazy_load = no
-		noOfFrames = 26
-	}
+	# GFX_SOV_propaganda_strip: vanilla interface/propaganda.gfx supplies the real Soviet poster strip (no override).
 	
 	spriteType = {
 		name = "GFX_GER_propaganda_bg"

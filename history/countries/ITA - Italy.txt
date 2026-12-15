@@ -1733,3 +1733,5 @@ if = {
 		}
 	}
 }
+
+set_technology = { marines = 1 paratroopers = 1 tech_mountaineers = 1 rangers_tech = 1 } # AMSB: first special forces techs for every playable nation

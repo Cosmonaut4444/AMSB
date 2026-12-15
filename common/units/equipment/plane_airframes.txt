@@ -5,6 +5,14 @@ equipments = {
 		year = 1933
 
 		can_be_produced = {
+			OR = {
+				original_tag = GER
+				original_tag = ITA
+				original_tag = JAP
+				original_tag = SOV
+				original_tag = USA
+				original_tag = ENG
+			}
 			if = {
 				limit = {
 					has_dlc = "Arms Against Tyranny"
@@ -805,6 +813,14 @@ equipments = {
 		year = 1933
 
 		can_be_produced = {
+			OR = {
+				original_tag = GER
+				original_tag = ITA
+				original_tag = JAP
+				original_tag = SOV
+				original_tag = USA
+				original_tag = ENG
+			}
 			if = {
 				limit = {
 					has_dlc = "Arms Against Tyranny"
@@ -1435,6 +1451,14 @@ equipments = {
 		year = 1933
 
 		can_be_produced = {
+			OR = {
+				original_tag = GER
+				original_tag = ITA
+				original_tag = JAP
+				original_tag = SOV
+				original_tag = USA
+				original_tag = ENG
+			}
 			if = {
 				limit = {
 					has_dlc = "Arms Against Tyranny"
@@ -1460,7 +1484,6 @@ equipments = {
 			tactical_bomber
 			heavy_fighter
 			scout_plane
-			naval_bomber ### ADDED
 		}
 		allow_mission_type = training
 		group_by = archetype
@@ -1489,7 +1512,6 @@ equipments = {
 					tac_weapon
 					fighter_weapon
 					recon_camera
-					nav_bomber_weapon		### ADDED
 				}
 			}
 
@@ -1735,7 +1757,6 @@ equipments = {
 					tac_weapon
 					fighter_weapon
 					recon_camera
-					nav_bomber_weapon		### ADDED
 				}
 			}
 
@@ -1867,7 +1888,6 @@ equipments = {
 					tac_weapon
 					fighter_weapon
 					recon_camera
-					nav_bomber_weapon		### ADDED
 				}
 			}
 
@@ -2016,7 +2036,6 @@ equipments = {
 					tac_weapon
 					fighter_weapon
 					recon_camera
-					nav_bomber_weapon		### ADDED
 				}
 			}
 
@@ -2177,7 +2196,6 @@ equipments = {
 					tac_weapon
 					fighter_weapon
 					recon_camera
-					nav_bomber_weapon		### ADDED
 				}
 			}
 
@@ -2314,6 +2332,14 @@ equipments = {
 		year = 1933
 
 		can_be_produced = {
+			OR = {
+				original_tag = GER
+				original_tag = ITA
+				original_tag = JAP
+				original_tag = SOV
+				original_tag = USA
+				original_tag = ENG
+			}
 			if = {
 				limit = {
 					has_dlc = "Arms Against Tyranny"

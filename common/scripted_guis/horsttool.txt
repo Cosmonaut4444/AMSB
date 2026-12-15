@@ -79,7 +79,7 @@ st_country_powers = {
 			if = {
 				limit = { ROOT = { NOT = { has_country_flag = ht_host_move_pending } } }
 				owner = {
-					# Engine-managed capture at CLICK time for the delayed confirmation: global = the
+					# Event-target capture at CLICK time for the delayed confirmation: global = the
 					# live request, local = this popup's own copy (see annex_country_click).
 					save_global_event_target_as = ht_new_host
 					save_event_target_as = ht_req_new_host
@@ -605,11 +605,14 @@ st_country_powers = {
 		}
 		annex_country_click = {
 			log = "HOSTTOOL: annex_confirm_opened sel=[This.GetName] annexer=[This.Owner.GetName]"
-			# AMSB: guarded MP-safe annex. Stale target/taker cleared up front; requires a marked
-			# state; one confirm in flight at a time; other human players may be annexed, but never the
-			# host's own country (the confirm's cleanup runs on ROOT after the annex). Both
-			# sides captured as ENGINE-MANAGED global event targets here (synced click command) so
-			# the confirm desc and the Yes option never deref a raw country-object variable.
+			# AMSB: guarded annex. Stale target/taker cleared up front; requires a marked state; one
+			# confirm in flight at a time; other human players may be annexed, but never the host's own
+			# country (the confirm's cleanup runs on ROOT after the annex). Both sides are saved as event
+			# targets so the popup names, and the Yes option acts on, exactly this click's pair.
+			# Note (RE, 1.20.1/1.20.2): event targets and country variables both store the TAG, not a
+			# pointer, and country objects are never freed mid-game, so neither form can dangle. A
+			# dynamic (Dxx) tag can be reused by a new dynamic country, though, so a reference to an
+			# annexed Dxx can later name a different country.
 			ROOT = {
 				clear_variable = target
 				clear_variable = taker
@@ -665,7 +668,7 @@ st_country_powers = {
 		puppet_country_click = {
 			log = "HOSTTOOL: puppet sel=[This.GetName] master=[This.Owner.GetName]"
 			# Selected state's owner puppets the marked state's owner. Both sides are captured as
-			# engine-managed event targets, like annex/war/white peace: the old raw ROOT.target/taker
+			# event targets, like annex/war/white peace: the old raw ROOT.target/taker
 			# were never cleared up front, so an unowned marked state reused a stale target.
 			if = {
 				limit = { check_variable = { ROOT.marked_states^num > 0 } }
@@ -713,7 +716,7 @@ st_country_powers = {
 		free_country_click = { 
 			log = "HOSTTOOL: free_country sel=[This.GetName] freed=[This.Owner.GetName]"
 			# Re-checked at execution: this is a synced command, and the subject may have been
-			# freed or annexed between the frame the button lit and the frame it runs.
+			# released or annexed between the frame the button lit and the frame it runs.
 			owner = {
 				if = {
 					limit = { is_subject = yes }
@@ -730,7 +733,7 @@ st_country_powers = {
 		# Only marked_states^0 participates, matching every other mark+select pair operation here.
 		wp_targeted_click = {
 			log = "HOSTTOOL: white_peace sel=[This.GetName] owner=[This.Owner.GetName]"
-			# Both countries are captured as engine-managed targets before any comparison.
+			# Both countries are captured as event targets before any comparison.
 			# An unowned marked state leaves ht_wp_b invalid, so the exists guards fail closed.
 			if = {
 				limit = { check_variable = { ROOT.marked_states^num > 0 } }
@@ -1102,7 +1105,7 @@ st_country_powers = {
 		}
 
 		# --- Focus picker mode toggles ---
-		# Capture the SELECTED STATE as an engine-managed global event target.
+		# Capture the SELECTED STATE as a global event target.
 		# The generated decisions guard the target, then hop state -> OWNER explicitly.
 
 			focus_mode_unc_click = {

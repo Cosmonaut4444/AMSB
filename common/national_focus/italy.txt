@@ -7562,7 +7562,7 @@ focus_tree = {
 		id = ITA_solid_progress
 		icon = GFX_focus_generic_attack_ethiopia
 		mutually_exclusive = { focus = ITA_the_abyssinian_fiasco focus = ITA_struggle_in_ethiopia }
-		x = 11
+		x = 14
 		y = 0
 		offset = {
 	
@@ -13215,30 +13215,7 @@ focus_tree = {
 				value = 0.5
 			}
 
-			if = {
-				limit = {
-					has_dlc = "Gotterdammerung"
-				}
-				custom_effect_tooltip = ITA_modify_regia_aeronautica_dynamic_modifier_ns_intro
-				if = {
-					limit = {
-						NOT = { is_special_project_completed = sp:sp_air_intercontinental_bomber }
-					}
-					add_to_variable = { 
-						#ITA_ra_sp_air_intercontinental_bomber_speed_factor = 0.2
-						#tooltip = sp_air_intercontinental_bomber_speed_factor_tt
-					}
-				}
-				if = {
-					limit = {
-						NOT = { is_special_project_completed = sp:sp_air_mothership_aircraft }
-					}
-					add_to_variable = { 
-						#ITA_ra_sp_air_mothership_aircraft_speed_factor = 0.2
-						#tooltip = sp_air_mothership_aircraft_speed_factor_tt
-					}
-				}
-			}
+			# AMSB: Regia Aeronautica special-project bonuses removed (the whole Gotterdammerung block was only those two rewards)
 		}
 	}
 
@@ -14052,7 +14029,7 @@ focus_tree = {
 		
 		}
 
-		x = 15
+		x = 30
 		y = 1
 		offset = {
 			x = -13
@@ -14079,7 +14056,7 @@ focus_tree = {
 		}
 
 		offset = {
-			x = -12
+			x = -1
 			y = 0
 			trigger = {
 				has_game_rule = {
@@ -14120,7 +14097,7 @@ focus_tree = {
 		prerequisite = { focus = ITA_foreign_affairs }
 		mutually_exclusive = { focus = ITA_potential_allies_in_the_balkans }
 
-		x = -2
+		x = -1
 		y = 1
 		relative_position_id = ITA_foreign_affairs
 		cost = 5
@@ -14245,9 +14222,9 @@ focus_tree = {
 		icon = GFX_goal_generic_more_territorial_claims
 		prerequisite = { focus = ITA_foreign_affairs }
 
-		x = -4
+		x = -6
 		y = 1
-		relative_position_id = ITA_foreign_affairs
+		relative_position_id = ITA_potential_allies_in_the_balkans
 		cost = 5
 		available = {
 		}
@@ -14906,9 +14883,9 @@ focus_tree = {
 		icon = GFX_goal_support_fascism
 		prerequisite = { focus = ITA_foreign_affairs }
 		mutually_exclusive = { focus = ITA_guarantee_austrian_independence focus = ITA_italy_first }
-		x = 1
-		y =  2
-		relative_position_id = ITA_foreign_affairs
+		x = 2
+		y = 1
+		relative_position_id = ITA_balkan_ambition
 		cost = 5
 
 		bypass = {
@@ -15510,7 +15487,7 @@ focus_tree = {
 		icon = GFX_focus_attack_britain
 		prerequisite = { focus = ITA_italy_first }
 		prerequisite = { focus = ITA_italian_irredentism }
-		x = 0
+		x = 1
 		y = 2
 		relative_position_id = ITA_italy_first
 		cost = 10

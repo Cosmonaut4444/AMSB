@@ -31,7 +31,7 @@
  ADD_CORES_TO_ALL_CORES_SELECTED_NATION:0 "§HGive [This.Owner.GetName] cores for cores of marked nation.§!\n[This.Owner.GetName] gets cores on the owner's cores of the selected nation.\n\nFor example if you first mark a Australian state, then select a German state and then press this button it will give Germany cores on every Australian core but not non-core states of Australia\n\n"
  ADD_CORES_TO_ALL_CORES_SELECTED_NATION_DELAYED:0 ""
  
- ANNEX_COUNTRY:0 "§HAnnex§!\nThe owner of the SELECTED state annexes the owner of the MARKED state.\nMark a state of the country to annex, select a state of the annexing country, then click.\nYou cannot annex the country that has the host tool. Move the host tool to another country first.\n\n"
+ ANNEX_COUNTRY:0 "§HAnnex§!\nThe owner of the SELECTED state annexes the owner of the MARKED state.\nMark a state of the country to annex, select a state of the annexing country, then click.\nA confirmation shows both countries and lets you annex with cores, without cores, or with +80 compliance.\nYou cannot annex the country that has the host tool. Move the host tool to another country first.\n\n"
  ANNEX_COUNTRY_DELAYED:0 ""
  
  PUPPET_COUNTRY:0 "§HPuppet§!\nThe owner of the SELECTED state puppets the owner of the MARKED state.\nMark a state of the country to puppet, select a state of the overlord country, then click.\n\n"
@@ -258,8 +258,18 @@
  HT_FCOM_TT:0 "§HFocus: Add Mode§!\nToggle the focus COMPLETE picker for the selected country\n\n"
  HT_FOCUS_TT_DELAYED:0 "Select a state of the country first, then toggle this mode. A new decision category appears on YOUR country listing that country's focuses - Undo mode lists completed focuses, Add mode lists not-yet-completed ones. Click a decision to apply it. Toggle the mode off when done."
 
- hosttool.63.desc:0 "§YAre you sure?§!\n\n§R[?event_target:ht_annexed_country.GetName] ([?event_target:ht_annexed_country.GetTag])§! will be annexed into §G[?event_target:ht_annexer_country.GetName] ([?event_target:ht_annexer_country.GetTag])§!.\n\nAll of [?event_target:ht_annexed_country.GetName]'s states, troops and equipment will be transferred, and every annexed state will become a core of [?event_target:ht_annexer_country.GetName]."
- hosttool.63.desc_req:0 "§YAre you sure?§!\n\n§R[?event_target:ht_req_annexed.GetName] ([?event_target:ht_req_annexed.GetTag])§! will be annexed into §G[?event_target:ht_req_annexer.GetName] ([?event_target:ht_req_annexer.GetTag])§!.\n\nAll of [?event_target:ht_req_annexed.GetName]'s states, troops and equipment will be transferred, and every annexed state will become a core of [?event_target:ht_req_annexer.GetName]."
+ hosttool.63.desc:0 "§YAnnex Confirmation§!\n\n§RANNEXED (removed from the game):§! [?event_target:ht_annexed_country.GetName] ([?event_target:ht_annexed_country.GetTag])\n§GANNEXER (receives everything):§! [?event_target:ht_annexer_country.GetName] ([?event_target:ht_annexer_country.GetTag])\n\nAll of [?event_target:ht_annexed_country.GetName]'s states, troops and equipment go to [?event_target:ht_annexer_country.GetName].\nIf this is the wrong way round, cancel, clear the marks and try again: the MARKED state picks the country that is annexed, the SELECTED state picks the annexer.\n\n§HWith cores:§! every annexed state also becomes a core of the annexer.\n§HWithout cores:§! states, troops and equipment only.\n§HWith compliance:§! no cores; the annexed country's core states get +80 compliance (ZHM host tool behaviour)."
+ hosttool.63.desc_req:0 "§YAnnex Confirmation§!\n\n§RANNEXED (removed from the game):§! [?event_target:ht_req_annexed.GetName] ([?event_target:ht_req_annexed.GetTag])\n§GANNEXER (receives everything):§! [?event_target:ht_req_annexer.GetName] ([?event_target:ht_req_annexer.GetTag])\n\nAll of [?event_target:ht_req_annexed.GetName]'s states, troops and equipment go to [?event_target:ht_req_annexer.GetName].\nIf this is the wrong way round, cancel, clear the marks and try again: the MARKED state picks the country that is annexed, the SELECTED state picks the annexer.\n\n§HWith cores:§! every annexed state also becomes a core of the annexer.\n§HWithout cores:§! states, troops and equipment only.\n§HWith compliance:§! no cores; the annexed country's core states get +80 compliance (ZHM host tool behaviour)."
+ hosttool.63.t:0 "Annex Confirmation"
+ hosttool.63.a:0 "Annex with cores"
+ hosttool.63.b:0 "Annex without cores"
+ hosttool.63.c:0 "Annex with +80 compliance"
+ hosttool.63.d:0 "Cancel"
+ hosttool.64.t:0 "Host Tool - Country Annexed"
+ hosttool.64.d:0 "[?event_target:ht_x_annexed.GetName] has been annexed into [?event_target:ht_x_annexer.GetName] by the host tool. Its states are now cores of [?event_target:ht_x_annexer.GetName]."
+ hosttool.75.d:0 "[?event_target:ht_x_annexed.GetName] has been annexed into [?event_target:ht_x_annexer.GetName] by the host tool (no cores added)."
+ hosttool.76.d:0 "[?event_target:ht_x_annexed.GetName] has been annexed into [?event_target:ht_x_annexer.GetName] by the host tool (+80 compliance on its core states)."
+ hosttool.64.a:0 "So it goes"
 
  host_tool_focus_category:0 "Host Tool - Focus Picker"
  host_tool_focus_category_desc:0 "Host-only focus surgery. Undo mode lists the picked country's completed focuses; Add mode lists its not-yet-completed ones. Toggle the mode off in the host tool when done."

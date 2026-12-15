@@ -1,11 +1,3 @@
 ﻿l_english:
-  medium_plane_naval_bomber_airframe_0:0 "Inter-War Medium Naval Bomber"
-  medium_plane_naval_bomber_airframe_1:0 "Basic Medium Naval Bomber"
-  medium_plane_naval_bomber_airframe_2:0 "Improved Medium Naval Bomber"
-  medium_plane_naval_bomber_airframe_3:0 "Advanced Medium Naval Bomber"
-  medium_plane_naval_bomber_airframe_4:0 "Modern Medium Naval Bomber"
-  medium_plane_naval_bomber_airframe_desc:0 "Medium naval bombers capable of delivering heavy damage to enemy navies."
-  medium_nav_bomber:0 "Medium Naval Bomber"
-  medium_plane_naval_bomber_airframe:0 "Medium Naval Bomber"
   tank_medium_cannon_3:0 "Advanced Medium Cannon"
   tank_medium_cannon_3_desc:0 "More Firepower is necessary"

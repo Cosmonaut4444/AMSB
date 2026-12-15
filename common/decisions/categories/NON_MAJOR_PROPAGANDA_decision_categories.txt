@@ -81,7 +81,6 @@ ALLIES_propaganda_campaigns = {
 			original_tag = NOR
 			original_tag = POL
 			original_tag = BEL
-			original_tag = COG
 			original_tag = GRE
 			#original_tag = INS
 		}		

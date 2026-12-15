@@ -743,3 +743,72 @@ ht_set_resistance_from_root_value = {
 	else = { set_resistance = 100 }
 }
 
+# Annex confirmation (events/horsttool.txt hosttool.63), any Yes option. Host scope (ROOT).
+# Temp var ht_annex_mode: 1 = annex + every annexed state becomes a core of the annexer,
+# 2 = annex only, 3 = annex + 80 compliance on the annexer's states that are cores of the annexed country (ZHM behaviour).
+# Acts on exactly the pair the popup names: the popup's own copies ht_req_annexed / ht_req_annexer
+# when the click's local targets reached the popup, else the click's globals (the same pair while
+# the request is live). The resolved pair is saved as local targets ht_x_annexed / ht_x_annexer,
+# which the news event fired below displays.
+ht_annex_confirm = {
+	if = {
+		limit = { ht_annex_request_is_live = yes }
+		clr_country_flag = ht_annex_pending
+		every_state = { limit = { has_state_flag = ht_live_annex_req } clr_state_flag = ht_live_annex_req }
+		if = {
+			limit = { has_event_target = ht_req_annexed has_event_target = ht_req_annexer }
+			event_target:ht_req_annexed = { save_event_target_as = ht_x_annexed }
+			event_target:ht_req_annexer = { save_event_target_as = ht_x_annexer }
+		}
+		else_if = {
+			limit = { has_event_target = ht_annexed_country has_event_target = ht_annexer_country }
+			event_target:ht_annexed_country = { save_event_target_as = ht_x_annexed }
+			event_target:ht_annexer_country = { save_event_target_as = ht_x_annexer }
+		}
+		if = {
+			limit = {
+				has_event_target = ht_x_annexed
+				has_event_target = ht_x_annexer
+				event_target:ht_x_annexed = { exists = yes NOT = { tag = ROOT } }	# never the host's own country
+				event_target:ht_x_annexer = { exists = yes }
+			}
+			if = {
+				limit = { check_variable = { ht_annex_mode = 1 } }
+				event_target:ht_x_annexed = {
+					every_owned_state = { add_core_of = event_target:ht_x_annexer }
+				}
+			}
+			log = "HOSTTOOL: annex_executed mode=[?ht_annex_mode] [?event_target:ht_x_annexed.GetName] -> [?event_target:ht_x_annexer.GetName]"
+			event_target:ht_x_annexer = {
+				annex_country = { target = event_target:ht_x_annexed transfer_troops = yes }
+			}
+			if = {
+				limit = { check_variable = { ht_annex_mode = 3 } }
+				# ZHM's selection: every state the annexer now owns that is a core of the annexed country,
+				# including cores it already held before the annex (e.g. Dodecanese for Greece)
+				event_target:ht_x_annexer = {
+					every_owned_state = {
+						limit = { is_core_of = event_target:ht_x_annexed }
+						add_compliance = 80
+					}
+				}
+			}
+			if = { limit = { check_variable = { ht_annex_mode = 1 } } news_event = { id = hosttool.64 } }
+			else_if = { limit = { check_variable = { ht_annex_mode = 2 } } news_event = { id = hosttool.75 } }
+			else = { news_event = { id = hosttool.76 } }
+		}
+		# else: stale/dead confirm, annex skipped
+		clear_global_event_target = ht_annexed_country
+		clear_global_event_target = ht_annexer_country
+		for_each_scope_loop = {
+			array = marked_states
+			clear_variable = mark_status
+		}
+		clear_array = marked_states
+		clear_variable = target
+		clear_variable = taker
+		clear_variable = first_marked_state
+	}
+	# this popup is answered: free its token, live or orphaned
+	ht_release_request_token = yes
+}

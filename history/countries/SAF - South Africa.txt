@@ -235,3 +235,5 @@ recruit_character = SAF_george_brink
 	promote_character = SAF_jan_smuts
 	retire_character = SAF_j_b_m_hertzog
 }
+
+set_technology = { marines = 1 paratroopers = 1 tech_mountaineers = 1 rangers_tech = 1 } # AMSB: first special forces techs for every playable nation
